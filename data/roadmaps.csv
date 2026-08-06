@@ -1,0 +1,5 @@
+skill,week,topic
+node.js,Week 1,Learn Node.js Basics & Async Programming
+express.js,Week 2,Learn Express.js Framework & REST APIs
+jwt,Week 3,Learn JWT Authentication & Security
+mongodb,Week 4,Learn MongoDB Schemas & Mongoose ORM
