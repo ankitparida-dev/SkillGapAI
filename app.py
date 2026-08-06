@@ -37,11 +37,42 @@ if uploaded_file is not None:
     if not user_skills:
         st.warning("No skills detected matching canonical dataset.")
     else:
-        # Section 1: Detected Skills
-        st.subheader("1. Detected Skills")
-        st.write(", ".join([f"`{s.title()}`" for s in user_skills]))
         
-        st.divider()
+        # Section 1: Detected Skills (GitHub-style badges)
+        st.subheader("1. Detected Skills")
+
+        skill_badges = {
+            "java": "https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white",
+            "python": "https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white",
+            "react": "https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB",
+            "node.js": "https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white",
+            "express.js": "https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white",
+            "mongodb": "https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white",
+            "jwt": "https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white",
+            "git": "https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white",
+            "sql": "https://img.shields.io/badge/SQL-336791?style=for-the-badge&logo=postgresql&logoColor=white",
+            "spring boot": "https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white"
+        }
+
+        badge_html = ""
+
+        for skill in user_skills:
+            key = skill.lower().strip()
+
+            if key in skill_badges:
+                badge_html += f'<img src="{skill_badges[key]}" style="margin:6px;">'
+            else:
+                # Fallback badge for unknown skills
+                safe_name = skill.title().replace(" ", "%20")
+                badge_html += (
+                    f'<img src="https://img.shields.io/badge/{safe_name}-444444?style=for-the-badge" '
+                    f'style="margin:6px;">'
+                )
+
+        st.markdown(
+            f'<div style="display:flex;flex-wrap:wrap;align-items:center;">{badge_html}</div>',
+            unsafe_allow_html=True
+        )
         
         # Section 2: Career Recommendations & Bar Chart
         st.subheader("2. Recommended Roles & Match Percentage")
@@ -71,55 +102,245 @@ if uploaded_file is not None:
         
         # Section 3: Skill Gap Analysis & Pie Chart
         st.subheader("3. Skill Gap Analysis")
+
         role_options = [r["role"] for r in recommendations]
-        selected_role_name = st.selectbox("Choose Target Role for Analysis:", role_options)
-        
-        target_role = next(r for r in recommendations if r["role"] == selected_role_name)
-        gap = analyze_skill_gap(user_skills, target_role["required_skills"])
-        
+        selected_role_name = st.selectbox(
+            "Choose Target Role for Analysis:",
+            role_options
+        )
+
+        target_role = next(
+            r for r in recommendations
+            if r["role"] == selected_role_name
+        )
+
+        gap = analyze_skill_gap(
+            user_skills,
+            target_role["required_skills"]
+        )
+
         col_matched, col_missing, col_chart = st.columns([1, 1, 1.2])
-        
+
+        # ---------- Matched Skills ----------
         with col_matched:
             st.success("✅ Matched Skills")
+
             if gap["matched_skills"]:
-                for s in gap["matched_skills"]:
-                    st.write(f"- {s.title()}")
+                matched_html = ""
+
+                for skill in gap["matched_skills"]:
+                    key = skill.lower().strip()
+
+                    if key in skill_badges:
+                        matched_html += (
+                            f'<img src="{skill_badges[key]}" '
+                            f'style="margin:4px;">'
+                        )
+                    else:
+                        safe_name = skill.title().replace(" ", "%20")
+                        matched_html += (
+                            f'<img src="https://img.shields.io/badge/{safe_name}-16A34A?style=for-the-badge" '
+                            f'style="margin:4px;">'
+                        )
+
+                st.markdown(
+                    f'<div style="display:flex;flex-wrap:wrap;">{matched_html}</div>',
+                    unsafe_allow_html=True
+                )
             else:
                 st.write("None")
-                
+
+
+        # ---------- Missing Skills ----------
         with col_missing:
             st.error("⚠️ Missing Skills")
+
             if gap["missing_skills"]:
-                for s in gap["missing_skills"]:
-                    st.write(f"- {s.title()}")
+                missing_html = ""
+
+                for skill in gap["missing_skills"]:
+                    key = skill.lower().strip()
+
+                    if key in skill_badges:
+                        missing_html += (
+                            f'<img src="{skill_badges[key]}" '
+                            f'style="margin:4px;filter:grayscale(25%);opacity:0.9;">'
+                        )
+                    else:
+                        safe_name = skill.title().replace(" ", "%20")
+                        missing_html += (
+                            f'<img src="https://img.shields.io/badge/{safe_name}-DC2626?style=for-the-badge" '
+                            f'style="margin:4px;">'
+                        )
+
+                st.markdown(
+                    f'<div style="display:flex;flex-wrap:wrap;">{missing_html}</div>',
+                    unsafe_allow_html=True
+                )
             else:
                 st.write("None")
-                
+
+
+        # ---------- Pie Chart ----------
         with col_chart:
-            # Create Pie Chart for Skill Match Ratio
             matched_count = len(gap["matched_skills"])
             missing_count = len(gap["missing_skills"])
-            
+
             if matched_count + missing_count > 0:
                 fig_pie, ax_pie = plt.subplots(figsize=(3.5, 3.5))
-                labels = ['Matched', 'Missing']
+
+                labels = ["Matched", "Missing"]
                 sizes = [matched_count, missing_count]
-                colors = ['#2ca02c', '#d62728']
-                
-                ax_pie.pie(sizes, labels=labels, autopct='%1.1f%%', startangle=90, colors=colors, wedgeprops=dict(width=0.4))
-                ax_pie.set_title("Skill Match Breakdown", fontsize=10, fontweight='bold')
-                
+                colors = ["#22C55E", "#EF4444"]
+
+                ax_pie.pie(
+                    sizes,
+                    labels=labels,
+                    autopct='%1.1f%%',
+                    startangle=90,
+                    colors=colors,
+                    wedgeprops=dict(width=0.38, edgecolor='white')
+                )
+
+                ax_pie.set_title(
+                    "Skill Match Breakdown",
+                    fontsize=11,
+                    fontweight='bold'
+                )
+
                 plt.tight_layout()
-                st.pyplot(fig_pie)  # Display pie chart in Streamlit
-                
+                st.pyplot(fig_pie)
+
         st.divider()
-        
-        # Section 4: Roadmap & Actionable Suggestions
-        st.subheader("4. Career Roadmap & Projects")
-        roadmap_str = generate_roadmap(target_role["role"])
-        st.info(f"**Learning Flow:** {roadmap_str}")
-        
-        suggestions = get_100_percent_suggestions(target_role["role"], gap["missing_skills"])
-        st.write("**Action Plan to Reach 100% Match:**")
-        for sug in suggestions:
-            st.write(f"✔ {sug}")
+
+
+        # Section 4: Dynamic Interactive Roadmap
+    st.subheader("4. Personalized Career Roadmap")
+
+    missing = gap["missing_skills"]
+
+    # Create roadmap dynamically from missing skills
+    roadmap_steps = []
+
+    if missing:
+        # Split missing skills into chunks for roadmap stages
+        chunk_size = max(1, len(missing) // 4)
+
+        chunks = [
+            missing[i:i + chunk_size]
+            for i in range(0, len(missing), chunk_size)
+        ]
+
+        stage_titles = [
+            "Foundation Skills",
+            "Core Development",
+            "Advanced Learning",
+            "Portfolio & Interview"
+        ]
+
+        stage_icons = ["📘", "🛠️", "🚀", "🏆"]
+
+        for i, chunk in enumerate(chunks[:4]):
+            roadmap_steps.append({
+                "title": stage_titles[i],
+                "icon": stage_icons[i],
+                "skills": chunk
+            })
+    else:
+        roadmap_steps.append({
+            "title": "Ready for the Role!",
+            "icon": "🎉",
+            "skills": ["All required skills detected in your resume"]
+        })
+
+    # Display roadmap cards
+    cols = st.columns(len(roadmap_steps))
+
+    for i, step in enumerate(roadmap_steps):
+        with cols[i]:
+            st.markdown(f"""
+            <div style="
+                background: rgba(255,255,255,0.06);
+                border: 1px solid rgba(255,255,255,0.12);
+                border-radius: 22px;
+                padding: 20px;
+                min-height: 320px;
+                text-align: center;
+                backdrop-filter: blur(10px);
+            ">
+                <div style="font-size: 2.5rem;">{step['icon']}</div>
+                <h4 style="margin-top: 10px;">{step['title']}</h4>
+                <p style="color:#cbd5e1;font-size:0.9rem;">
+                    Stage {i+1}
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
+
+            # Dynamic skill chips
+            for skill in step["skills"]:
+                st.markdown(f"""
+                <div style="
+                    background: rgba(56,189,248,0.12);
+                    border: 1px solid rgba(56,189,248,0.25);
+                    border-radius: 999px;
+                    padding: 8px 12px;
+                    margin: 8px 0;
+                    font-size: 0.88rem;
+                    text-align: center;
+                    color: #e0f2fe;
+                ">
+                    ✨ {skill.title()}
+                </div>
+                """, unsafe_allow_html=True)
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    # Dynamic progress based on resume
+    progress_value = int(
+        len(gap["matched_skills"]) /
+        max(1, len(target_role["required_skills"])) * 100
+    )
+
+    st.markdown("### 🎯 Readiness for Target Role")
+    st.progress(progress_value)
+    st.caption(f"You are **{progress_value}% ready** for **{target_role['role']}**")
+
+    # Dynamic next step
+    if gap["missing_skills"]:
+        st.warning(
+            f"Focus first on: **{gap['missing_skills'][0].title()}** "
+            "to improve your match score quickly."
+        )
+    else:
+        st.success("Excellent! Your resume already covers all required skills.")
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    # Dynamic action cards
+    st.markdown("### 🚀 Action Plan to Reach 100% Match")
+
+    suggestions = get_100_percent_suggestions(
+        target_role["role"],
+        gap["missing_skills"]
+    )
+
+    action_cols = st.columns(3)
+    icons = ["📚", "🧪", "🛠️", "💼", "🏆", "🌐"]
+
+    for i, sug in enumerate(suggestions[:6]):
+        with action_cols[i % 3]:
+            st.markdown(f"""
+            <div style="
+                background: rgba(255,255,255,0.06);
+                border: 1px solid rgba(255,255,255,0.10);
+                border-radius: 20px;
+                padding: 18px;
+                min-height: 150px;
+                margin-bottom: 14px;
+                backdrop-filter: blur(8px);
+            ">
+                <div style="font-size: 1.8rem;">{icons[i % len(icons)]}</div>
+                <div style="font-weight: 700; margin-top: 8px;">Step {i+1}</div>
+                <div style="color:#e5e7eb; margin-top: 8px;">{sug}</div>
+            </div>
+            """, unsafe_allow_html=True)
