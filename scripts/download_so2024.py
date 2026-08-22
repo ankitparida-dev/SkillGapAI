@@ -8,7 +8,7 @@ print("Downloading Stack Overflow 2024 Survey...")
 tmp_path = kagglehub.dataset_download("berkayalan/stack-overflow-annual-developer-survey-2024")
 print("Downloaded to temp cache:", tmp_path)
 
-# 2. Setup project data directory
+# 2. Setup p roject data directory
 DATA_DIR = os.path.join(os.path.dirname(__file__), 'data')
 os.makedirs(DATA_DIR, exist_ok=True)
 
