@@ -1,0 +1,6 @@
+# Tell GitHub Linguist that CSVs and PDFs are documentation/data, not code
+*.csv linguist-documentation
+*.pdf linguist-documentation
+
+# Force Python detection for python files
+*.py linguist-language=Python
