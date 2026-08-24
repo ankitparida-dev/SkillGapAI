@@ -119,3 +119,229 @@ SKILL_117,VSCodium,2807,4.29,StackOverflow 2024 Survey
 SKILL_118,IPython,2732,4.18,StackOverflow 2024 Survey
 SKILL_119,CLion,2695,4.12,StackOverflow 2024 Survey
 SKILL_120,Podman,2682,4.1,StackOverflow 2024 Survey
+SKILL_121,ChatGPT,37923,57.95,StackOverflow 2025 Survey
+SKILL_122,Microsoft Teams,29793,45.53,StackOverflow 2025 Survey
+SKILL_123,Jira,25677,39.24,StackOverflow 2025 Survey
+SKILL_124,Slack,24643,37.66,StackOverflow 2025 Survey
+SKILL_125,Zoom,22438,34.29,StackOverflow 2025 Survey
+SKILL_126,Discord,21568,32.96,StackOverflow 2025 Survey
+SKILL_127,Google Meet,20885,31.92,StackOverflow 2025 Survey
+SKILL_128,GitHub Copilot,19032,29.08,StackOverflow 2025 Survey
+SKILL_129,Whatsapp,17586,26.87,StackOverflow 2025 Survey
+SKILL_130,Confluence,15779,24.11,StackOverflow 2025 Survey
+SKILL_131,Markdown File,14509,22.17,StackOverflow 2025 Survey
+SKILL_132,Telegram,11614,17.75,StackOverflow 2025 Survey
+SKILL_133,Google Gemini,11056,16.9,StackOverflow 2025 Survey
+SKILL_134,Rasberry Pi,10783,16.48,StackOverflow 2025 Survey
+SKILL_135,Trello,9486,14.5,StackOverflow 2025 Survey
+SKILL_136,Notion,9082,13.88,StackOverflow 2025 Survey
+SKILL_137,GitHub Discussions,8925,13.64,StackOverflow 2025 Survey
+SKILL_138,Arduino,8340,12.75,StackOverflow 2025 Survey
+SKILL_139,Azure Devops,8147,12.45,StackOverflow 2025 Survey
+SKILL_140,GNU GCC,8132,12.43,StackOverflow 2025 Survey
+SKILL_141,CMake,7905,12.08,StackOverflow 2025 Survey
+SKILL_142,Bing AI,7305,11.16,StackOverflow 2025 Survey
+SKILL_143,Skype,6890,10.53,StackOverflow 2025 Survey
+SKILL_144,Miro,6884,10.52,StackOverflow 2025 Survey
+SKILL_145,Signal,6476,9.9,StackOverflow 2025 Survey
+SKILL_146,Obsidian,6474,9.89,StackOverflow 2025 Survey
+SKILL_147,Visual Studio Intellicode,6296,9.62,StackOverflow 2025 Survey
+SKILL_148,Google Chat,6167,9.42,StackOverflow 2025 Survey
+SKILL_149,LLVM's Clang,4771,7.29,StackOverflow 2025 Survey
+SKILL_150,Cargo,4398,6.72,StackOverflow 2025 Survey
+SKILL_151,Ninja,4389,6.71,StackOverflow 2025 Survey
+SKILL_152,Wikis,3776,5.77,StackOverflow 2025 Survey
+SKILL_153,Claude,3760,5.75,StackOverflow 2025 Survey
+SKILL_154,Cisco Webex Teams,3333,5.09,StackOverflow 2025 Survey
+SKILL_155,Codeium,2809,4.29,StackOverflow 2025 Survey
+SKILL_156,CUDA,2658,4.06,StackOverflow 2025 Survey
+SKILL_157,R,2595,3.97,StackOverflow 2025 Survey
+SKILL_158,WolframAlpha,2567,3.92,StackOverflow 2025 Survey
+SKILL_159,BigQuery,2531,3.87,StackOverflow 2025 Survey
+SKILL_160,Visual Basic (.Net),2499,3.82,StackOverflow 2025 Survey
+SKILL_161,MSVC,2482,3.79,StackOverflow 2025 Survey
+SKILL_162,Perplexity AI,2462,3.76,StackOverflow 2025 Survey
+SKILL_163,Emacs,2446,3.74,StackOverflow 2025 Survey
+SKILL_164,MATLAB,2378,3.63,StackOverflow 2025 Survey
+SKILL_165,Blazor,2378,3.63,StackOverflow 2025 Survey
+SKILL_166,Godot,2363,3.61,StackOverflow 2025 Survey
+SKILL_167,Tabnine,2331,3.56,StackOverflow 2025 Survey
+SKILL_168,Asana,2323,3.55,StackOverflow 2025 Survey
+SKILL_169,Hetzner,2301,3.52,StackOverflow 2025 Survey
+SKILL_170,Ruby on Rails,2294,3.51,StackOverflow 2025 Survey
+SKILL_171,VBA,2248,3.44,StackOverflow 2025 Survey
+SKILL_172,Microsoft Access,2193,3.35,StackOverflow 2025 Survey
+SKILL_173,Mattermost,2172,3.32,StackOverflow 2025 Survey
+SKILL_174,Clickup,2149,3.28,StackOverflow 2025 Survey
+SKILL_175,Bun,2050,3.13,StackOverflow 2025 Survey
+SKILL_176,Doxygen,2045,3.13,StackOverflow 2025 Survey
+SKILL_177,Hugging Face Transformers,2038,3.11,StackOverflow 2025 Survey
+SKILL_178,Apache Spark,2016,3.08,StackOverflow 2025 Survey
+SKILL_179,H2,2006,3.07,StackOverflow 2025 Survey
+SKILL_180,Groovy,2004,3.06,StackOverflow 2025 Survey
+SKILL_181,SwiftUI,1986,3.03,StackOverflow 2025 Survey
+SKILL_182,Keras,1968,3.01,StackOverflow 2025 Survey
+SKILL_183,Goland,1893,2.89,StackOverflow 2025 Survey
+SKILL_184,Matrix,1887,2.88,StackOverflow 2025 Survey
+SKILL_185,Phind,1759,2.69,StackOverflow 2025 Survey
+SKILL_186,Nuxt.js,1753,2.68,StackOverflow 2025 Survey
+SKILL_187,Cosmos DB,1746,2.67,StackOverflow 2025 Survey
+SKILL_188,Google Test,1678,2.56,StackOverflow 2025 Survey
+SKILL_189,Netbeans,1671,2.55,StackOverflow 2025 Survey
+SKILL_190,Unreal Engine,1639,2.5,StackOverflow 2025 Survey
+SKILL_191,Lucid,1638,2.5,StackOverflow 2025 Survey
+SKILL_192,RStudio,1613,2.46,StackOverflow 2025 Survey
+SKILL_193,Jitsi,1594,2.44,StackOverflow 2025 Survey
+SKILL_194,Htmx,1591,2.43,StackOverflow 2025 Survey
+SKILL_195,Scala,1547,2.36,StackOverflow 2025 Survey
+SKILL_196,Qt Creator,1546,2.36,StackOverflow 2025 Survey
+SKILL_197,IRC,1541,2.35,StackOverflow 2025 Survey
+SKILL_198,Ant,1539,2.35,StackOverflow 2025 Survey
+SKILL_199,Symfony,1531,2.34,StackOverflow 2025 Survey
+SKILL_200,Perl,1482,2.26,StackOverflow 2025 Survey
+SKILL_201,Meta AI,1472,2.25,StackOverflow 2025 Survey
+SKILL_202,Astro,1462,2.23,StackOverflow 2025 Survey
+SKILL_203,Redmine,1452,2.22,StackOverflow 2025 Survey
+SKILL_204,Nix,1450,2.22,StackOverflow 2025 Survey
+SKILL_205,.NET MAUI,1446,2.21,StackOverflow 2025 Survey
+SKILL_206,"Linode, now Akamai",1425,2.18,StackOverflow 2025 Survey
+SKILL_207,Linear,1413,2.16,StackOverflow 2025 Survey
+SKILL_208,GDScript,1402,2.14,StackOverflow 2025 Survey
+SKILL_209,OVH,1397,2.13,StackOverflow 2025 Survey
+SKILL_210,Managed Hosting,1386,2.12,StackOverflow 2025 Survey
+SKILL_211,Microsoft Planner,1366,2.09,StackOverflow 2025 Survey
+SKILL_212,Snowflake,1364,2.08,StackOverflow 2025 Survey
+SKILL_213,Ruff,1355,2.07,StackOverflow 2025 Survey
+SKILL_214,PlatformIO,1348,2.06,StackOverflow 2025 Survey
+SKILL_215,InfluxDB,1338,2.04,StackOverflow 2025 Survey
+SKILL_216,Xamarin,1333,2.04,StackOverflow 2025 Survey
+SKILL_217,Oracle Cloud Infrastructure (OCI),1332,2.04,StackOverflow 2025 Survey
+SKILL_218,Render,1305,1.99,StackOverflow 2025 Survey
+SKILL_219,Objective-C,1283,1.96,StackOverflow 2025 Survey
+SKILL_220,Stack Overflow for Teams,1274,1.95,StackOverflow 2025 Survey
+SKILL_221,Cassandra,1268,1.94,StackOverflow 2025 Survey
+SKILL_222,Code::Blocks,1247,1.91,StackOverflow 2025 Survey
+SKILL_223,Elixir,1243,1.9,StackOverflow 2025 Survey
+SKILL_224,Monday.com,1211,1.85,StackOverflow 2025 Survey
+SKILL_225,Amazon Q,1202,1.84,StackOverflow 2025 Survey
+SKILL_226,Haskell,1193,1.82,StackOverflow 2025 Survey
+SKILL_227,Fly.io,1189,1.82,StackOverflow 2025 Survey
+SKILL_228,GTK,1176,1.8,StackOverflow 2025 Survey
+SKILL_229,YouTrack,1173,1.79,StackOverflow 2025 Survey
+SKILL_230,Ionic,1132,1.73,StackOverflow 2025 Survey
+SKILL_231,Airtable,1130,1.73,StackOverflow 2025 Survey
+SKILL_232,OpenShift,1120,1.71,StackOverflow 2025 Survey
+SKILL_233,Tauri,1114,1.7,StackOverflow 2025 Survey
+SKILL_234,Delphi,1073,1.64,StackOverflow 2025 Survey
+SKILL_235,Fastify,1070,1.64,StackOverflow 2025 Survey
+SKILL_236,Kate,1070,1.64,StackOverflow 2025 Survey
+SKILL_237,Hadoop,1047,1.6,StackOverflow 2025 Survey
+SKILL_238,Cordova,1011,1.54,StackOverflow 2025 Survey
+SKILL_239,Databricks SQL,1003,1.53,StackOverflow 2025 Survey
+SKILL_240,Neo4J,998,1.53,StackOverflow 2025 Survey
+SKILL_241,Fleet,981,1.5,StackOverflow 2025 Survey
+SKILL_242,Helix,979,1.5,StackOverflow 2025 Survey
+SKILL_243,Deno,943,1.44,StackOverflow 2025 Survey
+SKILL_244,MicroPython,942,1.44,StackOverflow 2025 Survey
+SKILL_245,Phoenix,930,1.42,StackOverflow 2025 Survey
+SKILL_246,Drupal,920,1.41,StackOverflow 2025 Survey
+SKILL_247,Databricks,918,1.4,StackOverflow 2025 Survey
+SKILL_248,IBM DB2,914,1.4,StackOverflow 2025 Survey
+SKILL_249,PythonAnywhere,892,1.36,StackOverflow 2025 Survey
+SKILL_250,Clickhouse,890,1.36,StackOverflow 2025 Survey
+SKILL_251,Lisp,889,1.36,StackOverflow 2025 Survey
+SKILL_252,DirectX,879,1.34,StackOverflow 2025 Survey
+SKILL_253,Rocketchat,865,1.32,StackOverflow 2025 Survey
+SKILL_254,Spyder,828,1.27,StackOverflow 2025 Survey
+SKILL_255,Meson,823,1.26,StackOverflow 2025 Survey
+SKILL_256,Strapi,815,1.25,StackOverflow 2025 Survey
+SKILL_257,CodeIgniter,812,1.24,StackOverflow 2025 Survey
+SKILL_258,Capacitor,804,1.23,StackOverflow 2025 Survey
+SKILL_259,Vultr,798,1.22,StackOverflow 2025 Survey
+SKILL_260,OpenCL,785,1.2,StackOverflow 2025 Survey
+SKILL_261,Tidyverse,768,1.17,StackOverflow 2025 Survey
+SKILL_262,Solr,766,1.17,StackOverflow 2025 Survey
+SKILL_263,Gatsby,758,1.16,StackOverflow 2025 Survey
+SKILL_264,Remix,757,1.16,StackOverflow 2025 Survey
+SKILL_265,Zulip,757,1.16,StackOverflow 2025 Survey
+SKILL_266,Roslyn,755,1.15,StackOverflow 2025 Survey
+SKILL_267,Clojure,737,1.13,StackOverflow 2025 Survey
+SKILL_268,Basecamp,737,1.13,StackOverflow 2025 Survey
+SKILL_269,OpenStack,716,1.09,StackOverflow 2025 Survey
+SKILL_270,DuckDB,710,1.09,StackOverflow 2025 Survey
+SKILL_271,Julia,684,1.05,StackOverflow 2025 Survey
+SKILL_272,QMake,678,1.04,StackOverflow 2025 Survey
+SKILL_273,Zig,667,1.02,StackOverflow 2025 Survey
+SKILL_274,Fortran,665,1.02,StackOverflow 2025 Survey
+SKILL_275,RubyMine,655,1.0,StackOverflow 2025 Survey
+SKILL_276,Solidity,644,0.98,StackOverflow 2025 Survey
+SKILL_277,Dagger,635,0.97,StackOverflow 2025 Survey
+SKILL_278,Puppet,629,0.96,StackOverflow 2025 Survey
+SKILL_279,You.com,625,0.96,StackOverflow 2025 Survey
+SKILL_280,Cody,610,0.93,StackOverflow 2025 Survey
+SKILL_281,Geany,605,0.92,StackOverflow 2025 Survey
+SKILL_282,OpenAI Codex,599,0.92,StackOverflow 2025 Survey
+SKILL_283,"Rad Studio (Delphi, C++ Builder)",596,0.91,StackOverflow 2025 Survey
+SKILL_284,Solid.js,590,0.9,StackOverflow 2025 Survey
+SKILL_285,Quarkus,585,0.89,StackOverflow 2025 Survey
+SKILL_286,Firebird,563,0.86,StackOverflow 2025 Survey
+SKILL_287,Ktor,559,0.85,StackOverflow 2025 Survey
+SKILL_288,Alibaba Cloud,548,0.84,StackOverflow 2025 Survey
+SKILL_289,Ada,542,0.83,StackOverflow 2025 Survey
+SKILL_290,Couch DB,534,0.82,StackOverflow 2025 Survey
+SKILL_291,mlflow,531,0.81,StackOverflow 2025 Survey
+SKILL_292,Erlang,522,0.8,StackOverflow 2025 Survey
+SKILL_293,Microsoft Lists,520,0.79,StackOverflow 2025 Survey
+SKILL_294,F#,512,0.78,StackOverflow 2025 Survey
+SKILL_295,Cockroachdb,507,0.77,StackOverflow 2025 Survey
+SKILL_296,IBM Cloud Or Watson,506,0.77,StackOverflow 2025 Survey
+SKILL_297,Catch2,506,0.77,StackOverflow 2025 Survey
+SKILL_298,BBEdit,506,0.77,StackOverflow 2025 Survey
+SKILL_299,Apex,502,0.77,StackOverflow 2025 Survey
+SKILL_300,Pulumi,495,0.76,StackOverflow 2025 Survey
+SKILL_301,Prolog,486,0.74,StackOverflow 2025 Survey
+SKILL_302,JAX,477,0.73,StackOverflow 2025 Survey
+SKILL_303,Whispr AI,476,0.73,StackOverflow 2025 Survey
+SKILL_304,Smartsheet,475,0.73,StackOverflow 2025 Survey
+SKILL_305,MFC,469,0.72,StackOverflow 2025 Survey
+SKILL_306,OCaml,458,0.7,StackOverflow 2025 Survey
+SKILL_307,Yii 2,454,0.69,StackOverflow 2025 Survey
+SKILL_308,Quora Poe,433,0.66,StackOverflow 2025 Survey
+SKILL_309,Shortcut,425,0.65,StackOverflow 2025 Survey
+SKILL_310,Cobol,413,0.63,StackOverflow 2025 Survey
+SKILL_311,cppunit,406,0.62,StackOverflow 2025 Survey
+SKILL_312,Chef,399,0.61,StackOverflow 2025 Survey
+SKILL_313,Scaleway,396,0.61,StackOverflow 2025 Survey
+SKILL_314,Snyk Code,392,0.6,StackOverflow 2025 Survey
+SKILL_315,Play Framework,387,0.59,StackOverflow 2025 Survey
+SKILL_316,Couchbase,353,0.54,StackOverflow 2025 Survey
+SKILL_317,Presto,323,0.49,StackOverflow 2025 Survey
+SKILL_318,Boost.Test,313,0.48,StackOverflow 2025 Survey
+SKILL_319,doctest,311,0.48,StackOverflow 2025 Survey
+SKILL_320,Elm,309,0.47,StackOverflow 2025 Survey
+SKILL_321,Colocation,307,0.47,StackOverflow 2025 Survey
+SKILL_322,SCons,292,0.45,StackOverflow 2025 Survey
+SKILL_323,Ringcentral,291,0.44,StackOverflow 2025 Survey
+SKILL_324,Crystal,253,0.39,StackOverflow 2025 Survey
+SKILL_325,ZMK,227,0.35,StackOverflow 2025 Survey
+SKILL_326,Nim,210,0.32,StackOverflow 2025 Survey
+SKILL_327,Spacemacs,204,0.31,StackOverflow 2025 Survey
+SKILL_328,Micronaut,203,0.31,StackOverflow 2025 Survey
+SKILL_329,Symphony,195,0.3,StackOverflow 2025 Survey
+SKILL_330,Replit Ghostwriter,191,0.29,StackOverflow 2025 Survey
+SKILL_331,Zephyr,184,0.28,StackOverflow 2025 Survey
+SKILL_332,Datomic,184,0.28,StackOverflow 2025 Survey
+SKILL_333,Wire,183,0.28,StackOverflow 2025 Survey
+SKILL_334,EventStoreDB,162,0.25,StackOverflow 2025 Survey
+SKILL_335,RavenDB,159,0.24,StackOverflow 2025 Survey
+SKILL_336,Lightning AI,158,0.24,StackOverflow 2025 Survey
+SKILL_337,build2,139,0.21,StackOverflow 2025 Survey
+SKILL_338,AskCodi,130,0.2,StackOverflow 2025 Survey
+SKILL_339,TiDB,127,0.19,StackOverflow 2025 Survey
+SKILL_340,Wickr,124,0.19,StackOverflow 2025 Survey
+SKILL_341,Andi,112,0.17,StackOverflow 2025 Survey
+SKILL_342,CUTE,99,0.15,StackOverflow 2025 Survey
+SKILL_343,Neeva AI,82,0.13,StackOverflow 2025 Survey
+SKILL_344,Metaphor,76,0.12,StackOverflow 2025 Survey
+SKILL_345,Unify Circuit,70,0.11,StackOverflow 2025 Survey
+SKILL_346,Coolfire Core,68,0.1,StackOverflow 2025 Survey
