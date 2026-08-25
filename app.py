@@ -14,6 +14,11 @@ from modules.gap_analyzer import analyze_skill_gap, generate_roadmap, get_100_pe
 # -------------------------------------------------------------
 st.set_page_config(page_title="SkillGapAI & Career System", page_icon="🚀", layout="wide")
 
+if "user_skills" not in st.session_state:
+    st.session_state.user_skills = None
+if "uploaded_resume_name" not in st.session_state:
+    st.session_state.uploaded_resume_name = None
+
 st.markdown("""
     <style>
     /* Dark Theme Base */
@@ -148,7 +153,9 @@ page = st.sidebar.radio("Navigation", [
 st.sidebar.markdown("---")
 st.sidebar.subheader("User Profile Settings")
 
-experience_type = st.sidebar.selectbox("Experience Level", ["Fresher", "Experienced"])
+experience_type = st.sidebar.selectbox(
+    "Experience Level", ["Fresher", "Experienced"], key="experience_type"
+)
 
 # Load Specializations safely
 if os.path.exists("data/specializations.csv"):
@@ -160,7 +167,9 @@ if os.path.exists("data/specializations.csv"):
 else:
     spec_options = ["DevOps", "Full-Stack", "Back-end", "Front-end", "Cloud infrastructure", "Blockchain"]
 
-selected_spec = st.sidebar.selectbox("Preferred Specialization", spec_options)
+selected_spec = st.sidebar.selectbox(
+    "Preferred Specialization", spec_options, key="selected_spec"
+)
 
 if experience_type == "Experienced":
     current_role = st.sidebar.text_input("Current Role", "Software Engineer")
@@ -173,17 +182,26 @@ if page == "📄 Resume Matcher & Recommendations":
     st.title("🚀 Resume-Based Career Recommendation System")
     st.write("Upload your PDF resume to analyze skill coverage, role matches, and customized action plans.")
 
-    uploaded_file = st.file_uploader("Upload your Resume (PDF)", type=["pdf"])
+    uploaded_file = st.file_uploader("Upload your Resume (PDF)", type=["pdf"], key="resume_uploader")
 
     if uploaded_file is not None:
-        st.success("Resume uploaded successfully!")
-        
         with st.spinner("Parsing resume and analyzing skills..."):
-            user_skills = extract_skills(uploaded_file)
-            
-        if not user_skills:
-            st.warning("No skills detected matching canonical dataset. Try uploading a text-searchable PDF resume.")
-        else:
+            st.session_state.user_skills = extract_skills(uploaded_file)
+            st.session_state.uploaded_resume_name = uploaded_file.name
+        st.success(f"Resume '{uploaded_file.name}' uploaded and analyzed successfully!")
+
+    elif st.session_state.user_skills:
+        st.info(
+            f"Showing results for previously uploaded resume: "
+            f"**{st.session_state.uploaded_resume_name}**. "
+            f"Upload a new PDF above to replace it."
+        )
+
+    user_skills = st.session_state.user_skills
+
+    if not user_skills:
+        st.warning("No skills detected matching canonical dataset. Try uploading a text-searchable PDF resume.")
+    else:
             # 1. Detected Skills
             st.subheader("1. Detected Skills")
             st.markdown(render_badges(user_skills), unsafe_allow_html=True)
