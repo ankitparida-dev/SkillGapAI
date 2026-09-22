@@ -2,15 +2,21 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, TrendingUp } from 'lucide-react';
 import { difficultyColors } from '../../utils/mockData';
+import { useToast } from '../../context/ToastContext';
 
 export default function RoleCard({ role }) {
   const navigate = useNavigate();
+  const toast = useToast();
   const diff = difficultyColors[role.difficulty];
 
   const handleClick = () => {
-    // Later, we'll fetch real analysis for this role.
-    // For now, route to /results with the role ID.
-    navigate('/results', { state: { roleId: role.id, role: role.role } });
+    toast.info(`Analyzing for ${role.role}...`);
+    navigate('/results', {
+      state: {
+        roleId: role.id,
+        targetRole: role.role,
+      },
+    });
   };
 
   return (

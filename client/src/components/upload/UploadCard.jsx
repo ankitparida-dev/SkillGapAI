@@ -10,34 +10,41 @@ import {
   FileText,
 } from 'lucide-react';
 import Stepper from './Stepper';
+import { useToast } from '../../context/ToastContext';
 
 const MAX_FILE_SIZE = 200 * 1024 * 1024; // 200 MB
 
 export default function UploadCard() {
   const navigate = useNavigate();
+  const toast = useToast();
   const [file, setFile] = useState(null);
   const [error, setError] = useState('');
   const [targetRole, setTargetRole] = useState('');
 
-  const onDrop = useCallback((acceptedFiles, rejectedFiles) => {
-    setError('');
+  const onDrop = useCallback(
+    (acceptedFiles, rejectedFiles) => {
+      setError('');
 
-    if (rejectedFiles.length > 0) {
-      const rejection = rejectedFiles[0];
-      if (rejection.errors[0]?.code === 'file-too-large') {
-        setError('File is too large. Maximum size is 200 MB.');
-      } else if (rejection.errors[0]?.code === 'file-invalid-type') {
-        setError('Only PDF files are allowed.');
-      } else {
-        setError('Invalid file. Please upload a PDF.');
+      if (rejectedFiles.length > 0) {
+        const rejection = rejectedFiles[0];
+        let msg = 'Invalid file. Please upload a PDF.';
+        if (rejection.errors[0]?.code === 'file-too-large') {
+          msg = 'File is too large. Maximum size is 200 MB.';
+        } else if (rejection.errors[0]?.code === 'file-invalid-type') {
+          msg = 'Only PDF files are allowed.';
+        }
+        setError(msg);
+        toast.error(msg);
+        return;
       }
-      return;
-    }
 
-    if (acceptedFiles.length > 0) {
-      setFile(acceptedFiles[0]);
-    }
-  }, []);
+      if (acceptedFiles.length > 0) {
+        setFile(acceptedFiles[0]);
+        toast.success(`${acceptedFiles[0].name} ready to analyze`);
+      }
+    },
+    [toast]
+  );
 
   const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
     onDrop,
@@ -52,18 +59,23 @@ export default function UploadCard() {
     e.stopPropagation();
     setFile(null);
     setError('');
+    toast.info('File removed');
   };
 
   const handleAnalyze = () => {
     if (!file) {
       setError('Please upload a resume first.');
+      toast.warning('Upload a resume to continue');
       return;
     }
-    // TODO: In a later step, send the file + targetRole to the backend
-    //       (POST /api/analyze) and pass the real result to /results.
-    //       For now, we navigate with the mock analysis.
+
+    toast.info('Analyzing your resume...');
     navigate('/results', {
-      state: { targetRole: targetRole || 'Frontend Developer' },
+      state: {
+        fileName: file.name,
+        fileSize: file.size,
+        targetRole: targetRole.trim() || 'Frontend Developer',
+      },
     });
   };
 

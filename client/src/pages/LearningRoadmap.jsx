@@ -5,13 +5,28 @@ import { fullRoadmap } from '../utils/mockData';
 import ProgressBar from '../components/roadmap/ProgressBar';
 import WeekCard from '../components/roadmap/WeekCard';
 import useRoadmapProgress from '../hooks/useRoadmapProgress';
+import { useToast } from '../context/ToastContext';
 
 export default function LearningRoadmap() {
   const navigate = useNavigate();
+  const toast = useToast();
   const { completed, toggle, reset } = useRoadmapProgress();
 
   const totalWeeks = fullRoadmap.length;
   const completedCount = completed.length;
+
+  const handleReset = () => {
+    reset();
+    toast.info('Roadmap progress reset');
+  };
+
+  const handleToggleWeek = (id) => {
+    const wasCompleted = completed.includes(id);
+    toggle(id);
+    toast.success(
+      wasCompleted ? 'Week marked as incomplete' : 'Week marked as complete'
+    );
+  };
 
   return (
     <div>
@@ -29,13 +44,14 @@ export default function LearningRoadmap() {
               Your Learning Roadmap
             </h1>
             <p className="text-slate-500 dark:text-slate-400 text-sm sm:text-base max-w-2xl">
-              A step-by-step plan to close your skill gaps and land your target role.
+              A step-by-step plan to close your skill gaps and land your target
+              role.
             </p>
           </div>
 
           {completedCount > 0 && (
             <button
-              onClick={reset}
+              onClick={handleReset}
               className="self-start flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 px-3 py-2 rounded-lg transition-colors"
             >
               <RotateCcw size={14} /> Reset progress
@@ -56,12 +72,12 @@ export default function LearningRoadmap() {
             key={week.id}
             week={week}
             isCompleted={completed.includes(week.id)}
-            onToggle={toggle}
+            onToggle={handleToggleWeek}
           />
         ))}
       </div>
 
-      {/* CTA at the bottom */}
+      {/* CTA at bottom */}
       {completedCount === totalWeeks ? (
         <div className="mt-6 bg-gradient-to-br from-emerald-50 to-emerald-100/50 dark:from-emerald-950/40 dark:to-emerald-900/20 border border-emerald-200 dark:border-emerald-900/60 rounded-2xl p-6 flex items-start gap-4">
           <div className="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center shrink-0">

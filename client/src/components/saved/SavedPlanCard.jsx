@@ -8,9 +8,11 @@ import {
   CheckCircle2,
   Clock,
 } from 'lucide-react';
+import { useToast } from '../../context/ToastContext';
 
 export default function SavedPlanCard({ plan, onDelete }) {
   const navigate = useNavigate();
+  const toast = useToast();
 
   const formattedDate = new Date(plan.savedAt).toLocaleDateString('en-US', {
     month: 'short',
@@ -19,13 +21,16 @@ export default function SavedPlanCard({ plan, onDelete }) {
   });
 
   const handleOpen = () => {
-    navigate('/results', { state: { planId: plan.id, role: plan.role } });
+    navigate('/results', {
+      state: { planId: plan.id, targetRole: plan.role },
+    });
   };
 
   const handleDelete = (e) => {
     e.stopPropagation();
     if (window.confirm(`Delete the saved plan for "${plan.role}"?`)) {
       onDelete(plan.id);
+      toast.success(`"${plan.role}" deleted`);
     }
   };
 
@@ -46,7 +51,6 @@ export default function SavedPlanCard({ plan, onDelete }) {
           </div>
         </div>
 
-        {/* Status badge */}
         <span
           className={`text-[10px] font-semibold px-2 py-1 rounded-md whitespace-nowrap ${
             plan.status === 'Completed'
