@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { Bookmark, Search, SearchX, Trash2, Upload } from 'lucide-react';
 import useSavedPlans from '../hooks/useSavedPlans';
 import SavedPlanCard from '../components/saved/SavedPlanCard';
+import Skeleton from '../components/ui/Skeleton';
+import useDelayedReady from '../hooks/useDelayedReady';
+import { useToast } from '../context/ToastContext';
 
 const SORT_OPTIONS = [
   { value: 'recent', label: 'Most recent' },
@@ -12,9 +15,11 @@ const SORT_OPTIONS = [
 
 export default function SavedPlans() {
   const navigate = useNavigate();
+  const toast = useToast();
   const { plans, remove, clearAll } = useSavedPlans();
   const [query, setQuery] = useState('');
   const [sortBy, setSortBy] = useState('recent');
+  const ready = useDelayedReady(500);
 
   const filtered = useMemo(() => {
     const q = query.toLowerCase().trim();
@@ -36,8 +41,60 @@ export default function SavedPlans() {
   const handleClearAll = () => {
     if (window.confirm('Delete all saved plans? This cannot be undone.')) {
       clearAll();
+      toast.success('All saved plans cleared');
     }
   };
+
+  // Skeleton loading state
+  if (!ready) {
+    return (
+      <div>
+        {/* Header skeleton */}
+        <div className="mb-6 lg:mb-8">
+          <Skeleton className="h-3 w-20 mb-2" />
+          <Skeleton className="h-9 w-64 mb-2" />
+          <Skeleton className="h-4 w-96 max-w-full" />
+        </div>
+
+        {/* Filters skeleton */}
+        <div className="flex flex-col sm:flex-row gap-3 mb-6">
+          <Skeleton className="h-11 flex-1 max-w-md rounded-lg" />
+          <Skeleton className="h-11 w-40 rounded-lg" />
+        </div>
+
+        {/* Count skeleton */}
+        <Skeleton className="h-3 w-40 mb-4" />
+
+        {/* Grid skeleton */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          {[...Array(3)].map((_, i) => (
+            <div
+              key={i}
+              className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5"
+            >
+              <div className="flex justify-between mb-3">
+                <div className="flex-1">
+                  <Skeleton className="h-5 w-32 mb-2" />
+                  <Skeleton className="h-3 w-24" />
+                </div>
+                <Skeleton className="h-6 w-20 rounded-md" />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 mb-4">
+                <Skeleton className="h-16 w-full rounded-lg" />
+                <Skeleton className="h-16 w-full rounded-lg" />
+              </div>
+
+              <div className="flex justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+                <Skeleton className="h-4 w-16" />
+                <Skeleton className="h-4 w-24" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -71,7 +128,6 @@ export default function SavedPlans() {
       </div>
 
       {plans.length === 0 ? (
-        /* Empty state */
         <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-12 text-center max-w-xl mx-auto">
           <div className="w-14 h-14 rounded-full bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center mx-auto mb-4">
             <Bookmark size={22} className="text-blue-600 dark:text-blue-400" />
@@ -91,9 +147,7 @@ export default function SavedPlans() {
         </div>
       ) : (
         <>
-          {/* Filters */}
           <div className="flex flex-col sm:flex-row gap-3 mb-6">
-            {/* Search */}
             <div className="relative flex-1 max-w-md">
               <Search
                 size={18}
@@ -108,7 +162,6 @@ export default function SavedPlans() {
               />
             </div>
 
-            {/* Sort */}
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
@@ -122,20 +175,14 @@ export default function SavedPlans() {
             </select>
           </div>
 
-          {/* Results count */}
           <p className="text-xs text-slate-400 dark:text-slate-500 mb-4">
             Showing {filtered.length} of {plans.length} plans
           </p>
 
-          {/* Grid or empty-search state */}
           {filtered.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
               {filtered.map((plan) => (
-                <SavedPlanCard
-                  key={plan.id}
-                  plan={plan}
-                  onDelete={remove}
-                />
+                <SavedPlanCard key={plan.id} plan={plan} onDelete={remove} />
               ))}
             </div>
           ) : (

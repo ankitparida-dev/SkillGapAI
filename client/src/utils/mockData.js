@@ -313,6 +313,7 @@ export const resourceTypeColors = {
 export const initialSavedPlans = [
   {
     id: 'plan-1',
+    key: 'frontend-developer-demo',
     role: 'Frontend Developer',
     savedAt: '2026-09-20T10:30:00.000Z',
     atsScore: 78,
@@ -321,6 +322,7 @@ export const initialSavedPlans = [
   },
   {
     id: 'plan-2',
+    key: 'data-analyst-demo',
     role: 'Data Analyst',
     savedAt: '2026-09-18T14:15:00.000Z',
     atsScore: 82,
@@ -329,6 +331,7 @@ export const initialSavedPlans = [
   },
   {
     id: 'plan-3',
+    key: 'product-manager-demo',
     role: 'Product Manager',
     savedAt: '2026-09-14T09:00:00.000Z',
     atsScore: 71,
