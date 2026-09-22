@@ -6,9 +6,9 @@ PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-from modules.parser import extract_skills
-from modules.recommender import calculate_recommendations
-from modules.gap_analyzer import analyze_skill_gap, generate_roadmap, get_100_percent_suggestions
+from ml_engine.modules.parser import extract_skills
+from ml_engine.modules.recommender import calculate_recommendations
+from ml_engine.modules.gap_analyzer import analyze_skill_gap, generate_roadmap, get_100_percent_suggestions
 
 def test_pipeline():
     print("=" * 60)
