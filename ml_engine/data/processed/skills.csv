@@ -1,0 +1,2492 @@
+skill_id,skill_name,survey_mention_count,market_adoption_pct,source
+SKILL_001,Visual Studio Code,42751,65.33,StackOverflow 2024 Survey
+SKILL_002,ChatGPT,37923,77.2,StackOverflow 2025 Survey
+SKILL_003,JavaScript,37492,57.29,StackOverflow 2024 Survey
+SKILL_004,HTML/CSS,31816,48.62,StackOverflow 2024 Survey
+SKILL_005,Python,30719,46.94,StackOverflow 2024 Survey
+SKILL_006,SQL,30682,46.89,StackOverflow 2024 Survey
+SKILL_007,Microsoft Teams,29793,60.65,StackOverflow 2025 Survey
+SKILL_008,Docker,29219,44.65,StackOverflow 2024 Survey
+SKILL_009,npm,26866,41.06,StackOverflow 2024 Survey
+SKILL_010,Jira,25677,52.27,StackOverflow 2025 Survey
+SKILL_011,PostgreSQL,25536,39.02,StackOverflow 2024 Survey
+SKILL_012,Slack,24643,50.17,StackOverflow 2025 Survey
+SKILL_013,TypeScript,23150,35.38,StackOverflow 2024 Survey
+SKILL_014,Zoom,22438,45.68,StackOverflow 2025 Survey
+SKILL_015,Amazon Web Services (AWS),22191,33.91,StackOverflow 2024 Survey
+SKILL_016,Discord,21568,43.91,StackOverflow 2025 Survey
+SKILL_017,MySQL,21099,32.24,StackOverflow 2024 Survey
+SKILL_018,Google Meet,20885,42.52,StackOverflow 2025 Survey
+SKILL_019,Bash,20412,31.19,StackOverflow 2024 Survey
+SKILL_020,Node.js,19772,30.22,StackOverflow 2024 Survey
+SKILL_021,React,19167,29.29,StackOverflow 2024 Survey
+SKILL_022,GitHub Copilot,19032,38.74,StackOverflow 2025 Survey
+SKILL_023,Java,18239,27.87,StackOverflow 2024 Survey
+SKILL_024,Whatsapp,17586,35.8,StackOverflow 2025 Survey
+SKILL_025,Pip,17561,26.84,StackOverflow 2024 Survey
+SKILL_026,SQLite,17365,26.54,StackOverflow 2024 Survey
+SKILL_027,Visual Studio,17021,26.01,StackOverflow 2024 Survey
+SKILL_028,C#,16318,24.94,StackOverflow 2024 Survey
+SKILL_029,Confluence,15779,32.12,StackOverflow 2025 Survey
+SKILL_030,IntelliJ IDEA,15555,23.77,StackOverflow 2024 Survey
+SKILL_031,Markdown File,14509,29.54,StackOverflow 2025 Survey
+SKILL_032,Notepad++,13874,21.2,StackOverflow 2024 Survey
+SKILL_033,C++,13827,21.13,StackOverflow 2024 Survey
+SKILL_034,Microsoft SQL Server,13275,20.29,StackOverflow 2024 Survey
+SKILL_035,MongoDB,13007,19.88,StackOverflow 2024 Survey
+SKILL_036,Microsoft Azure,12850,19.64,StackOverflow 2024 Survey
+SKILL_037,Vim,12523,19.14,StackOverflow 2024 Survey
+SKILL_038,C,12184,18.62,StackOverflow 2024 Survey
+SKILL_039,Homebrew,12081,18.46,StackOverflow 2024 Survey
+SKILL_040,Telegram,11614,23.64,StackOverflow 2025 Survey
+SKILL_041,Google Cloud,11605,17.73,StackOverflow 2024 Survey
+SKILL_042,.NET (5+),11542,17.64,StackOverflow 2024 Survey
+SKILL_043,Make,11259,17.21,StackOverflow 2024 Survey
+SKILL_044,Google Gemini,11056,22.51,StackOverflow 2025 Survey
+SKILL_045,PHP,10951,16.74,StackOverflow 2024 Survey
+SKILL_046,Vite,10804,16.51,StackOverflow 2024 Survey
+SKILL_047,Rasberry Pi,10783,21.95,StackOverflow 2025 Survey
+SKILL_048,Kubernetes,10503,16.05,StackOverflow 2024 Survey
+SKILL_049,Redis,10463,15.99,StackOverflow 2024 Survey
+SKILL_050,jQuery,10381,15.86,StackOverflow 2024 Survey
+SKILL_051,Yarn,10209,15.6,StackOverflow 2024 Survey
+SKILL_052,Webpack,9970,15.24,StackOverflow 2024 Survey
+SKILL_053,NumPy,9718,14.85,StackOverflow 2024 Survey
+SKILL_054,Pandas,9501,14.52,StackOverflow 2024 Survey
+SKILL_055,Trello,9486,19.31,StackOverflow 2025 Survey
+SKILL_056,Android Studio,9379,14.33,StackOverflow 2024 Survey
+SKILL_057,Notion,9082,18.49,StackOverflow 2025 Survey
+SKILL_058,MariaDB,8991,13.74,StackOverflow 2024 Survey
+SKILL_059,GitHub Discussions,8925,18.17,StackOverflow 2025 Survey
+SKILL_060,PyCharm,8781,13.42,StackOverflow 2024 Survey
+SKILL_061,NuGet,8703,13.3,StackOverflow 2024 Survey
+SKILL_062,Next.js,8681,13.27,StackOverflow 2024 Survey
+SKILL_063,Express,8614,13.16,StackOverflow 2024 Survey
+SKILL_064,Maven (build tool),8435,12.89,StackOverflow 2024 Survey
+SKILL_065,Arduino,8340,16.98,StackOverflow 2025 Survey
+SKILL_066,PowerShell,8328,12.73,StackOverflow 2024 Survey
+SKILL_067,Visual Studio Solution,8315,12.71,StackOverflow 2024 Survey
+SKILL_068,Gradle,8310,12.7,StackOverflow 2024 Survey
+SKILL_069,Angular,8306,12.69,StackOverflow 2024 Survey
+SKILL_070,ASP.NET CORE,8187,12.51,StackOverflow 2024 Survey
+SKILL_071,Azure Devops,8147,16.58,StackOverflow 2025 Survey
+SKILL_072,GNU GCC,8132,16.55,StackOverflow 2025 Survey
+SKILL_073,Go,8103,12.38,StackOverflow 2024 Survey
+SKILL_074,CMake,7905,16.09,StackOverflow 2025 Survey
+SKILL_075,Rust,7559,11.55,StackOverflow 2024 Survey
+SKILL_076,.NET Framework (1.0 - 4.8),7525,11.5,StackOverflow 2024 Survey
+SKILL_077,Vue.js,7483,11.44,StackOverflow 2024 Survey
+SKILL_078,Jupyter Notebook,7432,11.36,StackOverflow 2024 Survey
+SKILL_079,Bing AI,7305,14.87,StackOverflow 2025 Survey
+SKILL_080,Neovim,7239,11.06,StackOverflow 2024 Survey
+SKILL_081,Cloudflare,6974,10.66,StackOverflow 2024 Survey
+SKILL_082,Skype,6890,14.03,StackOverflow 2025 Survey
+SKILL_083,Miro,6884,14.01,StackOverflow 2025 Survey
+SKILL_084,Elasticsearch,6533,9.98,StackOverflow 2024 Survey
+SKILL_085,Signal,6476,13.18,StackOverflow 2025 Survey
+SKILL_086,Obsidian,6474,13.18,StackOverflow 2025 Survey
+SKILL_087,Firebase,6443,9.85,StackOverflow 2024 Survey
+SKILL_088,Sublime Text,6332,9.68,StackOverflow 2024 Survey
+SKILL_089,Visual Studio Intellicode,6296,12.82,StackOverflow 2025 Survey
+SKILL_090,ASP.NET,6265,9.57,StackOverflow 2024 Survey
+SKILL_091,Flask,6245,9.54,StackOverflow 2024 Survey
+SKILL_092,Google Chat,6167,12.55,StackOverflow 2025 Survey
+SKILL_093,Spring Boot,6165,9.42,StackOverflow 2024 Survey
+SKILL_094,MSBuild,5973,9.13,StackOverflow 2024 Survey
+SKILL_095,Django,5835,8.92,StackOverflow 2024 Survey
+SKILL_096,Terraform,5754,8.79,StackOverflow 2024 Survey
+SKILL_097,WordPress,5711,8.73,StackOverflow 2024 Survey
+SKILL_098,APT,5669,8.66,StackOverflow 2024 Survey
+SKILL_099,Kotlin,5665,8.66,StackOverflow 2024 Survey
+SKILL_100,Vercel,5491,8.39,StackOverflow 2024 Survey
+SKILL_101,Eclipse,5447,8.32,StackOverflow 2024 Survey
+SKILL_102,Xcode,5411,8.27,StackOverflow 2024 Survey
+SKILL_103,Digital Ocean,5409,8.27,StackOverflow 2024 Survey
+SKILL_104,Nano,5364,8.2,StackOverflow 2024 Survey
+SKILL_105,Oracle,5273,8.06,StackOverflow 2024 Survey
+SKILL_106,Spring Framework,5091,7.78,StackOverflow 2024 Survey
+SKILL_107,RabbitMQ,5010,7.66,StackOverflow 2024 Survey
+SKILL_108,Scikit-Learn,4849,7.41,StackOverflow 2024 Survey
+SKILL_109,PyTorch,4846,7.41,StackOverflow 2024 Survey
+SKILL_110,pnpm,4836,7.39,StackOverflow 2024 Survey
+SKILL_111,FastAPI,4800,7.34,StackOverflow 2024 Survey
+SKILL_112,LLVM's Clang,4771,9.71,StackOverflow 2025 Survey
+SKILL_113,Composer,4767,7.28,StackOverflow 2024 Survey
+SKILL_114,Chocolatey,4746,7.25,StackOverflow 2024 Survey
+SKILL_115,TensorFlow,4638,7.09,StackOverflow 2024 Survey
+SKILL_116,Cargo,4398,8.95,StackOverflow 2025 Survey
+SKILL_117,Ninja,4389,8.93,StackOverflow 2025 Survey
+SKILL_118,WebStorm,4360,6.66,StackOverflow 2024 Survey
+SKILL_119,Apache Kafka,4308,6.58,StackOverflow 2024 Survey
+SKILL_120,Flutter,4293,6.56,StackOverflow 2024 Survey
+SKILL_121,Ansible,4272,6.53,StackOverflow 2024 Survey
+SKILL_122,Dynamodb,4138,6.32,StackOverflow 2024 Survey
+SKILL_123,Opencv,3961,6.05,StackOverflow 2024 Survey
+SKILL_124,Supabase,3845,5.88,StackOverflow 2024 Survey
+SKILL_125,Laravel,3834,5.86,StackOverflow 2024 Survey
+SKILL_126,React Native,3832,5.86,StackOverflow 2024 Survey
+SKILL_127,Heroku,3798,5.8,StackOverflow 2024 Survey
+SKILL_128,Wikis,3776,7.69,StackOverflow 2025 Survey
+SKILL_129,Claude,3760,7.65,StackOverflow 2025 Survey
+SKILL_130,Lua,3728,5.7,StackOverflow 2024 Survey
+SKILL_131,Pacman,3702,5.66,StackOverflow 2024 Survey
+SKILL_132,Dart,3594,5.49,StackOverflow 2024 Survey
+SKILL_133,PhpStorm,3428,5.24,StackOverflow 2024 Survey
+SKILL_134,Qt,3360,5.13,StackOverflow 2024 Survey
+SKILL_135,Cisco Webex Teams,3333,6.79,StackOverflow 2025 Survey
+SKILL_136,Rider,3317,5.07,StackOverflow 2024 Survey
+SKILL_137,AngularJS,3292,5.03,StackOverflow 2024 Survey
+SKILL_138,Netlify,3238,4.95,StackOverflow 2024 Survey
+SKILL_139,Assembly,3233,4.94,StackOverflow 2024 Survey
+SKILL_140,Unity 3D,3179,4.86,StackOverflow 2024 Survey
+SKILL_141,Ruby,3147,4.81,StackOverflow 2024 Survey
+SKILL_142,Svelte,3146,4.81,StackOverflow 2024 Survey
+SKILL_143,OpenGL,3122,4.77,StackOverflow 2024 Survey
+SKILL_144,VMware,3043,4.65,StackOverflow 2024 Survey
+SKILL_145,Firebase Realtime Database,3018,4.61,StackOverflow 2024 Survey
+SKILL_146,Electron,2961,4.52,StackOverflow 2024 Survey
+SKILL_147,DataGrip,2948,4.51,StackOverflow 2024 Survey
+SKILL_148,Cloud Firestore,2842,4.34,StackOverflow 2024 Survey
+SKILL_149,NestJS,2832,4.33,StackOverflow 2024 Survey
+SKILL_150,Swift,2829,4.32,StackOverflow 2024 Survey
+SKILL_151,Codeium,2809,5.72,StackOverflow 2025 Survey
+SKILL_152,VSCodium,2807,4.29,StackOverflow 2024 Survey
+SKILL_153,IPython,2732,4.18,StackOverflow 2024 Survey
+SKILL_154,CLion,2695,4.12,StackOverflow 2024 Survey
+SKILL_155,Podman,2682,4.1,StackOverflow 2024 Survey
+SKILL_156,CUDA,2658,5.41,StackOverflow 2025 Survey
+SKILL_157,R,2595,5.28,StackOverflow 2025 Survey
+SKILL_158,WolframAlpha,2567,5.23,StackOverflow 2025 Survey
+SKILL_159,BigQuery,2531,5.15,StackOverflow 2025 Survey
+SKILL_160,Visual Basic (.Net),2499,5.09,StackOverflow 2025 Survey
+SKILL_161,MSVC,2482,5.05,StackOverflow 2025 Survey
+SKILL_162,Perplexity AI,2462,5.01,StackOverflow 2025 Survey
+SKILL_163,Emacs,2446,4.98,StackOverflow 2025 Survey
+SKILL_164,MATLAB,2378,4.84,StackOverflow 2025 Survey
+SKILL_165,Blazor,2378,4.84,StackOverflow 2025 Survey
+SKILL_166,Godot,2363,4.81,StackOverflow 2025 Survey
+SKILL_167,Tabnine,2331,4.75,StackOverflow 2025 Survey
+SKILL_168,Asana,2323,4.73,StackOverflow 2025 Survey
+SKILL_169,Hetzner,2301,4.68,StackOverflow 2025 Survey
+SKILL_170,Ruby on Rails,2294,4.67,StackOverflow 2025 Survey
+SKILL_171,VBA,2248,4.58,StackOverflow 2025 Survey
+SKILL_172,Microsoft Access,2193,4.46,StackOverflow 2025 Survey
+SKILL_173,Mattermost,2172,4.42,StackOverflow 2025 Survey
+SKILL_174,Clickup,2149,4.37,StackOverflow 2025 Survey
+SKILL_175,Bun,2050,4.17,StackOverflow 2025 Survey
+SKILL_176,Doxygen,2045,4.16,StackOverflow 2025 Survey
+SKILL_177,Hugging Face Transformers,2038,4.15,StackOverflow 2025 Survey
+SKILL_178,Apache Spark,2016,4.1,StackOverflow 2025 Survey
+SKILL_179,H2,2006,4.08,StackOverflow 2025 Survey
+SKILL_180,Groovy,2004,4.08,StackOverflow 2025 Survey
+SKILL_181,SwiftUI,1986,4.04,StackOverflow 2025 Survey
+SKILL_182,Keras,1968,4.01,StackOverflow 2025 Survey
+SKILL_183,Goland,1893,3.85,StackOverflow 2025 Survey
+SKILL_184,Matrix,1887,3.84,StackOverflow 2025 Survey
+SKILL_185,Phind,1759,3.58,StackOverflow 2025 Survey
+SKILL_186,Nuxt.js,1753,3.57,StackOverflow 2025 Survey
+SKILL_187,Cosmos DB,1746,3.55,StackOverflow 2025 Survey
+SKILL_188,Symfony,1726,3.12,StackOverflow 2025 Survey
+SKILL_189,Google Test,1678,3.42,StackOverflow 2025 Survey
+SKILL_190,Netbeans,1671,3.4,StackOverflow 2025 Survey
+SKILL_191,Unreal Engine,1639,3.34,StackOverflow 2025 Survey
+SKILL_192,Lucid,1638,3.33,StackOverflow 2025 Survey
+SKILL_193,RStudio,1613,3.28,StackOverflow 2025 Survey
+SKILL_194,Jitsi,1594,3.24,StackOverflow 2025 Survey
+SKILL_195,Htmx,1591,3.24,StackOverflow 2025 Survey
+SKILL_196,Scala,1547,3.15,StackOverflow 2025 Survey
+SKILL_197,Qt Creator,1546,3.15,StackOverflow 2025 Survey
+SKILL_198,IRC,1541,3.14,StackOverflow 2025 Survey
+SKILL_199,Ant,1539,3.13,StackOverflow 2025 Survey
+SKILL_200,Perl,1482,3.02,StackOverflow 2025 Survey
+SKILL_201,Meta AI,1472,3.0,StackOverflow 2025 Survey
+SKILL_202,Astro,1462,2.98,StackOverflow 2025 Survey
+SKILL_203,Redmine,1452,2.96,StackOverflow 2025 Survey
+SKILL_204,Nix,1450,2.95,StackOverflow 2025 Survey
+SKILL_205,.NET MAUI,1446,2.94,StackOverflow 2025 Survey
+SKILL_206,"Linode, now Akamai",1425,2.9,StackOverflow 2025 Survey
+SKILL_207,Linear,1413,2.88,StackOverflow 2025 Survey
+SKILL_208,GDScript,1402,2.85,StackOverflow 2025 Survey
+SKILL_209,OVH,1397,2.84,StackOverflow 2025 Survey
+SKILL_210,Managed Hosting,1386,2.82,StackOverflow 2025 Survey
+SKILL_211,Microsoft Planner,1366,2.78,StackOverflow 2025 Survey
+SKILL_212,Snowflake,1364,2.78,StackOverflow 2025 Survey
+SKILL_213,Ruff,1355,2.76,StackOverflow 2025 Survey
+SKILL_214,PlatformIO,1348,2.74,StackOverflow 2025 Survey
+SKILL_215,InfluxDB,1338,2.72,StackOverflow 2025 Survey
+SKILL_216,Xamarin,1333,2.71,StackOverflow 2025 Survey
+SKILL_217,Oracle Cloud Infrastructure (OCI),1332,2.71,StackOverflow 2025 Survey
+SKILL_218,Render,1305,2.66,StackOverflow 2025 Survey
+SKILL_219,Objective-C,1283,2.61,StackOverflow 2025 Survey
+SKILL_220,Stack Overflow for Teams,1274,2.59,StackOverflow 2025 Survey
+SKILL_221,Cassandra,1268,2.58,StackOverflow 2025 Survey
+SKILL_222,Code::Blocks,1247,2.54,StackOverflow 2025 Survey
+SKILL_223,Elixir,1243,2.53,StackOverflow 2025 Survey
+SKILL_224,Monday.com,1211,2.47,StackOverflow 2025 Survey
+SKILL_225,Amazon Q,1202,2.45,StackOverflow 2025 Survey
+SKILL_226,Haskell,1193,2.43,StackOverflow 2025 Survey
+SKILL_227,Fly.io,1189,2.42,StackOverflow 2025 Survey
+SKILL_228,GTK,1176,2.39,StackOverflow 2025 Survey
+SKILL_229,YouTrack,1173,2.39,StackOverflow 2025 Survey
+SKILL_230,Ionic,1132,2.3,StackOverflow 2025 Survey
+SKILL_231,Airtable,1130,2.3,StackOverflow 2025 Survey
+SKILL_232,OpenShift,1120,2.28,StackOverflow 2025 Survey
+SKILL_233,Tauri,1114,2.27,StackOverflow 2025 Survey
+SKILL_234,Delphi,1073,2.18,StackOverflow 2025 Survey
+SKILL_235,Kate,1070,2.18,StackOverflow 2025 Survey
+SKILL_236,Fastify,1070,2.18,StackOverflow 2025 Survey
+SKILL_237,Hadoop,1047,2.13,StackOverflow 2025 Survey
+SKILL_238,Cordova,1011,2.06,StackOverflow 2025 Survey
+SKILL_239,Databricks SQL,1003,2.04,StackOverflow 2025 Survey
+SKILL_240,Neo4J,998,2.03,StackOverflow 2025 Survey
+SKILL_241,Fleet,981,2.0,StackOverflow 2025 Survey
+SKILL_242,Helix,979,1.99,StackOverflow 2025 Survey
+SKILL_243,Deno,943,1.92,StackOverflow 2025 Survey
+SKILL_244,MicroPython,942,1.92,StackOverflow 2025 Survey
+SKILL_245,Phoenix,930,1.89,StackOverflow 2025 Survey
+SKILL_246,Drupal,920,1.87,StackOverflow 2025 Survey
+SKILL_247,Databricks,918,1.87,StackOverflow 2025 Survey
+SKILL_248,IBM DB2,914,1.86,StackOverflow 2025 Survey
+SKILL_249,PythonAnywhere,892,1.82,StackOverflow 2025 Survey
+SKILL_250,Clickhouse,890,1.81,StackOverflow 2025 Survey
+SKILL_251,Lisp,889,1.81,StackOverflow 2025 Survey
+SKILL_252,DirectX,879,1.79,StackOverflow 2025 Survey
+SKILL_253,Rocketchat,865,1.76,StackOverflow 2025 Survey
+SKILL_254,Spyder,828,1.69,StackOverflow 2025 Survey
+SKILL_255,Meson,823,1.68,StackOverflow 2025 Survey
+SKILL_256,Strapi,815,1.66,StackOverflow 2025 Survey
+SKILL_257,CodeIgniter,812,1.65,StackOverflow 2025 Survey
+SKILL_258,Capacitor,804,1.64,StackOverflow 2025 Survey
+SKILL_259,Vultr,798,1.62,StackOverflow 2025 Survey
+SKILL_260,OpenCL,785,1.6,StackOverflow 2025 Survey
+SKILL_261,Tidyverse,768,1.56,StackOverflow 2025 Survey
+SKILL_262,Solr,766,1.56,StackOverflow 2025 Survey
+SKILL_263,Gatsby,758,1.54,StackOverflow 2025 Survey
+SKILL_264,Zulip,757,1.54,StackOverflow 2025 Survey
+SKILL_265,Remix,757,1.54,StackOverflow 2025 Survey
+SKILL_266,Roslyn,755,1.54,StackOverflow 2025 Survey
+SKILL_267,Basecamp,737,1.5,StackOverflow 2025 Survey
+SKILL_268,Clojure,737,1.5,StackOverflow 2025 Survey
+SKILL_269,OpenStack,716,1.46,StackOverflow 2025 Survey
+SKILL_270,DuckDB,710,1.45,StackOverflow 2025 Survey
+SKILL_271,Julia,684,1.39,StackOverflow 2025 Survey
+SKILL_272,QMake,678,1.38,StackOverflow 2025 Survey
+SKILL_273,Zig,667,1.36,StackOverflow 2025 Survey
+SKILL_274,Fortran,665,1.35,StackOverflow 2025 Survey
+SKILL_275,RubyMine,655,1.33,StackOverflow 2025 Survey
+SKILL_276,Solidity,644,1.31,StackOverflow 2025 Survey
+SKILL_277,Dagger,635,1.29,StackOverflow 2025 Survey
+SKILL_278,Puppet,629,1.28,StackOverflow 2025 Survey
+SKILL_279,You.com,625,1.27,StackOverflow 2025 Survey
+SKILL_280,Cody,610,1.24,StackOverflow 2025 Survey
+SKILL_281,Geany,605,1.23,StackOverflow 2025 Survey
+SKILL_282,OpenAI Codex,599,1.22,StackOverflow 2025 Survey
+SKILL_283,"Rad Studio (Delphi, C++ Builder)",596,1.21,StackOverflow 2025 Survey
+SKILL_284,Solid.js,590,1.2,StackOverflow 2025 Survey
+SKILL_285,Quarkus,585,1.19,StackOverflow 2025 Survey
+SKILL_286,Firebird,563,1.15,StackOverflow 2025 Survey
+SKILL_287,Ktor,559,1.14,StackOverflow 2025 Survey
+SKILL_288,Alibaba Cloud,548,1.12,StackOverflow 2025 Survey
+SKILL_289,Ada,542,1.1,StackOverflow 2025 Survey
+SKILL_290,Couch DB,534,1.09,StackOverflow 2025 Survey
+SKILL_291,mlflow,531,1.08,StackOverflow 2025 Survey
+SKILL_292,Erlang,522,1.06,StackOverflow 2025 Survey
+SKILL_293,Microsoft Lists,520,1.06,StackOverflow 2025 Survey
+SKILL_294,F#,512,1.04,StackOverflow 2025 Survey
+SKILL_295,Cockroachdb,507,1.03,StackOverflow 2025 Survey
+SKILL_296,Catch2,506,1.03,StackOverflow 2025 Survey
+SKILL_297,BBEdit,506,1.03,StackOverflow 2025 Survey
+SKILL_298,IBM Cloud Or Watson,506,1.03,StackOverflow 2025 Survey
+SKILL_299,Apex,502,1.02,StackOverflow 2025 Survey
+SKILL_300,Pulumi,495,1.01,StackOverflow 2025 Survey
+SKILL_301,Prolog,486,0.99,StackOverflow 2025 Survey
+SKILL_302,JAX,477,0.97,StackOverflow 2025 Survey
+SKILL_303,Whispr AI,476,0.97,StackOverflow 2025 Survey
+SKILL_304,Smartsheet,475,0.97,StackOverflow 2025 Survey
+SKILL_305,MFC,469,0.95,StackOverflow 2025 Survey
+SKILL_306,OCaml,458,0.93,StackOverflow 2025 Survey
+SKILL_307,Yii 2,454,0.92,StackOverflow 2025 Survey
+SKILL_308,Quora Poe,433,0.88,StackOverflow 2025 Survey
+SKILL_309,Shortcut,425,0.87,StackOverflow 2025 Survey
+SKILL_310,Cobol,413,0.84,StackOverflow 2025 Survey
+SKILL_311,cppunit,406,0.83,StackOverflow 2025 Survey
+SKILL_312,Chef,399,0.81,StackOverflow 2025 Survey
+SKILL_313,Scaleway,396,0.81,StackOverflow 2025 Survey
+SKILL_314,Snyk Code,392,0.8,StackOverflow 2025 Survey
+SKILL_315,Play Framework,387,0.79,StackOverflow 2025 Survey
+SKILL_316,Couchbase,353,0.72,StackOverflow 2025 Survey
+SKILL_317,Presto,323,0.66,StackOverflow 2025 Survey
+SKILL_318,Boost.Test,313,0.64,StackOverflow 2025 Survey
+SKILL_319,doctest,311,0.63,StackOverflow 2025 Survey
+SKILL_320,Elm,309,0.63,StackOverflow 2025 Survey
+SKILL_321,Colocation,307,0.62,StackOverflow 2025 Survey
+SKILL_322,SCons,292,0.59,StackOverflow 2025 Survey
+SKILL_323,Ringcentral,291,0.59,StackOverflow 2025 Survey
+SKILL_324,Crystal,253,0.52,StackOverflow 2025 Survey
+SKILL_325,ZMK,227,0.46,StackOverflow 2025 Survey
+SKILL_326,Nim,210,0.43,StackOverflow 2025 Survey
+SKILL_327,Spacemacs,204,0.42,StackOverflow 2025 Survey
+SKILL_328,Micronaut,203,0.41,StackOverflow 2025 Survey
+SKILL_329,Replit Ghostwriter,191,0.39,StackOverflow 2025 Survey
+SKILL_330,Datomic,184,0.37,StackOverflow 2025 Survey
+SKILL_331,Zephyr,184,0.37,StackOverflow 2025 Survey
+SKILL_332,Wire,183,0.37,StackOverflow 2025 Survey
+SKILL_333,EventStoreDB,162,0.33,StackOverflow 2025 Survey
+SKILL_334,RavenDB,159,0.32,StackOverflow 2025 Survey
+SKILL_335,Lightning AI,158,0.32,StackOverflow 2025 Survey
+SKILL_336,build2,139,0.28,StackOverflow 2025 Survey
+SKILL_337,AskCodi,130,0.26,StackOverflow 2025 Survey
+SKILL_338,TiDB,127,0.26,StackOverflow 2025 Survey
+SKILL_339,Wickr,124,0.25,StackOverflow 2025 Survey
+SKILL_340,Andi,112,0.23,StackOverflow 2025 Survey
+SKILL_341,CUTE,99,0.2,StackOverflow 2025 Survey
+SKILL_342,Neeva AI,82,0.17,StackOverflow 2025 Survey
+SKILL_343,Metaphor,76,0.15,StackOverflow 2025 Survey
+SKILL_344,Unify Circuit,70,0.14,StackOverflow 2025 Survey
+SKILL_345,Coolfire Core,68,0.14,StackOverflow 2025 Survey
+SKILL_346,config,2238,99.9,GitHub_Graph
+SKILL_347,github-config,2232,99.9,GitHub_Graph
+SKILL_348,nodejs,890,99.9,GitHub_Graph
+SKILL_349,hacktoberfest,779,99.9,GitHub_Graph
+SKILL_350,css,738,99.9,GitHub_Graph
+SKILL_351,html,719,99.9,GitHub_Graph
+SKILL_352,reactjs,632,99.9,GitHub_Graph
+SKILL_353,machine-learning,617,99.9,GitHub_Graph
+SKILL_354,api,586,99.9,GitHub_Graph
+SKILL_355,golang,585,99.9,GitHub_Graph
+SKILL_356,nextjs,578,99.9,GitHub_Graph
+SKILL_357,android,540,99.9,GitHub_Graph
+SKILL_358,tailwindcss,501,99.9,GitHub_Graph
+SKILL_359,python3,495,99.0,GitHub_Graph
+SKILL_360,linux,494,98.8,GitHub_Graph
+SKILL_361,cpp,457,91.4,GitHub_Graph
+SKILL_362,website,421,84.2,GitHub_Graph
+SKILL_363,vue,420,84.0,GitHub_Graph
+SKILL_364,cli,420,84.0,GitHub_Graph
+SKILL_365,deep-learning,418,83.6,GitHub_Graph
+SKILL_366,dotfiles,393,78.6,GitHub_Graph
+SKILL_367,blog,391,78.2,GitHub_Graph
+SKILL_368,game,386,77.2,GitHub_Graph
+SKILL_369,csharp,369,73.8,GitHub_Graph
+SKILL_370,ios,361,72.2,GitHub_Graph
+SKILL_371,ai,361,72.2,GitHub_Graph
+SKILL_372,database,358,71.6,GitHub_Graph
+SKILL_373,blockchain,348,69.6,GitHub_Graph
+SKILL_374,documentation,338,67.6,GitHub_Graph
+SKILL_375,windows,332,66.4,GitHub_Graph
+SKILL_376,html5,327,65.4,GitHub_Graph
+SKILL_377,portfolio,302,60.4,GitHub_Graph
+SKILL_378,web,298,59.6,GitHub_Graph
+SKILL_379,spring-boot,291,58.2,GitHub_Graph
+SKILL_380,aws,289,57.8,GitHub_Graph
+SKILL_381,security,284,56.8,GitHub_Graph
+SKILL_382,library,276,55.2,GitHub_Graph
+SKILL_383,rest-api,268,53.6,GitHub_Graph
+SKILL_384,json,265,53.0,GitHub_Graph
+SKILL_385,macos,262,52.4,GitHub_Graph
+SKILL_386,automation,262,52.4,GitHub_Graph
+SKILL_387,markdown,259,51.8,GitHub_Graph
+SKILL_388,bot,258,51.6,GitHub_Graph
+SKILL_389,open-source,256,51.2,GitHub_Graph
+SKILL_390,minecraft,252,50.4,GitHub_Graph
+SKILL_391,bootstrap,246,49.2,GitHub_Graph
+SKILL_392,js,246,49.2,GitHub_Graph
+SKILL_393,data-science,238,47.6,GitHub_Graph
+SKILL_394,dotnet,238,47.6,GitHub_Graph
+SKILL_395,vuejs,236,47.2,GitHub_Graph
+SKILL_396,frontend,236,47.2,GitHub_Graph
+SKILL_397,github,230,46.0,GitHub_Graph
+SKILL_398,redux,226,45.2,GitHub_Graph
+SKILL_399,framework,219,43.8,GitHub_Graph
+SKILL_400,git,218,43.6,GitHub_Graph
+SKILL_401,react-native,216,43.2,GitHub_Graph
+SKILL_402,graphql,213,42.6,GitHub_Graph
+SKILL_403,docker-compose,212,42.4,GitHub_Graph
+SKILL_404,testing,209,41.8,GitHub_Graph
+SKILL_405,discord-bot,206,41.2,GitHub_Graph
+SKILL_406,sdk,203,40.6,GitHub_Graph
+SKILL_407,template,203,40.6,GitHub_Graph
+SKILL_408,node,200,40.0,GitHub_Graph
+SKILL_409,llm,200,40.0,GitHub_Graph
+SKILL_410,github-actions,199,39.8,GitHub_Graph
+SKILL_411,ethereum,198,39.6,GitHub_Graph
+SKILL_412,shell,182,36.4,GitHub_Graph
+SKILL_413,computer-vision,172,34.4,GitHub_Graph
+SKILL_414,game-development,172,34.4,GitHub_Graph
+SKILL_415,nlp,170,34.0,GitHub_Graph
+SKILL_416,plugin,170,34.0,GitHub_Graph
+SKILL_417,devops,169,33.8,GitHub_Graph
+SKILL_418,ui,169,33.8,GitHub_Graph
+SKILL_419,scss,169,33.8,GitHub_Graph
+SKILL_420,css3,167,33.4,GitHub_Graph
+SKILL_421,cloud,166,33.2,GitHub_Graph
+SKILL_422,data-visualization,166,33.2,GitHub_Graph
+SKILL_423,monitoring,164,32.8,GitHub_Graph
+SKILL_424,expressjs,164,32.8,GitHub_Graph
+SKILL_425,personal-website,163,32.6,GitHub_Graph
+SKILL_426,azure,162,32.4,GitHub_Graph
+SKILL_427,spring,159,31.8,GitHub_Graph
+SKILL_428,backend,159,31.8,GitHub_Graph
+SKILL_429,portfolio-website,156,31.2,GitHub_Graph
+SKILL_430,data,153,30.6,GitHub_Graph
+SKILL_431,music,149,29.8,GitHub_Graph
+SKILL_432,artificial-intelligence,148,29.6,GitHub_Graph
+SKILL_433,vscode,148,29.6,GitHub_Graph
+SKILL_434,dashboard,148,29.6,GitHub_Graph
+SKILL_435,simulation,143,28.6,GitHub_Graph
+SKILL_436,unity,143,28.6,GitHub_Graph
+SKILL_437,data-analysis,139,27.8,GitHub_Graph
+SKILL_438,algorithms,138,27.6,GitHub_Graph
+SKILL_439,jekyll,137,27.4,GitHub_Graph
+SKILL_440,iot,134,26.8,GitHub_Graph
+SKILL_441,sass,134,26.8,GitHub_Graph
+SKILL_442,http,134,26.8,GitHub_Graph
+SKILL_443,postgres,134,26.8,GitHub_Graph
+SKILL_444,c-plus-plus,132,26.4,GitHub_Graph
+SKILL_445,gui,132,26.4,GitHub_Graph
+SKILL_446,visualization,131,26.2,GitHub_Graph
+SKILL_447,openai,130,26.0,GitHub_Graph
+SKILL_448,hugo,123,24.6,GitHub_Graph
+SKILL_449,docs,122,24.4,GitHub_Graph
+SKILL_450,server,121,24.2,GitHub_Graph
+SKILL_451,education,119,23.8,GitHub_Graph
+SKILL_452,webapp,117,23.4,GitHub_Graph
+SKILL_453,compiler,115,23.0,GitHub_Graph
+SKILL_454,zsh,113,22.6,GitHub_Graph
+SKILL_455,analytics,113,22.6,GitHub_Graph
+SKILL_456,maven,113,22.6,GitHub_Graph
+SKILL_457,helm,112,22.4,GitHub_Graph
+SKILL_458,kafka,111,22.2,GitHub_Graph
+SKILL_459,image-processing,111,22.2,GitHub_Graph
+SKILL_460,opensource,111,22.2,GitHub_Graph
+SKILL_461,raspberry-pi,109,21.8,GitHub_Graph
+SKILL_462,parser,109,21.8,GitHub_Graph
+SKILL_463,statistics,108,21.6,GitHub_Graph
+SKILL_464,privacy,108,21.6,GitHub_Graph
+SKILL_465,app,108,21.6,GitHub_Graph
+SKILL_466,serverless,107,21.4,GitHub_Graph
+SKILL_467,rest,107,21.4,GitHub_Graph
+SKILL_468,bioinformatics,106,21.2,GitHub_Graph
+SKILL_469,metrics,106,21.2,GitHub_Graph
+SKILL_470,microservices,106,21.2,GitHub_Graph
+SKILL_471,authentication,106,21.2,GitHub_Graph
+SKILL_472,cryptocurrency,105,21.0,GitHub_Graph
+SKILL_473,video,104,20.8,GitHub_Graph
+SKILL_474,cms,104,20.8,GitHub_Graph
+SKILL_475,learning,103,20.6,GitHub_Graph
+SKILL_476,neural-network,102,20.4,GitHub_Graph
+SKILL_477,design-system,102,20.4,GitHub_Graph
+SKILL_478,status-page,102,20.4,GitHub_Graph
+SKILL_479,terminal,101,20.2,GitHub_Graph
+SKILL_480,prometheus,101,20.2,GitHub_Graph
+SKILL_481,telegram-bot,101,20.2,GitHub_Graph
+SKILL_482,cryptography,100,20.0,GitHub_Graph
+SKILL_483,audio,99,19.8,GitHub_Graph
+SKILL_484,pwa,99,19.8,GitHub_Graph
+SKILL_485,uptime-monitor,98,19.6,GitHub_Graph
+SKILL_486,graph,97,19.4,GitHub_Graph
+SKILL_487,chrome-extension,96,19.2,GitHub_Graph
+SKILL_488,youtube,96,19.2,GitHub_Graph
+SKILL_489,upptime,96,19.2,GitHub_Graph
+SKILL_490,xml,93,18.6,GitHub_Graph
+SKILL_491,logging,92,18.4,GitHub_Graph
+SKILL_492,axios,91,18.2,GitHub_Graph
+SKILL_493,vue3,91,18.2,GitHub_Graph
+SKILL_494,cross-platform,90,18.0,GitHub_Graph
+SKILL_495,pdf,90,18.0,GitHub_Graph
+SKILL_496,home-assistant,90,18.0,GitHub_Graph
+SKILL_497,chat,89,17.8,GitHub_Graph
+SKILL_498,workflow,88,17.6,GitHub_Graph
+SKILL_499,microservice,88,17.6,GitHub_Graph
+SKILL_500,ecommerce,88,17.6,GitHub_Graph
+SKILL_501,optimization,87,17.4,GitHub_Graph
+SKILL_502,self-hosted,86,17.2,GitHub_Graph
+SKILL_503,html-css-javascript,85,17.0,GitHub_Graph
+SKILL_504,theme,84,16.8,GitHub_Graph
+SKILL_505,tools,84,16.8,GitHub_Graph
+SKILL_506,tool,84,16.8,GitHub_Graph
+SKILL_507,docker-image,83,16.6,GitHub_Graph
+SKILL_508,jwt,83,16.6,GitHub_Graph
+SKILL_509,natural-language-processing,82,16.4,GitHub_Graph
+SKILL_510,tutorial,82,16.4,GitHub_Graph
+SKILL_511,github-pages,82,16.4,GitHub_Graph
+SKILL_512,k8s,82,16.4,GitHub_Graph
+SKILL_513,rails,81,16.2,GitHub_Graph
+SKILL_514,developer-tools,81,16.2,GitHub_Graph
+SKILL_515,3d,81,16.2,GitHub_Graph
+SKILL_516,extension,81,16.2,GitHub_Graph
+SKILL_517,performance,80,16.0,GitHub_Graph
+SKILL_518,data-structures,79,15.8,GitHub_Graph
+SKILL_519,chatbot,79,15.8,GitHub_Graph
+SKILL_520,websocket,79,15.8,GitHub_Graph
+SKILL_521,esp32,79,15.8,GitHub_Graph
+SKILL_522,mongoose,78,15.6,GitHub_Graph
+SKILL_523,client,78,15.6,GitHub_Graph
+SKILL_524,algorithm,77,15.4,GitHub_Graph
+SKILL_525,browser,77,15.4,GitHub_Graph
+SKILL_526,styled-components,77,15.4,GitHub_Graph
+SKILL_527,openapi,77,15.4,GitHub_Graph
+SKILL_528,editor,76,15.2,GitHub_Graph
+SKILL_529,proxy,76,15.2,GitHub_Graph
+SKILL_530,mod,76,15.2,GitHub_Graph
+SKILL_531,latex,76,15.2,GitHub_Graph
+SKILL_532,vscode-extension,76,15.2,GitHub_Graph
+SKILL_533,cybersecurity,76,15.2,GitHub_Graph
+SKILL_534,configuration,75,15.0,GitHub_Graph
+SKILL_535,eslint,75,15.0,GitHub_Graph
+SKILL_536,mqtt,75,15.0,GitHub_Graph
+SKILL_537,ci,75,15.0,GitHub_Graph
+SKILL_538,leetcode,74,14.8,GitHub_Graph
+SKILL_539,command-line,74,14.8,GitHub_Graph
+SKILL_540,debian,74,14.8,GitHub_Graph
+SKILL_541,awesome,73,14.6,GitHub_Graph
+SKILL_542,search,73,14.6,GitHub_Graph
+SKILL_543,react-router,73,14.6,GitHub_Graph
+SKILL_544,embedded,73,14.6,GitHub_Graph
+SKILL_545,api-rest,73,14.6,GitHub_Graph
+SKILL_546,backup,73,14.6,GitHub_Graph
+SKILL_547,containers,72,14.4,GitHub_Graph
+SKILL_548,awesome-list,72,14.4,GitHub_Graph
+SKILL_549,encryption,72,14.4,GitHub_Graph
+SKILL_550,email,72,14.4,GitHub_Graph
+SKILL_551,observability,72,14.4,GitHub_Graph
+SKILL_552,covid-19,71,14.2,GitHub_Graph
+SKILL_553,generator,71,14.2,GitHub_Graph
+SKILL_554,analysis,70,14.0,GitHub_Graph
+SKILL_555,swagger,70,14.0,GitHub_Graph
+SKILL_556,nginx,70,14.0,GitHub_Graph
+SKILL_557,design,70,14.0,GitHub_Graph
+SKILL_558,mobile,69,13.8,GitHub_Graph
+SKILL_559,language,69,13.8,GitHub_Graph
+SKILL_560,home-automation,69,13.8,GitHub_Graph
+SKILL_561,spigot,69,13.8,GitHub_Graph
+SKILL_562,robotics,68,13.6,GitHub_Graph
+SKILL_563,wordpress-plugin,68,13.6,GitHub_Graph
+SKILL_564,gpu,66,13.2,GitHub_Graph
+SKILL_565,ubuntu,66,13.2,GitHub_Graph
+SKILL_566,django-rest-framework,66,13.2,GitHub_Graph
+SKILL_567,grafana,66,13.2,GitHub_Graph
+SKILL_568,svg,65,13.0,GitHub_Graph
+SKILL_569,readme,65,13.0,GitHub_Graph
+SKILL_570,node-js,64,12.8,GitHub_Graph
+SKILL_571,profile,64,12.8,GitHub_Graph
+SKILL_572,tailwind,64,12.8,GitHub_Graph
+SKILL_573,cloud-native,63,12.6,GitHub_Graph
+SKILL_574,wiki,63,12.6,GitHub_Graph
+SKILL_575,material-ui,63,12.6,GitHub_Graph
+SKILL_576,programming-language,62,12.4,GitHub_Graph
+SKILL_577,api-client,62,12.4,GitHub_Graph
+SKILL_578,networking,61,12.2,GitHub_Graph
+SKILL_579,community,61,12.2,GitHub_Graph
+SKILL_580,springboot,60,12.0,GitHub_Graph
+SKILL_581,wasm,60,12.0,GitHub_Graph
+SKILL_582,jupyter-notebook,59,11.8,GitHub_Graph
+SKILL_583,tmux,59,11.8,GitHub_Graph
+SKILL_584,resume,59,11.8,GitHub_Graph
+SKILL_585,network,59,11.8,GitHub_Graph
+SKILL_586,datadog,59,11.8,GitHub_Graph
+SKILL_587,translation,59,11.8,GitHub_Graph
+SKILL_588,research,58,11.6,GitHub_Graph
+SKILL_589,physics,58,11.6,GitHub_Graph
+SKILL_590,dns,58,11.6,GitHub_Graph
+SKILL_591,programming,58,11.6,GitHub_Graph
+SKILL_592,reinforcement-learning,57,11.4,GitHub_Graph
+SKILL_593,container,57,11.4,GitHub_Graph
+SKILL_594,prisma,57,11.4,GitHub_Graph
+SKILL_595,rag,57,11.4,GitHub_Graph
+SKILL_596,mcp,57,11.4,GitHub_Graph
+SKILL_597,game-engine,56,11.2,GitHub_Graph
+SKILL_598,minecraft-mod,56,11.2,GitHub_Graph
+SKILL_599,jest,55,11.0,GitHub_Graph
+SKILL_600,components,55,11.0,GitHub_Graph
+SKILL_601,grpc,54,10.8,GitHub_Graph
+SKILL_602,image,54,10.8,GitHub_Graph
+SKILL_603,bootstrap5,54,10.8,GitHub_Graph
+SKILL_604,ml,53,10.6,GitHub_Graph
+SKILL_605,deployment,53,10.6,GitHub_Graph
+SKILL_606,expo,53,10.6,GitHub_Graph
+SKILL_607,sqlite3,53,10.6,GitHub_Graph
+SKILL_608,web-development,53,10.6,GitHub_Graph
+SKILL_609,actions,53,10.6,GitHub_Graph
+SKILL_610,advent-of-code,53,10.6,GitHub_Graph
+SKILL_611,web3,53,10.6,GitHub_Graph
+SKILL_612,async,52,10.4,GitHub_Graph
+SKILL_613,dataset,52,10.4,GitHub_Graph
+SKILL_614,command-line-tool,52,10.4,GitHub_Graph
+SKILL_615,productivity,52,10.4,GitHub_Graph
+SKILL_616,static-analysis,52,10.4,GitHub_Graph
+SKILL_617,firebase-auth,52,10.4,GitHub_Graph
+SKILL_618,metadata,51,10.2,GitHub_Graph
+SKILL_619,crypto,51,10.2,GitHub_Graph
+SKILL_620,notes,51,10.2,GitHub_Graph
+SKILL_621,addon,51,10.2,GitHub_Graph
+SKILL_622,bitcoin,50,10.0,GitHub_Graph
+SKILL_623,react-hooks,50,10.0,GitHub_Graph
+SKILL_624,matplotlib,50,10.0,GitHub_Graph
+SKILL_625,selenium,50,10.0,GitHub_Graph
+SKILL_626,machine-learning-algorithms,50,10.0,GitHub_Graph
+SKILL_627,typo3,50,10.0,GitHub_Graph
+SKILL_628,smarthome,50,10.0,GitHub_Graph
+SKILL_629,collaboration,50,10.0,GitHub_Graph
+SKILL_630,streamlit,50,10.0,GitHub_Graph
+SKILL_631,pipeline,49,9.8,GitHub_Graph
+SKILL_632,google,49,9.8,GitHub_Graph
+SKILL_633,classification,49,9.8,GitHub_Graph
+SKILL_634,spotify,48,9.6,GitHub_Graph
+SKILL_635,benchmark,48,9.6,GitHub_Graph
+SKILL_636,project,48,9.6,GitHub_Graph
+SKILL_637,readme-profile,48,9.6,GitHub_Graph
+SKILL_638,agent,48,9.6,GitHub_Graph
+SKILL_639,infrastructure,47,9.4,GitHub_Graph
+SKILL_640,storage,46,9.2,GitHub_Graph
+SKILL_641,calculator,46,9.2,GitHub_Graph
+SKILL_642,rust-lang,46,9.2,GitHub_Graph
+SKILL_643,jwt-authentication,46,9.2,GitHub_Graph
+SKILL_644,helm-charts,46,9.2,GitHub_Graph
+SKILL_645,large-language-models,46,9.2,GitHub_Graph
+SKILL_646,hpc,45,9.0,GitHub_Graph
+SKILL_647,animation,45,9.0,GitHub_Graph
+SKILL_648,oauth2,45,9.0,GitHub_Graph
+SKILL_649,validation,45,9.0,GitHub_Graph
+SKILL_650,finance,45,9.0,GitHub_Graph
+SKILL_651,express-js,45,9.0,GitHub_Graph
+SKILL_652,nixos,45,9.0,GitHub_Graph
+SKILL_653,leetcode-solutions,44,8.8,GitHub_Graph
+SKILL_654,restful-api,44,8.8,GitHub_Graph
+SKILL_655,webrtc,44,8.8,GitHub_Graph
+SKILL_656,coding,44,8.8,GitHub_Graph
+SKILL_657,smart-contracts,43,8.6,GitHub_Graph
+SKILL_658,tracing,43,8.6,GitHub_Graph
+SKILL_659,profile-readme,43,8.6,GitHub_Graph
+SKILL_660,neural-networks,42,8.4,GitHub_Graph
+SKILL_661,boilerplate,42,8.4,GitHub_Graph
+SKILL_662,ui-components,42,8.4,GitHub_Graph
+SKILL_663,object-detection,42,8.4,GitHub_Graph
+SKILL_664,npm-package,42,8.4,GitHub_Graph
+SKILL_665,calendar,42,8.4,GitHub_Graph
+SKILL_666,deep-neural-networks,41,8.2,GitHub_Graph
+SKILL_667,ssh,41,8.2,GitHub_Graph
+SKILL_668,hackathon,41,8.2,GitHub_Graph
+SKILL_669,real-time,40,8.0,GitHub_Graph
+SKILL_670,jenkins,40,8.0,GitHub_Graph
+SKILL_671,openstreetmap,40,8.0,GitHub_Graph
+SKILL_672,excel,40,8.0,GitHub_Graph
+SKILL_673,crud,40,8.0,GitHub_Graph
+SKILL_674,nvim,40,8.0,GitHub_Graph
+SKILL_675,shadcn-ui,40,8.0,GitHub_Graph
+SKILL_676,ai-agents,40,8.0,GitHub_Graph
+SKILL_677,streaming,39,7.8,GitHub_Graph
+SKILL_678,gcp,39,7.8,GitHub_Graph
+SKILL_679,gis,39,7.8,GitHub_Graph
+SKILL_680,monorepo,39,7.8,GitHub_Graph
+SKILL_681,csv,39,7.8,GitHub_Graph
+SKILL_682,map,39,7.8,GitHub_Graph
+SKILL_683,socket-io,39,7.8,GitHub_Graph
+SKILL_684,stripe,39,7.8,GitHub_Graph
+SKILL_685,homeassistant,39,7.8,GitHub_Graph
+SKILL_686,html-css,38,7.6,GitHub_Graph
+SKILL_687,sentiment-analysis,38,7.6,GitHub_Graph
+SKILL_688,nextcloud,38,7.6,GitHub_Graph
+SKILL_689,iobroker,38,7.6,GitHub_Graph
+SKILL_690,redux-toolkit,38,7.6,GitHub_Graph
+SKILL_691,scientific-computing,37,7.4,GitHub_Graph
+SKILL_692,math,37,7.4,GitHub_Graph
+SKILL_693,hooks,37,7.4,GitHub_Graph
+SKILL_694,development,37,7.4,GitHub_Graph
+SKILL_695,orchestration,37,7.4,GitHub_Graph
+SKILL_696,healthcare,37,7.4,GitHub_Graph
+SKILL_697,threejs,37,7.4,GitHub_Graph
+SKILL_698,social-media,37,7.4,GitHub_Graph
+SKILL_699,react-components,36,7.2,GitHub_Graph
+SKILL_700,twitter,36,7.2,GitHub_Graph
+SKILL_701,desktop,36,7.2,GitHub_Graph
+SKILL_702,integration,36,7.2,GitHub_Graph
+SKILL_703,front-end,36,7.2,GitHub_Graph
+SKILL_704,hacktoberfest-accepted,36,7.2,GitHub_Graph
+SKILL_705,utility,35,7.0,GitHub_Graph
+SKILL_706,discord-js,35,7.0,GitHub_Graph
+SKILL_707,aws-s3,35,7.0,GitHub_Graph
+SKILL_708,sqlalchemy,35,7.0,GitHub_Graph
+SKILL_709,mern-stack,35,7.0,GitHub_Graph
+SKILL_710,random-forest,35,7.0,GitHub_Graph
+SKILL_711,hacking,35,7.0,GitHub_Graph
+SKILL_712,mcp-server,35,7.0,GitHub_Graph
+SKILL_713,material-design,34,6.8,GitHub_Graph
+SKILL_714,s3,34,6.8,GitHub_Graph
+SKILL_715,dockerfile,34,6.8,GitHub_Graph
+SKILL_716,yaml,34,6.8,GitHub_Graph
+SKILL_717,personal,34,6.8,GitHub_Graph
+SKILL_718,storybook,34,6.8,GitHub_Graph
+SKILL_719,image-classification,34,6.8,GitHub_Graph
+SKILL_720,high-performance,34,6.8,GitHub_Graph
+SKILL_721,problem-solving,34,6.8,GitHub_Graph
+SKILL_722,data-engineering,34,6.8,GitHub_Graph
+SKILL_723,ros2,34,6.8,GitHub_Graph
+SKILL_724,langchain,34,6.8,GitHub_Graph
+SKILL_725,agents,34,6.8,GitHub_Graph
+SKILL_726,code,33,6.6,GitHub_Graph
+SKILL_727,terraform-provider,33,6.6,GitHub_Graph
+SKILL_728,cnn,33,6.6,GitHub_Graph
+SKILL_729,webscraping,33,6.6,GitHub_Graph
+SKILL_730,cicd,33,6.6,GitHub_Graph
+SKILL_731,c-sharp,32,6.4,GitHub_Graph
+SKILL_732,ros,32,6.4,GitHub_Graph
+SKILL_733,orm,32,6.4,GitHub_Graph
+SKILL_734,canvas,32,6.4,GitHub_Graph
+SKILL_735,accessibility,32,6.4,GitHub_Graph
+SKILL_736,package,32,6.4,GitHub_Graph
+SKILL_737,ffmpeg,32,6.4,GitHub_Graph
+SKILL_738,full-stack,32,6.4,GitHub_Graph
+SKILL_739,fullstack,32,6.4,GitHub_Graph
+SKILL_740,hacktoberfest2021,32,6.4,GitHub_Graph
+SKILL_741,gemini,32,6.4,GitHub_Graph
+SKILL_742,bootstrap4,31,6.2,GitHub_Graph
+SKILL_743,webassembly,31,6.2,GitHub_Graph
+SKILL_744,reverse-engineering,31,6.2,GitHub_Graph
+SKILL_745,etl,31,6.2,GitHub_Graph
+SKILL_746,logistic-regression,31,6.2,GitHub_Graph
+SKILL_747,tableau,31,6.2,GitHub_Graph
+SKILL_748,es6,30,6.0,GitHub_Graph
+SKILL_749,time-series,30,6.0,GitHub_Graph
+SKILL_750,security-tools,30,6.0,GitHub_Graph
+SKILL_751,python-3,30,6.0,GitHub_Graph
+SKILL_752,websockets,30,6.0,GitHub_Graph
+SKILL_753,java-8,30,6.0,GitHub_Graph
+SKILL_754,web-application,30,6.0,GitHub_Graph
+SKILL_755,mathematics,30,6.0,GitHub_Graph
+SKILL_756,regression,30,6.0,GitHub_Graph
+SKILL_757,authorization,30,6.0,GitHub_Graph
+SKILL_758,context-api,30,6.0,GitHub_Graph
+SKILL_759,tailwind-css,30,6.0,GitHub_Graph
+SKILL_760,framer-motion,30,6.0,GitHub_Graph
+SKILL_761,demo,29,5.8,GitHub_Graph
+SKILL_762,rpc,29,5.8,GitHub_Graph
+SKILL_763,linter,29,5.8,GitHub_Graph
+SKILL_764,geospatial,29,5.8,GitHub_Graph
+SKILL_765,firefox,29,5.8,GitHub_Graph
+SKILL_766,discord-py,29,5.8,GitHub_Graph
+SKILL_767,component-library,29,5.8,GitHub_Graph
+SKILL_768,i18n,29,5.8,GitHub_Graph
+SKILL_769,realtime,29,5.8,GitHub_Graph
+SKILL_770,webdevelopment,29,5.8,GitHub_Graph
+SKILL_771,react-router-dom,29,5.8,GitHub_Graph
+SKILL_772,ollama,29,5.8,GitHub_Graph
+SKILL_773,distributed-systems,28,5.6,GitHub_Graph
+SKILL_774,google-cloud,28,5.6,GitHub_Graph
+SKILL_775,convolutional-neural-networks,28,5.6,GitHub_Graph
+SKILL_776,computer-science,28,5.6,GitHub_Graph
+SKILL_777,infrastructure-as-code,28,5.6,GitHub_Graph
+SKILL_778,weather,28,5.6,GitHub_Graph
+SKILL_779,application,28,5.6,GitHub_Graph
+SKILL_780,test-automation,28,5.6,GitHub_Graph
+SKILL_781,distributed-database,28,5.6,GitHub_Graph
+SKILL_782,llms,28,5.6,GitHub_Graph
+SKILL_783,generative-ai,28,5.6,GitHub_Graph
+SKILL_784,big-data,27,5.4,GitHub_Graph
+SKILL_785,science,27,5.4,GitHub_Graph
+SKILL_786,aws-lambda,27,5.4,GitHub_Graph
+SKILL_787,middleware,27,5.4,GitHub_Graph
+SKILL_788,android-app,27,5.4,GitHub_Graph
+SKILL_789,high-performance-computing,27,5.4,GitHub_Graph
+SKILL_790,tls,27,5.4,GitHub_Graph
+SKILL_791,hardware,27,5.4,GitHub_Graph
+SKILL_792,api-gateway,27,5.4,GitHub_Graph
+SKILL_793,mlops,27,5.4,GitHub_Graph
+SKILL_794,ci-cd,27,5.4,GitHub_Graph
+SKILL_795,sveltekit,27,5.4,GitHub_Graph
+SKILL_796,dotnet-core,26,5.2,GitHub_Graph
+SKILL_797,spark,26,5.2,GitHub_Graph
+SKILL_798,webgl,26,5.2,GitHub_Graph
+SKILL_799,cplusplus,26,5.2,GitHub_Graph
+SKILL_800,competitive-programming,26,5.2,GitHub_Graph
+SKILL_801,static-site,26,5.2,GitHub_Graph
+SKILL_802,messaging,26,5.2,GitHub_Graph
+SKILL_803,cache,26,5.2,GitHub_Graph
+SKILL_804,games,26,5.2,GitHub_Graph
+SKILL_805,concurrency,26,5.2,GitHub_Graph
+SKILL_806,search-engine,26,5.2,GitHub_Graph
+SKILL_807,react-redux,26,5.2,GitHub_Graph
+SKILL_808,esp8266,26,5.2,GitHub_Graph
+SKILL_809,ide,26,5.2,GitHub_Graph
+SKILL_810,flask-application,26,5.2,GitHub_Graph
+SKILL_811,scraper,26,5.2,GitHub_Graph
+SKILL_812,events,26,5.2,GitHub_Graph
+SKILL_813,script,26,5.2,GitHub_Graph
+SKILL_814,vpn,26,5.2,GitHub_Graph
+SKILL_815,eda,26,5.2,GitHub_Graph
+SKILL_816,microsoft,25,5.0,GitHub_Graph
+SKILL_817,genomics,25,5.0,GitHub_Graph
+SKILL_818,vimrc,25,5.0,GitHub_Graph
+SKILL_819,android-application,25,5.0,GitHub_Graph
+SKILL_820,graphics,25,5.0,GitHub_Graph
+SKILL_821,lambda,25,5.0,GitHub_Graph
+SKILL_822,astronomy,25,5.0,GitHub_Graph
+SKILL_823,ruby-on-rails,25,5.0,GitHub_Graph
+SKILL_824,unity3d,25,5.0,GitHub_Graph
+SKILL_825,functional-programming,25,5.0,GitHub_Graph
+SKILL_826,jupyter,25,5.0,GitHub_Graph
+SKILL_827,chrome,25,5.0,GitHub_Graph
+SKILL_828,visual-studio,25,5.0,GitHub_Graph
+SKILL_829,static-site-generator,25,5.0,GitHub_Graph
+SKILL_830,emulator,25,5.0,GitHub_Graph
+SKILL_831,continuous-integration,25,5.0,GitHub_Graph
+SKILL_832,package-manager,25,5.0,GitHub_Graph
+SKILL_833,parallel-computing,25,5.0,GitHub_Graph
+SKILL_834,neuroscience,25,5.0,GitHub_Graph
+SKILL_835,govuk,25,5.0,GitHub_Graph
+SKILL_836,design-systems,25,5.0,GitHub_Graph
+SKILL_837,examples,25,5.0,GitHub_Graph
+SKILL_838,government,25,5.0,GitHub_Graph
+SKILL_839,nosql,25,5.0,GitHub_Graph
+SKILL_840,salesforce,25,5.0,GitHub_Graph
+SKILL_841,rstats,25,5.0,GitHub_Graph
+SKILL_842,schema,25,5.0,GitHub_Graph
+SKILL_843,cncf,25,5.0,GitHub_Graph
+SKILL_844,distributed,25,5.0,GitHub_Graph
+SKILL_845,build,25,5.0,GitHub_Graph
+SKILL_846,parallel,25,5.0,GitHub_Graph
+SKILL_847,climate,25,5.0,GitHub_Graph
+SKILL_848,core,25,5.0,GitHub_Graph
+SKILL_849,simulator,25,5.0,GitHub_Graph
+SKILL_850,protobuf,25,5.0,GitHub_Graph
+SKILL_851,testing-tools,25,5.0,GitHub_Graph
+SKILL_852,test,25,5.0,GitHub_Graph
+SKILL_853,mpi,25,5.0,GitHub_Graph
+SKILL_854,civic-tech,25,5.0,GitHub_Graph
+SKILL_855,unit-testing,25,5.0,GitHub_Graph
+SKILL_856,kernel,25,5.0,GitHub_Graph
+SKILL_857,scripts,25,5.0,GitHub_Graph
+SKILL_858,utilities,25,5.0,GitHub_Graph
+SKILL_859,unix,25,5.0,GitHub_Graph
+SKILL_860,maps,25,5.0,GitHub_Graph
+SKILL_861,vulkan,25,5.0,GitHub_Graph
+SKILL_862,p2p,25,5.0,GitHub_Graph
+SKILL_863,apache,25,5.0,GitHub_Graph
+SKILL_864,modeling,25,5.0,GitHub_Graph
+SKILL_865,r-package,25,5.0,GitHub_Graph
+SKILL_866,art,25,5.0,GitHub_Graph
+SKILL_867,serialization,25,5.0,GitHub_Graph
+SKILL_868,tensor,25,5.0,GitHub_Graph
+SKILL_869,firebase-database,25,5.0,GitHub_Graph
+SKILL_870,japanese,25,5.0,GitHub_Graph
+SKILL_871,kotlin-android,25,5.0,GitHub_Graph
+SKILL_872,radiuss,25,5.0,GitHub_Graph
+SKILL_873,gamedev,25,5.0,GitHub_Graph
+SKILL_874,gov,25,5.0,GitHub_Graph
+SKILL_875,linear-regression,25,5.0,GitHub_Graph
+SKILL_876,mysql-database,25,5.0,GitHub_Graph
+SKILL_877,clustering,25,5.0,GitHub_Graph
+SKILL_878,tkinter,25,5.0,GitHub_Graph
+SKILL_879,cloud-computing,25,5.0,GitHub_Graph
+SKILL_880,quantum-computing,25,5.0,GitHub_Graph
+SKILL_881,notifications,25,5.0,GitHub_Graph
+SKILL_882,jsx,25,5.0,GitHub_Graph
+SKILL_883,projects,25,5.0,GitHub_Graph
+SKILL_884,software-engineering,25,5.0,GitHub_Graph
+SKILL_885,clean-architecture,25,5.0,GitHub_Graph
+SKILL_886,data-analytics,25,5.0,GitHub_Graph
+SKILL_887,operating-system,25,5.0,GitHub_Graph
+SKILL_888,dapp,25,5.0,GitHub_Graph
+SKILL_889,responsive,25,5.0,GitHub_Graph
+SKILL_890,nuxt,25,5.0,GitHub_Graph
+SKILL_891,solana,25,5.0,GitHub_Graph
+SKILL_892,chakra-ui,25,5.0,GitHub_Graph
+SKILL_893,vitejs,25,5.0,GitHub_Graph
+SKILL_894,openai-api,25,5.0,GitHub_Graph
+SKILL_895,cluster,24,4.8,GitHub_Graph
+SKILL_896,dashboards,24,4.8,GitHub_Graph
+SKILL_897,amazon,24,4.8,GitHub_Graph
+SKILL_898,vault,24,4.8,GitHub_Graph
+SKILL_899,asp-net-core,24,4.8,GitHub_Graph
+SKILL_900,repository,24,4.8,GitHub_Graph
+SKILL_901,mac,24,4.8,GitHub_Graph
+SKILL_902,web-components,24,4.8,GitHub_Graph
+SKILL_903,media,24,4.8,GitHub_Graph
+SKILL_904,linked-list,24,4.8,GitHub_Graph
+SKILL_905,ejs,24,4.8,GitHub_Graph
+SKILL_906,visual-studio-code,24,4.8,GitHub_Graph
+SKILL_907,interpreter,24,4.8,GitHub_Graph
+SKILL_908,nlp-machine-learning,24,4.8,GitHub_Graph
+SKILL_909,operator,24,4.8,GitHub_Graph
+SKILL_910,jamstack,24,4.8,GitHub_Graph
+SKILL_911,twitch,24,4.8,GitHub_Graph
+SKILL_912,tutorials,24,4.8,GitHub_Graph
+SKILL_913,sample,24,4.8,GitHub_Graph
+SKILL_914,prometheus-exporter,24,4.8,GitHub_Graph
+SKILL_915,hacktoberfest2022,24,4.8,GitHub_Graph
+SKILL_916,gpt,24,4.8,GitHub_Graph
+SKILL_917,claude-code,24,4.8,GitHub_Graph
+SKILL_918,reactive,23,4.6,GitHub_Graph
+SKILL_919,build-tool,23,4.6,GitHub_Graph
+SKILL_920,console,23,4.6,GitHub_Graph
+SKILL_921,configuration-management,23,4.6,GitHub_Graph
+SKILL_922,homepage,23,4.6,GitHub_Graph
+SKILL_923,algorithms-and-data-structures,23,4.6,GitHub_Graph
+SKILL_924,stack,23,4.6,GitHub_Graph
+SKILL_925,icons,23,4.6,GitHub_Graph
+SKILL_926,seaborn,23,4.6,GitHub_Graph
+SKILL_927,secrets,23,4.6,GitHub_Graph
+SKILL_928,jdbc,23,4.6,GitHub_Graph
+SKILL_929,samples,23,4.6,GitHub_Graph
+SKILL_930,architecture,23,4.6,GitHub_Graph
+SKILL_931,multiplayer,23,4.6,GitHub_Graph
+SKILL_932,hacktoberfest2020,23,4.6,GitHub_Graph
+SKILL_933,autograd,23,4.6,GitHub_Graph
+SKILL_934,llvm,23,4.6,GitHub_Graph
+SKILL_935,space,23,4.6,GitHub_Graph
+SKILL_936,pokemon,23,4.6,GitHub_Graph
+SKILL_937,chemistry,23,4.6,GitHub_Graph
+SKILL_938,sql-server,23,4.6,GitHub_Graph
+SKILL_939,gaming,23,4.6,GitHub_Graph
+SKILL_940,anime,23,4.6,GitHub_Graph
+SKILL_941,business-intelligence,23,4.6,GitHub_Graph
+SKILL_942,transformers,23,4.6,GitHub_Graph
+SKILL_943,zod,23,4.6,GitHub_Graph
+SKILL_944,example,22,4.4,GitHub_Graph
+SKILL_945,ssl,22,4.4,GitHub_Graph
+SKILL_946,health,22,4.4,GitHub_Graph
+SKILL_947,android-studio,22,4.4,GitHub_Graph
+SKILL_948,arm,22,4.4,GitHub_Graph
+SKILL_949,onnx,22,4.4,GitHub_Graph
+SKILL_950,chat-application,22,4.4,GitHub_Graph
+SKILL_951,fhir,22,4.4,GitHub_Graph
+SKILL_952,azure-sdk,22,4.4,GitHub_Graph
+SKILL_953,identity,22,4.4,GitHub_Graph
+SKILL_954,gitops,22,4.4,GitHub_Graph
+SKILL_955,responsive-design,22,4.4,GitHub_Graph
+SKILL_956,tui,22,4.4,GitHub_Graph
+SKILL_957,open-data,21,4.2,GitHub_Graph
+SKILL_958,interview-questions,21,4.2,GitHub_Graph
+SKILL_959,mvc,21,4.2,GitHub_Graph
+SKILL_960,google-cloud-platform,21,4.2,GitHub_Graph
+SKILL_961,fpga,21,4.2,GitHub_Graph
+SKILL_962,protocol,21,4.2,GitHub_Graph
+SKILL_963,compression,21,4.2,GitHub_Graph
+SKILL_964,midi,21,4.2,GitHub_Graph
+SKILL_965,a11y,21,4.2,GitHub_Graph
+SKILL_966,dsa,21,4.2,GitHub_Graph
+SKILL_967,chess,21,4.2,GitHub_Graph
+SKILL_968,asyncio,21,4.2,GitHub_Graph
+SKILL_969,engineering,21,4.2,GitHub_Graph
+SKILL_970,prettier,21,4.2,GitHub_Graph
+SKILL_971,plugins,21,4.2,GitHub_Graph
+SKILL_972,workflows,21,4.2,GitHub_Graph
+SKILL_973,defi,21,4.2,GitHub_Graph
+SKILL_974,mdx,21,4.2,GitHub_Graph
+SKILL_975,music-player,21,4.2,GitHub_Graph
+SKILL_976,free,21,4.2,GitHub_Graph
+SKILL_977,jetpack-compose,21,4.2,GitHub_Graph
+SKILL_978,huggingface,21,4.2,GitHub_Graph
+SKILL_979,frc,20,4.0,GitHub_Graph
+SKILL_980,sequelize,20,4.0,GitHub_Graph
+SKILL_981,bash-script,20,4.0,GitHub_Graph
+SKILL_982,decentralized,20,4.0,GitHub_Graph
+SKILL_983,cpp17,20,4.0,GitHub_Graph
+SKILL_984,mapping,20,4.0,GitHub_Graph
+SKILL_985,aspnetcore,20,4.0,GitHub_Graph
+SKILL_986,stream-processing,20,4.0,GitHub_Graph
+SKILL_987,beginner-friendly,20,4.0,GitHub_Graph
+SKILL_988,trading,20,4.0,GitHub_Graph
+SKILL_989,biology,20,4.0,GitHub_Graph
+SKILL_990,firmware,20,4.0,GitHub_Graph
+SKILL_991,pypi,20,4.0,GitHub_Graph
+SKILL_992,wallet,20,4.0,GitHub_Graph
+SKILL_993,exploratory-data-analysis,20,4.0,GitHub_Graph
+SKILL_994,oci,20,4.0,GitHub_Graph
+SKILL_995,modding,20,4.0,GitHub_Graph
+SKILL_996,compliance,20,4.0,GitHub_Graph
+SKILL_997,archlinux,20,4.0,GitHub_Graph
+SKILL_998,spring-security,20,4.0,GitHub_Graph
+SKILL_999,profiling,20,4.0,GitHub_Graph
+SKILL_1000,distributed-tracing,20,4.0,GitHub_Graph
+SKILL_1001,agentic-ai,20,4.0,GitHub_Graph
+SKILL_1002,hexo,19,3.8,GitHub_Graph
+SKILL_1003,gatsbyjs,19,3.8,GitHub_Graph
+SKILL_1004,reddit,19,3.8,GitHub_Graph
+SKILL_1005,flutter-apps,19,3.8,GitHub_Graph
+SKILL_1006,dynamic-programming,19,3.8,GitHub_Graph
+SKILL_1007,filesystem,19,3.8,GitHub_Graph
+SKILL_1008,3d-printing,19,3.8,GitHub_Graph
+SKILL_1009,study,19,3.8,GitHub_Graph
+SKILL_1010,web-scraping,19,3.8,GitHub_Graph
+SKILL_1011,rss,19,3.8,GitHub_Graph
+SKILL_1012,educational,19,3.8,GitHub_Graph
+SKILL_1013,mongodb-atlas,19,3.8,GitHub_Graph
+SKILL_1014,dsa-algorithm,19,3.8,GitHub_Graph
+SKILL_1015,toolkit,19,3.8,GitHub_Graph
+SKILL_1016,fabric,19,3.8,GitHub_Graph
+SKILL_1017,transformer,19,3.8,GitHub_Graph
+SKILL_1018,production,19,3.8,GitHub_Graph
+SKILL_1019,ocr,19,3.8,GitHub_Graph
+SKILL_1020,prompt-engineering,19,3.8,GitHub_Graph
+SKILL_1021,rocketseat,18,3.6,GitHub_Graph
+SKILL_1022,kibana,18,3.6,GitHub_Graph
+SKILL_1023,pygame,18,3.6,GitHub_Graph
+SKILL_1024,automl,18,3.6,GitHub_Graph
+SKILL_1025,azure-functions,18,3.6,GitHub_Graph
+SKILL_1026,queue,18,3.6,GitHub_Graph
+SKILL_1027,bazel,18,3.6,GitHub_Graph
+SKILL_1028,ecs,18,3.6,GitHub_Graph
+SKILL_1029,fish,18,3.6,GitHub_Graph
+SKILL_1030,apple,18,3.6,GitHub_Graph
+SKILL_1031,3d-graphics,18,3.6,GitHub_Graph
+SKILL_1032,medical-imaging,18,3.6,GitHub_Graph
+SKILL_1033,localstorage,18,3.6,GitHub_Graph
+SKILL_1034,templates,18,3.6,GitHub_Graph
+SKILL_1035,linear-algebra,18,3.6,GitHub_Graph
+SKILL_1036,inference,18,3.6,GitHub_Graph
+SKILL_1037,cv,18,3.6,GitHub_Graph
+SKILL_1038,segmentation,18,3.6,GitHub_Graph
+SKILL_1039,landing-page,18,3.6,GitHub_Graph
+SKILL_1040,browser-extension,18,3.6,GitHub_Graph
+SKILL_1041,nextjs14,18,3.6,GitHub_Graph
+SKILL_1042,coronavirus,17,3.4,GitHub_Graph
+SKILL_1043,wechat,17,3.4,GitHub_Graph
+SKILL_1044,ember,17,3.4,GitHub_Graph
+SKILL_1045,sklearn,17,3.4,GitHub_Graph
+SKILL_1046,distributed-computing,17,3.4,GitHub_Graph
+SKILL_1047,json-schema,17,3.4,GitHub_Graph
+SKILL_1048,speech-recognition,17,3.4,GitHub_Graph
+SKILL_1049,interview-preparation,17,3.4,GitHub_Graph
+SKILL_1050,web-framework,17,3.4,GitHub_Graph
+SKILL_1051,datasets,17,3.4,GitHub_Graph
+SKILL_1052,engine,17,3.4,GitHub_Graph
+SKILL_1053,mern,17,3.4,GitHub_Graph
+SKILL_1054,syncfusion,17,3.4,GitHub_Graph
+SKILL_1055,apm,17,3.4,GitHub_Graph
+SKILL_1056,scheduler,17,3.4,GitHub_Graph
+SKILL_1057,roblox,17,3.4,GitHub_Graph
+SKILL_1058,astrophysics,17,3.4,GitHub_Graph
+SKILL_1059,figma,17,3.4,GitHub_Graph
+SKILL_1060,low-code,17,3.4,GitHub_Graph
+SKILL_1061,vector-database,17,3.4,GitHub_Graph
+SKILL_1062,gemini-api,17,3.4,GitHub_Graph
+SKILL_1063,ai-agent,17,3.4,GitHub_Graph
+SKILL_1064,cloudformation,16,3.2,GitHub_Graph
+SKILL_1065,runtime,16,3.2,GitHub_Graph
+SKILL_1066,redux-thunk,16,3.2,GitHub_Graph
+SKILL_1067,wpf,16,3.2,GitHub_Graph
+SKILL_1068,finite-elements,16,3.2,GitHub_Graph
+SKILL_1069,charts,16,3.2,GitHub_Graph
+SKILL_1070,alura,16,3.2,GitHub_Graph
+SKILL_1071,jpa,16,3.2,GitHub_Graph
+SKILL_1072,weather-app,16,3.2,GitHub_Graph
+SKILL_1073,portfolio-site,16,3.2,GitHub_Graph
+SKILL_1074,citz,16,3.2,GitHub_Graph
+SKILL_1075,jenkins-cft,16,3.2,GitHub_Graph
+SKILL_1076,jenkins-cft-j-z,16,3.2,GitHub_Graph
+SKILL_1077,dsa-practice,16,3.2,GitHub_Graph
+SKILL_1078,os,16,3.2,GitHub_Graph
+SKILL_1079,oauth,16,3.2,GitHub_Graph
+SKILL_1080,edge,16,3.2,GitHub_Graph
+SKILL_1081,opentelemetry,16,3.2,GitHub_Graph
+SKILL_1082,knowledge-graph,16,3.2,GitHub_Graph
+SKILL_1083,genai,16,3.2,GitHub_Graph
+SKILL_1084,anthropic,16,3.2,GitHub_Graph
+SKILL_1085,web-app,15,3.0,GitHub_Graph
+SKILL_1086,d3,15,3.0,GitHub_Graph
+SKILL_1087,wrapper,15,3.0,GitHub_Graph
+SKILL_1088,tkinter-gui,15,3.0,GitHub_Graph
+SKILL_1089,resources,15,3.0,GitHub_Graph
+SKILL_1090,tdd,15,3.0,GitHub_Graph
+SKILL_1091,http-server,15,3.0,GitHub_Graph
+SKILL_1092,arrays,15,3.0,GitHub_Graph
+SKILL_1093,array,15,3.0,GitHub_Graph
+SKILL_1094,nft,15,3.0,GitHub_Graph
+SKILL_1095,software,15,3.0,GitHub_Graph
+SKILL_1096,training,15,3.0,GitHub_Graph
+SKILL_1097,kubernetes-manifests,15,3.0,GitHub_Graph
+SKILL_1098,cloud-platform,15,3.0,GitHub_Graph
+SKILL_1099,terraform-configurations,15,3.0,GitHub_Graph
+SKILL_1100,postman,15,3.0,GitHub_Graph
+SKILL_1101,fun,15,3.0,GitHub_Graph
+SKILL_1102,jenkins-cft-a-c,15,3.0,GitHub_Graph
+SKILL_1103,monitor,15,3.0,GitHub_Graph
+SKILL_1104,front-end-development,15,3.0,GitHub_Graph
+SKILL_1105,data-integration,15,3.0,GitHub_Graph
+SKILL_1106,steam,15,3.0,GitHub_Graph
+SKILL_1107,language-model,15,3.0,GitHub_Graph
+SKILL_1108,workflow-engine,15,3.0,GitHub_Graph
+SKILL_1109,ecommerce-website,15,3.0,GitHub_Graph
+SKILL_1110,elt,15,3.0,GitHub_Graph
+SKILL_1111,stable-diffusion,15,3.0,GitHub_Graph
+SKILL_1112,debugging,15,3.0,GitHub_Graph
+SKILL_1113,flux,15,3.0,GitHub_Graph
+SKILL_1114,powerbi,15,3.0,GitHub_Graph
+SKILL_1115,embeddings,15,3.0,GitHub_Graph
+SKILL_1116,llama,15,3.0,GitHub_Graph
+SKILL_1117,llama3,15,3.0,GitHub_Graph
+SKILL_1118,element-ui,14,2.8,GitHub_Graph
+SKILL_1119,circleci,14,2.8,GitHub_Graph
+SKILL_1120,management,14,2.8,GitHub_Graph
+SKILL_1121,bukkit,14,2.8,GitHub_Graph
+SKILL_1122,webcomponents,14,2.8,GitHub_Graph
+SKILL_1123,nasa,14,2.8,GitHub_Graph
+SKILL_1124,jenkins-cft-d-i,14,2.8,GitHub_Graph
+SKILL_1125,pipelines,14,2.8,GitHub_Graph
+SKILL_1126,verification,14,2.8,GitHub_Graph
+SKILL_1127,evm,14,2.8,GitHub_Graph
+SKILL_1128,admin-dashboard,14,2.8,GitHub_Graph
+SKILL_1129,retrieval-augmented-generation,14,2.8,GitHub_Graph
+SKILL_1130,mybatis,13,2.6,GitHub_Graph
+SKILL_1131,visualizations,13,2.6,GitHub_Graph
+SKILL_1132,student,13,2.6,GitHub_Graph
+SKILL_1133,data-mining,13,2.6,GitHub_Graph
+SKILL_1134,best-practices,13,2.6,GitHub_Graph
+SKILL_1135,heroku-deployment,13,2.6,GitHub_Graph
+SKILL_1136,typeorm,13,2.6,GitHub_Graph
+SKILL_1137,list,13,2.6,GitHub_Graph
+SKILL_1138,mobile-app,13,2.6,GitHub_Graph
+SKILL_1139,rpg,13,2.6,GitHub_Graph
+SKILL_1140,school,13,2.6,GitHub_Graph
+SKILL_1141,bigdata,13,2.6,GitHub_Graph
+SKILL_1142,platform,13,2.6,GitHub_Graph
+SKILL_1143,forge,13,2.6,GitHub_Graph
+SKILL_1144,emulation,13,2.6,GitHub_Graph
+SKILL_1145,open-science,13,2.6,GitHub_Graph
+SKILL_1146,oidc,13,2.6,GitHub_Graph
+SKILL_1147,telemetry,13,2.6,GitHub_Graph
+SKILL_1148,bcrypt,13,2.6,GitHub_Graph
+SKILL_1149,nodemailer,13,2.6,GitHub_Graph
+SKILL_1150,cors,13,2.6,GitHub_Graph
+SKILL_1151,cloudinary,13,2.6,GitHub_Graph
+SKILL_1152,code-generation,13,2.6,GitHub_Graph
+SKILL_1153,vercel-deployment,13,2.6,GitHub_Graph
+SKILL_1154,workflow-automation,13,2.6,GitHub_Graph
+SKILL_1155,tts,13,2.6,GitHub_Graph
+SKILL_1156,open-telemetry,13,2.6,GitHub_Graph
+SKILL_1157,deepseek,13,2.6,GitHub_Graph
+SKILL_1158,hacs,13,2.6,GitHub_Graph
+SKILL_1159,machinelearning,12,2.4,GitHub_Graph
+SKILL_1160,apollo,12,2.4,GitHub_Graph
+SKILL_1161,component,12,2.4,GitHub_Graph
+SKILL_1162,pubsub,12,2.4,GitHub_Graph
+SKILL_1163,opencv-python,12,2.4,GitHub_Graph
+SKILL_1164,students,12,2.4,GitHub_Graph
+SKILL_1165,plotly,12,2.4,GitHub_Graph
+SKILL_1166,codeforces,12,2.4,GitHub_Graph
+SKILL_1167,sorting-algorithms,12,2.4,GitHub_Graph
+SKILL_1168,book,12,2.4,GitHub_Graph
+SKILL_1169,github-api,12,2.4,GitHub_Graph
+SKILL_1170,good-first-issue,12,2.4,GitHub_Graph
+SKILL_1171,static,12,2.4,GitHub_Graph
+SKILL_1172,windows-10,12,2.4,GitHub_Graph
+SKILL_1173,cypress,12,2.4,GitHub_Graph
+SKILL_1174,module,12,2.4,GitHub_Graph
+SKILL_1175,hyperparameter-optimization,12,2.4,GitHub_Graph
+SKILL_1176,converter,12,2.4,GitHub_Graph
+SKILL_1177,eks,12,2.4,GitHub_Graph
+SKILL_1178,responsive-web-design,12,2.4,GitHub_Graph
+SKILL_1179,ssr,12,2.4,GitHub_Graph
+SKILL_1180,chartjs,12,2.4,GitHub_Graph
+SKILL_1181,professional-portfolio,12,2.4,GitHub_Graph
+SKILL_1182,ui-design,12,2.4,GitHub_Graph
+SKILL_1183,gpt-4,12,2.4,GitHub_Graph
+SKILL_1184,error-monitoring,12,2.4,GitHub_Graph
+SKILL_1185,docusaurus,12,2.4,GitHub_Graph
+SKILL_1186,hmpps,12,2.4,GitHub_Graph
+SKILL_1187,zustand,12,2.4,GitHub_Graph
+SKILL_1188,playwright,12,2.4,GitHub_Graph
+SKILL_1189,babel,11,2.2,GitHub_Graph
+SKILL_1190,parsing,11,2.2,GitHub_Graph
+SKILL_1191,uwp,11,2.2,GitHub_Graph
+SKILL_1192,twilio,11,2.2,GitHub_Graph
+SKILL_1193,hackerrank,11,2.2,GitHub_Graph
+SKILL_1194,codechef,11,2.2,GitHub_Graph
+SKILL_1195,firestore,11,2.2,GitHub_Graph
+SKILL_1196,virtual-machine,11,2.2,GitHub_Graph
+SKILL_1197,data-structures-and-algorithms,11,2.2,GitHub_Graph
+SKILL_1198,terraform-module,11,2.2,GitHub_Graph
+SKILL_1199,firewall,11,2.2,GitHub_Graph
+SKILL_1200,nvidia,11,2.2,GitHub_Graph
+SKILL_1201,mern-project,11,2.2,GitHub_Graph
+SKILL_1202,llm-inference,11,2.2,GitHub_Graph
+SKILL_1203,llmops,11,2.2,GitHub_Graph
+SKILL_1204,fine-tuning,11,2.2,GitHub_Graph
+SKILL_1205,saas,11,2.2,GitHub_Graph
+SKILL_1206,desktop-app,11,2.2,GitHub_Graph
+SKILL_1207,openclaw,11,2.2,GitHub_Graph
+SKILL_1208,api-wrapper,10,2.0,GitHub_Graph
+SKILL_1209,binary-studio-academy,10,2.0,GitHub_Graph
+SKILL_1210,lstm,10,2.0,GitHub_Graph
+SKILL_1211,vk,10,2.0,GitHub_Graph
+SKILL_1212,handlebars,10,2.0,GitHub_Graph
+SKILL_1213,interactive,10,2.0,GitHub_Graph
+SKILL_1214,stock-market,10,2.0,GitHub_Graph
+SKILL_1215,headless,10,2.0,GitHub_Graph
+SKILL_1216,shell-script,10,2.0,GitHub_Graph
+SKILL_1217,regex,10,2.0,GitHub_Graph
+SKILL_1218,keyboard,10,2.0,GitHub_Graph
+SKILL_1219,mui,10,2.0,GitHub_Graph
+SKILL_1220,react-query,10,2.0,GitHub_Graph
+SKILL_1221,build-system,10,2.0,GitHub_Graph
+SKILL_1222,nodemon,10,2.0,GitHub_Graph
+SKILL_1223,guide,10,2.0,GitHub_Graph
+SKILL_1224,standards,10,2.0,GitHub_Graph
+SKILL_1225,nextjs13,10,2.0,GitHub_Graph
+SKILL_1226,next-auth,10,2.0,GitHub_Graph
+SKILL_1227,embedded-systems,10,2.0,GitHub_Graph
+SKILL_1228,text-to-speech,10,2.0,GitHub_Graph
+SKILL_1229,hacktoberfest2023,10,2.0,GitHub_Graph
+SKILL_1230,fullstack-development,10,2.0,GitHub_Graph
+SKILL_1231,streamlit-webapp,10,2.0,GitHub_Graph
+SKILL_1232,data-management,10,2.0,GitHub_Graph
+SKILL_1233,help-wanted,10,2.0,GitHub_Graph
+SKILL_1234,information-retrieval,10,2.0,GitHub_Graph
+SKILL_1235,gsap,10,2.0,GitHub_Graph
+SKILL_1236,diffusion-models,10,2.0,GitHub_Graph
+SKILL_1237,dbt,10,2.0,GitHub_Graph
+SKILL_1238,vector,10,2.0,GitHub_Graph
+SKILL_1239,vector-search,10,2.0,GitHub_Graph
+SKILL_1240,homelab,10,2.0,GitHub_Graph
+SKILL_1241,ovhcloud,10,2.0,GitHub_Graph
+SKILL_1242,model-context-protocol,10,2.0,GitHub_Graph
+SKILL_1243,covid19,9,1.8,GitHub_Graph
+SKILL_1244,robot,9,1.8,GitHub_Graph
+SKILL_1245,face-recognition,9,1.8,GitHub_Graph
+SKILL_1246,deeplearning,9,1.8,GitHub_Graph
+SKILL_1247,paper,9,1.8,GitHub_Graph
+SKILL_1248,vr,9,1.8,GitHub_Graph
+SKILL_1249,discordjs,9,1.8,GitHub_Graph
+SKILL_1250,social-network,9,1.8,GitHub_Graph
+SKILL_1251,service-mesh,9,1.8,GitHub_Graph
+SKILL_1252,reproducible-research,9,1.8,GitHub_Graph
+SKILL_1253,graph-neural-networks,9,1.8,GitHub_Graph
+SKILL_1254,poo,9,1.8,GitHub_Graph
+SKILL_1255,react-icons,9,1.8,GitHub_Graph
+SKILL_1256,jsonwebtoken,9,1.8,GitHub_Graph
+SKILL_1257,pytest,9,1.8,GitHub_Graph
+SKILL_1258,developer,9,1.8,GitHub_Graph
+SKILL_1259,todolist,9,1.8,GitHub_Graph
+SKILL_1260,aiogram,9,1.8,GitHub_Graph
+SKILL_1261,university,9,1.8,GitHub_Graph
+SKILL_1262,opensearch,9,1.8,GitHub_Graph
+SKILL_1263,multimodal,9,1.8,GitHub_Graph
+SKILL_1264,multer,9,1.8,GitHub_Graph
+SKILL_1265,clerk,9,1.8,GitHub_Graph
+SKILL_1266,otel,9,1.8,GitHub_Graph
+SKILL_1267,cloudflare-workers,9,1.8,GitHub_Graph
+SKILL_1268,payments,9,1.8,GitHub_Graph
+SKILL_1269,codex,9,1.8,GitHub_Graph
+SKILL_1270,spring-cloud,8,1.6,GitHub_Graph
+SKILL_1271,osx,8,1.6,GitHub_Graph
+SKILL_1272,rendering,8,1.6,GitHub_Graph
+SKILL_1273,gh-pages,8,1.6,GitHub_Graph
+SKILL_1274,datastructures,8,1.6,GitHub_Graph
+SKILL_1275,india,8,1.6,GitHub_Graph
+SKILL_1276,ajax,8,1.6,GitHub_Graph
+SKILL_1277,continuous-delivery,8,1.6,GitHub_Graph
+SKILL_1278,hactoberfest,8,1.6,GitHub_Graph
+SKILL_1279,time,8,1.6,GitHub_Graph
+SKILL_1280,ipfs,8,1.6,GitHub_Graph
+SKILL_1281,json-server,8,1.6,GitHub_Graph
+SKILL_1282,hyperparameter-tuning,8,1.6,GitHub_Graph
+SKILL_1283,virtualization,8,1.6,GitHub_Graph
+SKILL_1284,advent-of-code-2022,8,1.6,GitHub_Graph
+SKILL_1285,mobile-development,8,1.6,GitHub_Graph
+SKILL_1286,design-patterns,8,1.6,GitHub_Graph
+SKILL_1287,pentesting,8,1.6,GitHub_Graph
+SKILL_1288,speech-to-text,8,1.6,GitHub_Graph
+SKILL_1289,css-flexbox,8,1.6,GitHub_Graph
+SKILL_1290,network-analysis,8,1.6,GitHub_Graph
+SKILL_1291,mkdocs,8,1.6,GitHub_Graph
+SKILL_1292,integrations,8,1.6,GitHub_Graph
+SKILL_1293,appwrite,8,1.6,GitHub_Graph
+SKILL_1294,minecraft-plugin,8,1.6,GitHub_Graph
+SKILL_1295,prisma-orm,8,1.6,GitHub_Graph
+SKILL_1296,evaluation,8,1.6,GitHub_Graph
+SKILL_1297,energy,8,1.6,GitHub_Graph
+SKILL_1298,drizzle-orm,8,1.6,GitHub_Graph
+SKILL_1299,langgraph,8,1.6,GitHub_Graph
+SKILL_1300,data-cleaning,8,1.6,GitHub_Graph
+SKILL_1301,vuex,7,1.4,GitHub_Graph
+SKILL_1302,antd,7,1.4,GitHub_Graph
+SKILL_1303,admin,7,1.4,GitHub_Graph
+SKILL_1304,vagrant,7,1.4,GitHub_Graph
+SKILL_1305,create-react-app,7,1.4,GitHub_Graph
+SKILL_1306,zshrc,7,1.4,GitHub_Graph
+SKILL_1307,fsharp,7,1.4,GitHub_Graph
+SKILL_1308,bots,7,1.4,GitHub_Graph
+SKILL_1309,paddlepaddle,7,1.4,GitHub_Graph
+SKILL_1310,instagram,7,1.4,GitHub_Graph
+SKILL_1311,https,7,1.4,GitHub_Graph
+SKILL_1312,vanilla-javascript,7,1.4,GitHub_Graph
+SKILL_1313,consul,7,1.4,GitHub_Graph
+SKILL_1314,golang-library,7,1.4,GitHub_Graph
+SKILL_1315,specification,7,1.4,GitHub_Graph
+SKILL_1316,hyperparameter-search,7,1.4,GitHub_Graph
+SKILL_1317,oop,7,1.4,GitHub_Graph
+SKILL_1318,gpt-3,7,1.4,GitHub_Graph
+SKILL_1319,unicode,7,1.4,GitHub_Graph
+SKILL_1320,digital-identity,7,1.4,GitHub_Graph
+SKILL_1321,alerting,7,1.4,GitHub_Graph
+SKILL_1322,user-guide,7,1.4,GitHub_Graph
+SKILL_1323,challengeonecodificador5,7,1.4,GitHub_Graph
+SKILL_1324,move,7,1.4,GitHub_Graph
+SKILL_1325,weather-api,7,1.4,GitHub_Graph
+SKILL_1326,redshift,7,1.4,GitHub_Graph
+SKILL_1327,fintech,7,1.4,GitHub_Graph
+SKILL_1328,next,7,1.4,GitHub_Graph
+SKILL_1329,sync,7,1.4,GitHub_Graph
+SKILL_1330,cpp20,7,1.4,GitHub_Graph
+SKILL_1331,remote-sensing,7,1.4,GitHub_Graph
+SKILL_1332,benchmarking,7,1.4,GitHub_Graph
+SKILL_1333,daisyui,7,1.4,GitHub_Graph
+SKILL_1334,neovim-plugin,7,1.4,GitHub_Graph
+SKILL_1335,mistral,7,1.4,GitHub_Graph
+SKILL_1336,quantum,7,1.4,GitHub_Graph
+SKILL_1337,nix-flake,7,1.4,GitHub_Graph
+SKILL_1338,dotfiles-linux,7,1.4,GitHub_Graph
+SKILL_1339,copilot,7,1.4,GitHub_Graph
+SKILL_1340,project-management,7,1.4,GitHub_Graph
+SKILL_1341,semantic-search,7,1.4,GitHub_Graph
+SKILL_1342,ai-tools,7,1.4,GitHub_Graph
+SKILL_1343,ai-assistant,7,1.4,GitHub_Graph
+SKILL_1344,skills,7,1.4,GitHub_Graph
+SKILL_1345,travis-ci,6,1.2,GitHub_Graph
+SKILL_1346,vuepress,6,1.2,GitHub_Graph
+SKILL_1347,hackerrank-solutions,6,1.2,GitHub_Graph
+SKILL_1348,mapbox,6,1.2,GitHub_Graph
+SKILL_1349,mvvm-architecture,6,1.2,GitHub_Graph
+SKILL_1350,brazil,6,1.2,GitHub_Graph
+SKILL_1351,nlw,6,1.2,GitHub_Graph
+SKILL_1352,news,6,1.2,GitHub_Graph
+SKILL_1353,datascience,6,1.2,GitHub_Graph
+SKILL_1354,korean,6,1.2,GitHub_Graph
+SKILL_1355,ssg,6,1.2,GitHub_Graph
+SKILL_1356,leaflet,6,1.2,GitHub_Graph
+SKILL_1357,uikit,6,1.2,GitHub_Graph
+SKILL_1358,aws-amplify,6,1.2,GitHub_Graph
+SKILL_1359,chart,6,1.2,GitHub_Graph
+SKILL_1360,flexbox,6,1.2,GitHub_Graph
+SKILL_1361,solid,6,1.2,GitHub_Graph
+SKILL_1362,vitrinedev,6,1.2,GitHub_Graph
+SKILL_1363,hibernate,6,1.2,GitHub_Graph
+SKILL_1364,cdk,6,1.2,GitHub_Graph
+SKILL_1365,climate-change,6,1.2,GitHub_Graph
+SKILL_1366,fetch-api,6,1.2,GitHub_Graph
+SKILL_1367,dom-manipulation,6,1.2,GitHub_Graph
+SKILL_1368,firefox-addon,6,1.2,GitHub_Graph
+SKILL_1369,gpu-acceleration,6,1.2,GitHub_Graph
+SKILL_1370,zero-knowledge,6,1.2,GitHub_Graph
+SKILL_1371,data-pipeline,6,1.2,GitHub_Graph
+SKILL_1372,single-cell,6,1.2,GitHub_Graph
+SKILL_1373,iac,6,1.2,GitHub_Graph
+SKILL_1374,turborepo,6,1.2,GitHub_Graph
+SKILL_1375,apm-agent,6,1.2,GitHub_Graph
+SKILL_1376,forecasting,6,1.2,GitHub_Graph
+SKILL_1377,shadcn,6,1.2,GitHub_Graph
+SKILL_1378,oci-image,6,1.2,GitHub_Graph
+SKILL_1379,snl-applications,6,1.2,GitHub_Graph
+SKILL_1380,data-pipelines,6,1.2,GitHub_Graph
+SKILL_1381,scripting,6,1.2,GitHub_Graph
+SKILL_1382,groq,6,1.2,GitHub_Graph
+SKILL_1383,whisper,6,1.2,GitHub_Graph
+SKILL_1384,software-development,6,1.2,GitHub_Graph
+SKILL_1385,multi-agent-systems,6,1.2,GitHub_Graph
+SKILL_1386,feature-engineering,6,1.2,GitHub_Graph
+SKILL_1387,xgboost,6,1.2,GitHub_Graph
+SKILL_1388,cli-tool,6,1.2,GitHub_Graph
+SKILL_1389,n8n,6,1.2,GitHub_Graph
+SKILL_1390,first-robotics-competition,5,1.0,GitHub_Graph
+SKILL_1391,code-for-america,5,1.0,GitHub_Graph
+SKILL_1392,vue-router,5,1.0,GitHub_Graph
+SKILL_1393,spider,5,1.0,GitHub_Graph
+SKILL_1394,gulp,5,1.0,GitHub_Graph
+SKILL_1395,php7,5,1.0,GitHub_Graph
+SKILL_1396,dotnetcore,5,1.0,GitHub_Graph
+SKILL_1397,covid,5,1.0,GitHub_Graph
+SKILL_1398,service,5,1.0,GitHub_Graph
+SKILL_1399,verilog,5,1.0,GitHub_Graph
+SKILL_1400,d3js,5,1.0,GitHub_Graph
+SKILL_1401,twitter-api,5,1.0,GitHub_Graph
+SKILL_1402,hactoberfest-accepted,5,1.0,GitHub_Graph
+SKILL_1403,advent-of-code-2020,5,1.0,GitHub_Graph
+SKILL_1404,stocks,5,1.0,GitHub_Graph
+SKILL_1405,minecraft-server,5,1.0,GitHub_Graph
+SKILL_1406,til,5,1.0,GitHub_Graph
+SKILL_1407,jvm,5,1.0,GitHub_Graph
+SKILL_1408,advent-of-code-2021,5,1.0,GitHub_Graph
+SKILL_1409,indonesia,5,1.0,GitHub_Graph
+SKILL_1410,object-oriented-programming,5,1.0,GitHub_Graph
+SKILL_1411,audit,5,1.0,GitHub_Graph
+SKILL_1412,recoil,5,1.0,GitHub_Graph
+SKILL_1413,react-hook-form,5,1.0,GitHub_Graph
+SKILL_1414,help-docs,5,1.0,GitHub_Graph
+SKILL_1415,crud-application,5,1.0,GitHub_Graph
+SKILL_1416,tmdb-api,5,1.0,GitHub_Graph
+SKILL_1417,advent-of-code-2023,5,1.0,GitHub_Graph
+SKILL_1418,llama2,5,1.0,GitHub_Graph
+SKILL_1419,vitest,5,1.0,GitHub_Graph
+SKILL_1420,yolov8,5,1.0,GitHub_Graph
+SKILL_1421,asr,5,1.0,GitHub_Graph
+SKILL_1422,github-profile,5,1.0,GitHub_Graph
+SKILL_1423,event-driven,5,1.0,GitHub_Graph
+SKILL_1424,chezmoi,5,1.0,GitHub_Graph
+SKILL_1425,nextjs15,5,1.0,GitHub_Graph
+SKILL_1426,metal,5,1.0,GitHub_Graph
+SKILL_1427,immutable,5,1.0,GitHub_Graph
+SKILL_1428,memory,5,1.0,GitHub_Graph
+SKILL_1429,cursor,5,1.0,GitHub_Graph
+SKILL_1430,vibe-coding,5,1.0,GitHub_Graph
+SKILL_1431,rbac,5,1.0,GitHub_Graph
+SKILL_1432,rag-chatbot,5,1.0,GitHub_Graph
+SKILL_1433,api-integration,5,1.0,GitHub_Graph
+SKILL_1434,portfolio-project,5,1.0,GitHub_Graph
+SKILL_1435,pydantic,5,1.0,GitHub_Graph
+SKILL_1436,penetration-testing,5,1.0,GitHub_Graph
+SKILL_1437,hyprland,5,1.0,GitHub_Graph
+SKILL_1438,multi-agent,5,1.0,GitHub_Graph
+SKILL_1439,local-first,5,1.0,GitHub_Graph
+SKILL_1440,dataworkshop,4,0.8,GitHub_Graph
+SKILL_1441,road-signs,4,0.8,GitHub_Graph
+SKILL_1442,springcloud,4,0.8,GitHub_Graph
+SKILL_1443,netty,4,0.8,GitHub_Graph
+SKILL_1444,miniprogram,4,0.8,GitHub_Graph
+SKILL_1445,dubbo,4,0.8,GitHub_Graph
+SKILL_1446,workshop,4,0.8,GitHub_Graph
+SKILL_1447,coronavirus-tracking,4,0.8,GitHub_Graph
+SKILL_1448,cocoapods,4,0.8,GitHub_Graph
+SKILL_1449,javascript-library,4,0.8,GitHub_Graph
+SKILL_1450,router,4,0.8,GitHub_Graph
+SKILL_1451,keras-tensorflow,4,0.8,GitHub_Graph
+SKILL_1452,python-library,4,0.8,GitHub_Graph
+SKILL_1453,tensorflow2,4,0.8,GitHub_Graph
+SKILL_1454,firebase-realtime-database,4,0.8,GitHub_Graph
+SKILL_1455,logger,4,0.8,GitHub_Graph
+SKILL_1456,hacktober,4,0.8,GitHub_Graph
+SKILL_1457,beginner,4,0.8,GitHub_Graph
+SKILL_1458,coderscamp,4,0.8,GitHub_Graph
+SKILL_1459,imersao-react,4,0.8,GitHub_Graph
+SKILL_1460,stackbit,4,0.8,GitHub_Graph
+SKILL_1461,molecular-dynamics,4,0.8,GitHub_Graph
+SKILL_1462,aoc-2021-in-kotlin,4,0.8,GitHub_Graph
+SKILL_1463,hacktoberfest-starter,4,0.8,GitHub_Graph
+SKILL_1464,scalability,4,0.8,GitHub_Graph
+SKILL_1465,text,4,0.8,GitHub_Graph
+SKILL_1466,challengeonecodificador3,4,0.8,GitHub_Graph
+SKILL_1467,aoc-2022-in-kotlin,4,0.8,GitHub_Graph
+SKILL_1468,aoc,4,0.8,GitHub_Graph
+SKILL_1469,hive,4,0.8,GitHub_Graph
+SKILL_1470,low-code-framework,4,0.8,GitHub_Graph
+SKILL_1471,challengeonecodificador4,4,0.8,GitHub_Graph
+SKILL_1472,chatgpt-api,4,0.8,GitHub_Graph
+SKILL_1473,css-grid,4,0.8,GitHub_Graph
+SKILL_1474,devsecops,4,0.8,GitHub_Graph
+SKILL_1475,risc-v,4,0.8,GitHub_Graph
+SKILL_1476,policy,4,0.8,GitHub_Graph
+SKILL_1477,dataanalysis,4,0.8,GitHub_Graph
+SKILL_1478,math-physics,4,0.8,GitHub_Graph
+SKILL_1479,openapi3,4,0.8,GitHub_Graph
+SKILL_1480,tic-tac-toe,4,0.8,GitHub_Graph
+SKILL_1481,jwt-token,4,0.8,GitHub_Graph
+SKILL_1482,agrinho,4,0.8,GitHub_Graph
+SKILL_1483,emailjs,4,0.8,GitHub_Graph
+SKILL_1484,hacktoberfest2024,4,0.8,GitHub_Graph
+SKILL_1485,foss,4,0.8,GitHub_Graph
+SKILL_1486,advent-of-code-2024,4,0.8,GitHub_Graph
+SKILL_1487,fit-dnu,4,0.8,GitHub_Graph
+SKILL_1488,dainam-university,4,0.8,GitHub_Graph
+SKILL_1489,cad,4,0.8,GitHub_Graph
+SKILL_1490,french,4,0.8,GitHub_Graph
+SKILL_1491,localization,4,0.8,GitHub_Graph
+SKILL_1492,apm-instrumentation,4,0.8,GitHub_Graph
+SKILL_1493,gemini-ai,4,0.8,GitHub_Graph
+SKILL_1494,mcp-client,4,0.8,GitHub_Graph
+SKILL_1495,beginner-project,4,0.8,GitHub_Graph
+SKILL_1496,razorpay,4,0.8,GitHub_Graph
+SKILL_1497,multithreading,4,0.8,GitHub_Graph
+SKILL_1498,ia,4,0.8,GitHub_Graph
+SKILL_1499,mediapipe,4,0.8,GitHub_Graph
+SKILL_1500,aws-ec2,4,0.8,GitHub_Graph
+SKILL_1501,bedrock,4,0.8,GitHub_Graph
+SKILL_1502,full-stack-web-development,4,0.8,GitHub_Graph
+SKILL_1503,plex,4,0.8,GitHub_Graph
+SKILL_1504,gateway,4,0.8,GitHub_Graph
+SKILL_1505,llm-serving,4,0.8,GitHub_Graph
+SKILL_1506,accelerator,4,0.8,GitHub_Graph
+SKILL_1507,cdp,4,0.8,GitHub_Graph
+SKILL_1508,lucide-react,4,0.8,GitHub_Graph
+SKILL_1509,sandbox,4,0.8,GitHub_Graph
+SKILL_1510,llm-evaluation,4,0.8,GitHub_Graph
+SKILL_1511,model,4,0.8,GitHub_Graph
+SKILL_1512,rocm,4,0.8,GitHub_Graph
+SKILL_1513,auth,4,0.8,GitHub_Graph
+SKILL_1514,crash-reporting,4,0.8,GitHub_Graph
+SKILL_1515,expense-tracker,4,0.8,GitHub_Graph
+SKILL_1516,lora,4,0.8,GitHub_Graph
+SKILL_1517,signal-processing,4,0.8,GitHub_Graph
+SKILL_1518,system-design,4,0.8,GitHub_Graph
+SKILL_1519,faiss,4,0.8,GitHub_Graph
+SKILL_1520,chromadb,4,0.8,GitHub_Graph
+SKILL_1521,claude-ai,4,0.8,GitHub_Graph
+SKILL_1522,audio-processing,4,0.8,GitHub_Graph
+SKILL_1523,agentic-workflow,4,0.8,GitHub_Graph
+SKILL_1524,voice-assistant,4,0.8,GitHub_Graph
+SKILL_1525,desktop-application,4,0.8,GitHub_Graph
+SKILL_1526,user-interface,4,0.8,GitHub_Graph
+SKILL_1527,germany,4,0.8,GitHub_Graph
+SKILL_1528,france,4,0.8,GitHub_Graph
+SKILL_1529,osint,4,0.8,GitHub_Graph
+SKILL_1530,crawler,3,0.6,GitHub_Graph
+SKILL_1531,ant-design,3,0.6,GitHub_Graph
+SKILL_1532,stream,3,0.6,GitHub_Graph
+SKILL_1533,django-application,3,0.6,GitHub_Graph
+SKILL_1534,interview,3,0.6,GitHub_Graph
+SKILL_1535,chinese,3,0.6,GitHub_Graph
+SKILL_1536,ios-app,3,0.6,GitHub_Graph
+SKILL_1537,selenium-webdriver,3,0.6,GitHub_Graph
+SKILL_1538,bert,3,0.6,GitHub_Graph
+SKILL_1539,brasil,3,0.6,GitHub_Graph
+SKILL_1540,google-maps-api,3,0.6,GitHub_Graph
+SKILL_1541,navigation,3,0.6,GitHub_Graph
+SKILL_1542,bsa21,3,0.6,GitHub_Graph
+SKILL_1543,mvvm,3,0.6,GitHub_Graph
+SKILL_1544,todoapp,3,0.6,GitHub_Graph
+SKILL_1545,notebook,3,0.6,GitHub_Graph
+SKILL_1546,discord-api,3,0.6,GitHub_Graph
+SKILL_1547,challengeonelogicalatam,3,0.6,GitHub_Graph
+SKILL_1548,neuroimaging,3,0.6,GitHub_Graph
+SKILL_1549,eleventy,3,0.6,GitHub_Graph
+SKILL_1550,curso-alura-github,3,0.6,GitHub_Graph
+SKILL_1551,challengeonecodificador2,3,0.6,GitHub_Graph
+SKILL_1552,plotting,3,0.6,GitHub_Graph
+SKILL_1553,images,3,0.6,GitHub_Graph
+SKILL_1554,recursion,3,0.6,GitHub_Graph
+SKILL_1555,clean-code,3,0.6,GitHub_Graph
+SKILL_1556,shiny,3,0.6,GitHub_Graph
+SKILL_1557,swagger-ui,3,0.6,GitHub_Graph
+SKILL_1558,contributions-welcome,3,0.6,GitHub_Graph
+SKILL_1559,radix-ui,3,0.6,GitHub_Graph
+SKILL_1560,environment,3,0.6,GitHub_Graph
+SKILL_1561,hardhat,3,0.6,GitHub_Graph
+SKILL_1562,collaborate,3,0.6,GitHub_Graph
+SKILL_1563,gui-application,3,0.6,GitHub_Graph
+SKILL_1564,bohr-deployed,3,0.6,GitHub_Graph
+SKILL_1565,bluetooth,3,0.6,GitHub_Graph
+SKILL_1566,ml-platform,3,0.6,GitHub_Graph
+SKILL_1567,distributed-training,3,0.6,GitHub_Graph
+SKILL_1568,scheduling,3,0.6,GitHub_Graph
+SKILL_1569,rdf,3,0.6,GitHub_Graph
+SKILL_1570,challengeoneconversorlatam5,3,0.6,GitHub_Graph
+SKILL_1571,dbms,3,0.6,GitHub_Graph
+SKILL_1572,downloader,3,0.6,GitHub_Graph
+SKILL_1573,aoc-2023-in-kotlin,3,0.6,GitHub_Graph
+SKILL_1574,cpu,3,0.6,GitHub_Graph
+SKILL_1575,autonomous-vehicles,3,0.6,GitHub_Graph
+SKILL_1576,mssql,3,0.6,GitHub_Graph
+SKILL_1577,reproducibility,3,0.6,GitHub_Graph
+SKILL_1578,oops,3,0.6,GitHub_Graph
+SKILL_1579,ddd,3,0.6,GitHub_Graph
+SKILL_1580,url-shortener,3,0.6,GitHub_Graph
+SKILL_1581,aoc-2024-in-kotlin,3,0.6,GitHub_Graph
+SKILL_1582,ctf,3,0.6,GitHub_Graph
+SKILL_1583,aiot-lab-dnu,3,0.6,GitHub_Graph
+SKILL_1584,dependency-injection,3,0.6,GitHub_Graph
+SKILL_1585,social-impact,3,0.6,GitHub_Graph
+SKILL_1586,prompt,3,0.6,GitHub_Graph
+SKILL_1587,lightweight,3,0.6,GitHub_Graph
+SKILL_1588,groq-api,3,0.6,GitHub_Graph
+SKILL_1589,neondb,3,0.6,GitHub_Graph
+SKILL_1590,qwen,3,0.6,GitHub_Graph
+SKILL_1591,hacktoberfest2025,3,0.6,GitHub_Graph
+SKILL_1592,vlm,3,0.6,GitHub_Graph
+SKILL_1593,writing,3,0.6,GitHub_Graph
+SKILL_1594,developer-portfolio,3,0.6,GitHub_Graph
+SKILL_1595,hackathon-project,3,0.6,GitHub_Graph
+SKILL_1596,sentry,3,0.6,GitHub_Graph
+SKILL_1597,task-manager,3,0.6,GitHub_Graph
+SKILL_1598,reporting,3,0.6,GitHub_Graph
+SKILL_1599,scale-out,3,0.6,GitHub_Graph
+SKILL_1600,dax,3,0.6,GitHub_Graph
+SKILL_1601,agentic,3,0.6,GitHub_Graph
+SKILL_1602,vllm,3,0.6,GitHub_Graph
+SKILL_1603,windows-11,3,0.6,GitHub_Graph
+SKILL_1604,libraries,3,0.6,GitHub_Graph
+SKILL_1605,predictive-modeling,3,0.6,GitHub_Graph
+SKILL_1606,nixos-configuration,3,0.6,GitHub_Graph
+SKILL_1607,enterprise,3,0.6,GitHub_Graph
+SKILL_1608,sso,3,0.6,GitHub_Graph
+SKILL_1609,crewai,3,0.6,GitHub_Graph
+SKILL_1610,frappe,3,0.6,GitHub_Graph
+SKILL_1611,zero-trust,3,0.6,GitHub_Graph
+SKILL_1612,physics-simulation,3,0.6,GitHub_Graph
+SKILL_1613,lakehouse,3,0.6,GitHub_Graph
+SKILL_1614,foundation-models,3,0.6,GitHub_Graph
+SKILL_1615,devtools,3,0.6,GitHub_Graph
+SKILL_1616,governance,3,0.6,GitHub_Graph
+SKILL_1617,seo,3,0.6,GitHub_Graph
+SKILL_1618,conversational-ai,3,0.6,GitHub_Graph
+SKILL_1619,image-generation,3,0.6,GitHub_Graph
+SKILL_1620,network-security,3,0.6,GitHub_Graph
+SKILL_1621,quantitative-finance,3,0.6,GitHub_Graph
+SKILL_1622,state-management,3,0.6,GitHub_Graph
+SKILL_1623,autonomous-agents,3,0.6,GitHub_Graph
+SKILL_1624,incident-response,3,0.6,GitHub_Graph
+SKILL_1625,ai-safety,3,0.6,GitHub_Graph
+SKILL_1626,agent-skills,3,0.6,GitHub_Graph
+SKILL_1627,hacs-integration,3,0.6,GitHub_Graph
+SKILL_1628,smart-home,3,0.6,GitHub_Graph
+SKILL_1629,wirvsvirus,2,0.4,GitHub_Graph
+SKILL_1630,dwmatrix,2,0.4,GitHub_Graph
+SKILL_1631,labs20,2,0.4,GitHub_Graph
+SKILL_1632,frc-robot,2,0.4,GitHub_Graph
+SKILL_1633,frc-java,2,0.4,GitHub_Graph
+SKILL_1634,wirvsvirushack,2,0.4,GitHub_Graph
+SKILL_1635,koa2,2,0.4,GitHub_Graph
+SKILL_1636,hexo-blog,2,0.4,GitHub_Graph
+SKILL_1637,angular8,2,0.4,GitHub_Graph
+SKILL_1638,mxnet,2,0.4,GitHub_Graph
+SKILL_1639,documentation-tool,2,0.4,GitHub_Graph
+SKILL_1640,bot-framework,2,0.4,GitHub_Graph
+SKILL_1641,bashrc,2,0.4,GitHub_Graph
+SKILL_1642,wordpress-theme,2,0.4,GitHub_Graph
+SKILL_1643,bsa20,2,0.4,GitHub_Graph
+SKILL_1644,covid-19-india,2,0.4,GitHub_Graph
+SKILL_1645,coursera,2,0.4,GitHub_Graph
+SKILL_1646,covid19-data,2,0.4,GitHub_Graph
+SKILL_1647,javafx,2,0.4,GitHub_Graph
+SKILL_1648,knex,2,0.4,GitHub_Graph
+SKILL_1649,wechat-mini-program,2,0.4,GitHub_Graph
+SKILL_1650,gin,2,0.4,GitHub_Graph
+SKILL_1651,flutter-app,2,0.4,GitHub_Graph
+SKILL_1652,geojson,2,0.4,GitHub_Graph
+SKILL_1653,face-detection,2,0.4,GitHub_Graph
+SKILL_1654,passportjs,2,0.4,GitHub_Graph
+SKILL_1655,nextlevelweek,2,0.4,GitHub_Graph
+SKILL_1656,simple,2,0.4,GitHub_Graph
+SKILL_1657,coderscamp2020,2,0.4,GitHub_Graph
+SKILL_1658,imersao-alura,2,0.4,GitHub_Graph
+SKILL_1659,raspberrypi,2,0.4,GitHub_Graph
+SKILL_1660,coderscamp2020-dzial-2,2,0.4,GitHub_Graph
+SKILL_1661,cdn,2,0.4,GitHub_Graph
+SKILL_1662,digitalocean,2,0.4,GitHub_Graph
+SKILL_1663,wordle,2,0.4,GitHub_Graph
+SKILL_1664,random,2,0.4,GitHub_Graph
+SKILL_1665,ge-programacao2022,2,0.4,GitHub_Graph
+SKILL_1666,emotion,2,0.4,GitHub_Graph
+SKILL_1667,clone,2,0.4,GitHub_Graph
+SKILL_1668,challenge,2,0.4,GitHub_Graph
+SKILL_1669,lombok,2,0.4,GitHub_Graph
+SKILL_1670,spring-data-jpa,2,0.4,GitHub_Graph
+SKILL_1671,adventofcode,2,0.4,GitHub_Graph
+SKILL_1672,challengeonedecodificador4,2,0.4,GitHub_Graph
+SKILL_1673,sample-code,2,0.4,GitHub_Graph
+SKILL_1674,driver,2,0.4,GitHub_Graph
+SKILL_1675,internal-tools,2,0.4,GitHub_Graph
+SKILL_1676,transfer-learning,2,0.4,GitHub_Graph
+SKILL_1677,geometry,2,0.4,GitHub_Graph
+SKILL_1678,makefile,2,0.4,GitHub_Graph
+SKILL_1679,rapidapi,2,0.4,GitHub_Graph
+SKILL_1680,generative-art,2,0.4,GitHub_Graph
+SKILL_1681,ontology,2,0.4,GitHub_Graph
+SKILL_1682,typo3-extension,2,0.4,GitHub_Graph
+SKILL_1683,operating-systems,2,0.4,GitHub_Graph
+SKILL_1684,github-action,2,0.4,GitHub_Graph
+SKILL_1685,sdl2,2,0.4,GitHub_Graph
+SKILL_1686,dotenv,2,0.4,GitHub_Graph
+SKILL_1687,vps,2,0.4,GitHub_Graph
+SKILL_1688,nillion-nada,2,0.4,GitHub_Graph
+SKILL_1689,agrinho2024,2,0.4,GitHub_Graph
+SKILL_1690,declarative,2,0.4,GitHub_Graph
+SKILL_1691,oops-in-java,2,0.4,GitHub_Graph
+SKILL_1692,reverse-proxy,2,0.4,GitHub_Graph
+SKILL_1693,bluesky,2,0.4,GitHub_Graph
+SKILL_1694,posix,2,0.4,GitHub_Graph
+SKILL_1695,llm-agent,2,0.4,GitHub_Graph
+SKILL_1696,langchain-python,2,0.4,GitHub_Graph
+SKILL_1697,database-management,2,0.4,GitHub_Graph
+SKILL_1698,quarto,2,0.4,GitHub_Graph
+SKILL_1699,random-forest-classifier,2,0.4,GitHub_Graph
+SKILL_1700,tag-production,2,0.4,GitHub_Graph
+SKILL_1701,recharts,2,0.4,GitHub_Graph
+SKILL_1702,modelcontextprotocol,2,0.4,GitHub_Graph
+SKILL_1703,ethical-hacking,2,0.4,GitHub_Graph
+SKILL_1704,qwen3,2,0.4,GitHub_Graph
+SKILL_1705,mern-stack-development,2,0.4,GitHub_Graph
+SKILL_1706,query,2,0.4,GitHub_Graph
+SKILL_1707,e-commerce,2,0.4,GitHub_Graph
+SKILL_1708,managed-by-terraform,2,0.4,GitHub_Graph
+SKILL_1709,obsidian-md,2,0.4,GitHub_Graph
+SKILL_1710,ux,2,0.4,GitHub_Graph
+SKILL_1711,nextjs16,2,0.4,GitHub_Graph
+SKILL_1712,moe,2,0.4,GitHub_Graph
+SKILL_1713,tailwindcss-v4,2,0.4,GitHub_Graph
+SKILL_1714,model-serving,2,0.4,GitHub_Graph
+SKILL_1715,power-bi,2,0.4,GitHub_Graph
+SKILL_1716,rag-pipeline,2,0.4,GitHub_Graph
+SKILL_1717,gpt-oss,2,0.4,GitHub_Graph
+SKILL_1718,scraping,2,0.4,GitHub_Graph
+SKILL_1719,amd,2,0.4,GitHub_Graph
+SKILL_1720,data-quality,2,0.4,GitHub_Graph
+SKILL_1721,shopify,2,0.4,GitHub_Graph
+SKILL_1722,routing,2,0.4,GitHub_Graph
+SKILL_1723,wayland,2,0.4,GitHub_Graph
+SKILL_1724,archive,2,0.4,GitHub_Graph
+SKILL_1725,safari,2,0.4,GitHub_Graph
+SKILL_1726,webgpu,2,0.4,GitHub_Graph
+SKILL_1727,kaggle,2,0.4,GitHub_Graph
+SKILL_1728,voice,2,0.4,GitHub_Graph
+SKILL_1729,stm32,2,0.4,GitHub_Graph
+SKILL_1730,memory-management,2,0.4,GitHub_Graph
+SKILL_1731,google-gemini,2,0.4,GitHub_Graph
+SKILL_1732,data-processing,2,0.4,GitHub_Graph
+SKILL_1733,learning-by-doing,2,0.4,GitHub_Graph
+SKILL_1734,dark-mode,2,0.4,GitHub_Graph
+SKILL_1735,caching,2,0.4,GitHub_Graph
+SKILL_1736,retro,2,0.4,GitHub_Graph
+SKILL_1737,blackwell,2,0.4,GitHub_Graph
+SKILL_1738,edge-computing,2,0.4,GitHub_Graph
+SKILL_1739,diffusion,2,0.4,GitHub_Graph
+SKILL_1740,home-manager,2,0.4,GitHub_Graph
+SKILL_1741,api-testing,2,0.4,GitHub_Graph
+SKILL_1742,bayesian-inference,2,0.4,GitHub_Graph
+SKILL_1743,computational-biology,2,0.4,GitHub_Graph
+SKILL_1744,economics,2,0.4,GitHub_Graph
+SKILL_1745,rl,2,0.4,GitHub_Graph
+SKILL_1746,wireguard,2,0.4,GitHub_Graph
+SKILL_1747,dsl,2,0.4,GitHub_Graph
+SKILL_1748,registry,2,0.4,GitHub_Graph
+SKILL_1749,puppeteer,2,0.4,GitHub_Graph
+SKILL_1750,data-extraction,2,0.4,GitHub_Graph
+SKILL_1751,fedora,2,0.4,GitHub_Graph
+SKILL_1752,camera,2,0.4,GitHub_Graph
+SKILL_1753,knowledge-base,2,0.4,GitHub_Graph
+SKILL_1754,uv,2,0.4,GitHub_Graph
+SKILL_1755,tcp,2,0.4,GitHub_Graph
+SKILL_1756,medical,2,0.4,GitHub_Graph
+SKILL_1757,better-auth,2,0.4,GitHub_Graph
+SKILL_1758,business-analytics,2,0.4,GitHub_Graph
+SKILL_1759,books,2,0.4,GitHub_Graph
+SKILL_1760,formatter,2,0.4,GitHub_Graph
+SKILL_1761,claude-skills,2,0.4,GitHub_Graph
+SKILL_1762,code-review,2,0.4,GitHub_Graph
+SKILL_1763,ai-security,2,0.4,GitHub_Graph
+SKILL_1764,fraud-detection,2,0.4,GitHub_Graph
+SKILL_1765,anomaly-detection,2,0.4,GitHub_Graph
+SKILL_1766,algorithmic-trading,2,0.4,GitHub_Graph
+SKILL_1767,explainable-ai,2,0.4,GitHub_Graph
+SKILL_1768,local-llm,2,0.4,GitHub_Graph
+SKILL_1769,etl-pipeline,2,0.4,GitHub_Graph
+SKILL_1770,marketplace,2,0.4,GitHub_Graph
+SKILL_1771,pyspark,2,0.4,GitHub_Graph
+SKILL_1772,openrouter,2,0.4,GitHub_Graph
+SKILL_1773,crm,2,0.4,GitHub_Graph
+SKILL_1774,financial-analysis,2,0.4,GitHub_Graph
+SKILL_1775,task-management,2,0.4,GitHub_Graph
+SKILL_1776,sre,2,0.4,GitHub_Graph
+SKILL_1777,erp,2,0.4,GitHub_Graph
+SKILL_1778,threat-intelligence,2,0.4,GitHub_Graph
+SKILL_1779,offline,2,0.4,GitHub_Graph
+SKILL_1780,threat-detection,2,0.4,GitHub_Graph
+SKILL_1781,vanilla-js,2,0.4,GitHub_Graph
+SKILL_1782,siem,2,0.4,GitHub_Graph
+SKILL_1783,offline-first,2,0.4,GitHub_Graph
+SKILL_1784,video-processing,2,0.4,GitHub_Graph
+SKILL_1785,no-code,2,0.4,GitHub_Graph
+SKILL_1786,owasp,2,0.4,GitHub_Graph
+SKILL_1787,yolo,2,0.4,GitHub_Graph
+SKILL_1788,personal-finance,2,0.4,GitHub_Graph
+SKILL_1789,sustainability,2,0.4,GitHub_Graph
+SKILL_1790,soc,2,0.4,GitHub_Graph
+SKILL_1791,logs,2,0.4,GitHub_Graph
+SKILL_1792,ec2,2,0.4,GitHub_Graph
+SKILL_1793,voice-ai,2,0.4,GitHub_Graph
+SKILL_1794,yt-dlp,2,0.4,GitHub_Graph
+SKILL_1795,telegrambot,2,0.4,GitHub_Graph
+SKILL_1796,webhooks,2,0.4,GitHub_Graph
+SKILL_1797,argocd,2,0.4,GitHub_Graph
+SKILL_1798,german,2,0.4,GitHub_Graph
+SKILL_1799,frc-infinite-recharge,1,0.2,GitHub_Graph
+SKILL_1800,curriculum,1,0.2,GitHub_Graph
+SKILL_1801,labspt11,1,0.2,GitHub_Graph
+SKILL_1802,flutter-examples,1,0.2,GitHub_Graph
+SKILL_1803,retrofit2,1,0.2,GitHub_Graph
+SKILL_1804,android-development,1,0.2,GitHub_Graph
+SKILL_1805,vue-cli,1,0.2,GitHub_Graph
+SKILL_1806,coronavirus-real-time,1,0.2,GitHub_Graph
+SKILL_1807,labspt7,1,0.2,GitHub_Graph
+SKILL_1808,flutter-ui,1,0.2,GitHub_Graph
+SKILL_1809,cpp11,1,0.2,GitHub_Graph
+SKILL_1810,springboot2,1,0.2,GitHub_Graph
+SKILL_1811,mybatis-plus,1,0.2,GitHub_Graph
+SKILL_1812,webpack4,1,0.2,GitHub_Graph
+SKILL_1813,socket,1,0.2,GitHub_Graph
+SKILL_1814,proffy,1,0.2,GitHub_Graph
+SKILL_1815,non-profit,1,0.2,GitHub_Graph
+SKILL_1816,django-framework,1,0.2,GitHub_Graph
+SKILL_1817,nlw-2,1,0.2,GitHub_Graph
+SKILL_1818,beautifulsoup4,1,0.2,GitHub_Graph
+SKILL_1819,hactoberfest2020,1,0.2,GitHub_Graph
+SKILL_1820,hacktoberfest-2020,1,0.2,GitHub_Graph
+SKILL_1821,aluraquiz,1,0.2,GitHub_Graph
+SKILL_1822,nlw-4,1,0.2,GitHub_Graph
+SKILL_1823,imersaodados,1,0.2,GitHub_Graph
+SKILL_1824,cowin,1,0.2,GitHub_Graph
+SKILL_1825,nlw-5,1,0.2,GitHub_Graph
+SKILL_1826,vaccine-availability,1,0.2,GitHub_Graph
+SKILL_1827,cowin-vaccine-tracker,1,0.2,GitHub_Graph
+SKILL_1828,minify,1,0.2,GitHub_Graph
+SKILL_1829,vaccine-tracker,1,0.2,GitHub_Graph
+SKILL_1830,python-script,1,0.2,GitHub_Graph
+SKILL_1831,discordbot,1,0.2,GitHub_Graph
+SKILL_1832,alurakut,1,0.2,GitHub_Graph
+SKILL_1833,edutech-pr,1,0.2,GitHub_Graph
+SKILL_1834,repo-type-docs,1,0.2,GitHub_Graph
+SKILL_1835,nuxtjs,1,0.2,GitHub_Graph
+SKILL_1836,alurachallengeback,1,0.2,GitHub_Graph
+SKILL_1837,hactoberfest2021,1,0.2,GitHub_Graph
+SKILL_1838,hacktoberfest-2021,1,0.2,GitHub_Graph
+SKILL_1839,hactoberfest-2021,1,0.2,GitHub_Graph
+SKILL_1840,deep-reinforcement-learning,1,0.2,GitHub_Graph
+SKILL_1841,aluracord,1,0.2,GitHub_Graph
+SKILL_1842,challengeonelogicabr,1,0.2,GitHub_Graph
+SKILL_1843,challengeonejuegoahorcado,1,0.2,GitHub_Graph
+SKILL_1844,lint,1,0.2,GitHub_Graph
+SKILL_1845,spigot-plugin,1,0.2,GitHub_Graph
+SKILL_1846,challengeonedecodificador2,1,0.2,GitHub_Graph
+SKILL_1847,challengeonejogoforca2,1,0.2,GitHub_Graph
+SKILL_1848,challengeonejuegoahorcado2,1,0.2,GitHub_Graph
+SKILL_1849,es6-javascript,1,0.2,GitHub_Graph
+SKILL_1850,webdev,1,0.2,GitHub_Graph
+SKILL_1851,challengeonedecodificador3,1,0.2,GitHub_Graph
+SKILL_1852,imersaojava,1,0.2,GitHub_Graph
+SKILL_1853,agrinho2022,1,0.2,GitHub_Graph
+SKILL_1854,challengeonejuegoahorcado3,1,0.2,GitHub_Graph
+SKILL_1855,challengeoneportafolio2,1,0.2,GitHub_Graph
+SKILL_1856,baekjoon-online-judge,1,0.2,GitHub_Graph
+SKILL_1857,programmers,1,0.2,GitHub_Graph
+SKILL_1858,hactoberfest2022,1,0.2,GitHub_Graph
+SKILL_1859,aluratube,1,0.2,GitHub_Graph
+SKILL_1860,hacktoberfest-2022,1,0.2,GitHub_Graph
+SKILL_1861,programacao2022-3tri,1,0.2,GitHub_Graph
+SKILL_1862,hacktoberfest2022-accepted,1,0.2,GitHub_Graph
+SKILL_1863,ibm-cloud,1,0.2,GitHub_Graph
+SKILL_1864,hacktoberfest-accepted2022,1,0.2,GitHub_Graph
+SKILL_1865,ibm,1,0.2,GitHub_Graph
+SKILL_1866,ge-pensamento2023,1,0.2,GitHub_Graph
+SKILL_1867,chakraui,1,0.2,GitHub_Graph
+SKILL_1868,todo,1,0.2,GitHub_Graph
+SKILL_1869,react-bootstrap,1,0.2,GitHub_Graph
+SKILL_1870,cyclic,1,0.2,GitHub_Graph
+SKILL_1871,challengeoneconversorlatam4,1,0.2,GitHub_Graph
+SKILL_1872,json-api,1,0.2,GitHub_Graph
+SKILL_1873,spring-mvc,1,0.2,GitHub_Graph
+SKILL_1874,challengeonedecodificador5,1,0.2,GitHub_Graph
+SKILL_1875,graphs,1,0.2,GitHub_Graph
+SKILL_1876,sveltejs,1,0.2,GitHub_Graph
+SKILL_1877,element-plus,1,0.2,GitHub_Graph
+SKILL_1878,challengeoneconversorbr5,1,0.2,GitHub_Graph
+SKILL_1879,leetcode-java,1,0.2,GitHub_Graph
+SKILL_1880,hacktoberfest2023-accepted,1,0.2,GitHub_Graph
+SKILL_1881,hactoberfest2023,1,0.2,GitHub_Graph
+SKILL_1882,git-cheatsheet,1,0.2,GitHub_Graph
+SKILL_1883,hacktoberfest-2023,1,0.2,GitHub_Graph
+SKILL_1884,pc-ensinomedio,1,0.2,GitHub_Graph
+SKILL_1885,dom,1,0.2,GitHub_Graph
+SKILL_1886,programadeformacao,1,0.2,GitHub_Graph
+SKILL_1887,edicao5,1,0.2,GitHub_Graph
+SKILL_1888,hexaminate,1,0.2,GitHub_Graph
+SKILL_1889,galaxeus,1,0.2,GitHub_Graph
+SKILL_1890,generalcorporation,1,0.2,GitHub_Graph
+SKILL_1891,modular,1,0.2,GitHub_Graph
+SKILL_1892,gemini-pro,1,0.2,GitHub_Graph
+SKILL_1893,axios-react,1,0.2,GitHub_Graph
+SKILL_1894,site,1,0.2,GitHub_Graph
+SKILL_1895,bcryptjs,1,0.2,GitHub_Graph
+SKILL_1896,nextauth,1,0.2,GitHub_Graph
+SKILL_1897,gssoc-ext,1,0.2,GitHub_Graph
+SKILL_1898,fivem,1,0.2,GitHub_Graph
+SKILL_1899,hacktoberfest2024-accepted,1,0.2,GitHub_Graph
+SKILL_1900,hactoberfest2024,1,0.2,GitHub_Graph
+SKILL_1901,deepseek-r1,1,0.2,GitHub_Graph
+SKILL_1902,agrinho2025,1,0.2,GitHub_Graph
+SKILL_1903,mixtral,1,0.2,GitHub_Graph
+SKILL_1904,react-router-v7,1,0.2,GitHub_Graph
+SKILL_1905,resnet,1,0.2,GitHub_Graph
+SKILL_1906,huggingface-transformers,1,0.2,GitHub_Graph
+SKILL_1907,about-me,1,0.2,GitHub_Graph
+SKILL_1908,arcgis,1,0.2,GitHub_Graph
+SKILL_1909,turkce-oyun-yamasi,1,0.2,GitHub_Graph
+SKILL_1910,matplotlib-pyplot,1,0.2,GitHub_Graph
+SKILL_1911,hacktoberfest2025-accepted,1,0.2,GitHub_Graph
+SKILL_1912,journaling,1,0.2,GitHub_Graph
+SKILL_1913,gratitude-journal,1,0.2,GitHub_Graph
+SKILL_1914,compassion-driven,1,0.2,GitHub_Graph
+SKILL_1915,maom,1,0.2,GitHub_Graph
+SKILL_1916,clarity,1,0.2,GitHub_Graph
+SKILL_1917,stacks-blockchain,1,0.2,GitHub_Graph
+SKILL_1918,clarinet,1,0.2,GitHub_Graph
+SKILL_1919,esprit-school-of-engineering,1,0.2,GitHub_Graph
+SKILL_1920,academic-project,1,0.2,GitHub_Graph
+SKILL_1921,2025-2026,1,0.2,GitHub_Graph
+SKILL_1922,esprit-pidev,1,0.2,GitHub_Graph
+SKILL_1923,claude-code-plugin,1,0.2,GitHub_Graph
+SKILL_1924,opencode,1,0.2,GitHub_Graph
+SKILL_1925,ai-coding,1,0.2,GitHub_Graph
+SKILL_1926,skill,1,0.2,GitHub_Graph
+SKILL_1927,ai-governance,1,0.2,GitHub_Graph
+SKILL_1928,agent-framework,1,0.2,GitHub_Graph
+SKILL_1929,llm-tools,1,0.2,GitHub_Graph
+SKILL_1930,code-quality,1,0.2,GitHub_Graph
+SKILL_1931,knowledge-management,1,0.2,GitHub_Graph
+SKILL_1932,gemini-cli,1,0.2,GitHub_Graph
+SKILL_1933,browser-automation,1,0.2,GitHub_Graph
+SKILL_1934,context-engineering,1,0.2,GitHub_Graph
+SKILL_1935,local-ai,1,0.2,GitHub_Graph
+SKILL_1936,apple-silicon,1,0.2,GitHub_Graph
+SKILL_1937,student-project,1,0.2,GitHub_Graph
+SKILL_1938,pgvector,1,0.2,GitHub_Graph
+SKILL_1939,prompt-injection,1,0.2,GitHub_Graph
+SKILL_1940,transcription,1,0.2,GitHub_Graph
+SKILL_1941,ai-memory,1,0.2,GitHub_Graph
+SKILL_1942,llm-security,1,0.2,GitHub_Graph
+SKILL_1943,recommendation-system,1,0.2,GitHub_Graph
+SKILL_1944,iam,1,0.2,GitHub_Graph
+SKILL_1945,agent-memory,1,0.2,GitHub_Graph
+SKILL_1946,supply-chain,1,0.2,GitHub_Graph
+SKILL_1947,inventory-management,1,0.2,GitHub_Graph
+SKILL_1948,obsidian-plugin,1,0.2,GitHub_Graph
+SKILL_1949,rate-limiting,1,0.2,GitHub_Graph
+SKILL_1950,a2a,1,0.2,GitHub_Graph
+SKILL_1951,assistant,1,0.2,GitHub_Graph
+SKILL_1952,healthcare-ai,1,0.2,GitHub_Graph
+SKILL_1953,red-team,1,0.2,GitHub_Graph
+SKILL_1954,clawdbot,1,0.2,GitHub_Graph
+SKILL_1955,risk-management,1,0.2,GitHub_Graph
+SKILL_1956,marketing,1,0.2,GitHub_Graph
+SKILL_1957,x402,1,0.2,GitHub_Graph
+SKILL_1958,tailscale,1,0.2,GitHub_Graph
+SKILL_1959,edtech,1,0.2,GitHub_Graph
+SKILL_1960,ai-project,1,0.2,GitHub_Graph
+SKILL_1961,glassmorphism,1,0.2,GitHub_Graph
+SKILL_1962,text-classification,1,0.2,GitHub_Graph
+SKILL_1963,sentence-transformers,1,0.2,GitHub_Graph
+SKILL_1964,github-copilot,1,0.2,GitHub_Graph
+SKILL_1965,active-directory,1,0.2,GitHub_Graph
+SKILL_1966,cost-optimization,1,0.2,GitHub_Graph
+SKILL_1967,code-analysis,1,0.2,GitHub_Graph
+SKILL_1968,backend-development,1,0.2,GitHub_Graph
+SKILL_1969,openclaw-skills,1,0.2,GitHub_Graph
+SKILL_1970,quantization,1,0.2,GitHub_Graph
+SKILL_1971,sales-analysis,1,0.2,GitHub_Graph
+SKILL_1972,shap,1,0.2,GitHub_Graph
+SKILL_1973,coding-agent,1,0.2,GitHub_Graph
+SKILL_1974,mcp-servers,1,0.2,GitHub_Graph
+SKILL_1975,ui-ux,1,0.2,GitHub_Graph
+SKILL_1976,llm-agents,1,0.2,GitHub_Graph
+SKILL_1977,parquet,1,0.2,GitHub_Graph
+SKILL_1978,role-based-access-control,1,0.2,GitHub_Graph
+SKILL_1979,airflow,1,0.2,GitHub_Graph
+SKILL_1980,frontend-development,1,0.2,GitHub_Graph
+SKILL_1981,tanstack-query,1,0.2,GitHub_Graph
+SKILL_1982,platform-engineering,1,0.2,GitHub_Graph
+SKILL_1983,cloud-security,1,0.2,GitHub_Graph
+SKILL_1984,job-search,1,0.2,GitHub_Graph
+SKILL_1985,migration,1,0.2,GitHub_Graph
+SKILL_1986,ai-chatbot,1,0.2,GitHub_Graph
+SKILL_1987,mcp-tools,1,0.2,GitHub_Graph
+SKILL_1988,threat-hunting,1,0.2,GitHub_Graph
+SKILL_1989,procedural-generation,1,0.2,GitHub_Graph
+SKILL_1990,sports-analytics,1,0.2,GitHub_Graph
+SKILL_1991,jellyfin,1,0.2,GitHub_Graph
+SKILL_1992,gradio,1,0.2,GitHub_Graph
+SKILL_1993,webhook,1,0.2,GitHub_Graph
+SKILL_1994,monte-carlo,1,0.2,GitHub_Graph
+SKILL_1995,video-generation,1,0.2,GitHub_Graph
+SKILL_1996,claude-desktop,1,0.2,GitHub_Graph
+SKILL_1997,data-modeling,1,0.2,GitHub_Graph
+SKILL_1998,proxmox,1,0.2,GitHub_Graph
+SKILL_1999,guardrails,1,0.2,GitHub_Graph
+SKILL_2000,glm,1,0.2,GitHub_Graph
+SKILL_2001,tree-sitter,1,0.2,GitHub_Graph
+SKILL_2002,claude-code-skills,1,0.2,GitHub_Graph
+SKILL_2003,backtesting,1,0.2,GitHub_Graph
+SKILL_2004,ast,1,0.2,GitHub_Graph
+SKILL_2005,security-automation,1,0.2,GitHub_Graph
+SKILL_2006,note-taking,1,0.2,GitHub_Graph
+SKILL_2007,sysadmin,1,0.2,GitHub_Graph
+SKILL_2008,installer,1,0.2,GitHub_Graph
+SKILL_2009,context-management,1,0.2,GitHub_Graph
+SKILL_2010,human-in-the-loop,1,0.2,GitHub_Graph
+SKILL_2011,lsp,1,0.2,GitHub_Graph
+SKILL_2012,web-security,1,0.2,GitHub_Graph
+SKILL_2013,synthetic-data,1,0.2,GitHub_Graph
+SKILL_2014,agriculture,1,0.2,GitHub_Graph
+SKILL_2015,prompts,1,0.2,GitHub_Graph
+SKILL_2016,cybersecurity-tools,1,0.2,GitHub_Graph
+SKILL_2017,launcher,1,0.2,GitHub_Graph
+SKILL_2018,wifi,1,0.2,GitHub_Graph
+SKILL_2019,claude-code-skill,1,0.2,GitHub_Graph
+SKILL_2020,tracking,1,0.2,GitHub_Graph
+SKILL_2021,product-management,1,0.2,GitHub_Graph
+SKILL_2022,formal-verification,1,0.2,GitHub_Graph
+SKILL_2023,radio,1,0.2,GitHub_Graph
+SKILL_2024,text-editor,1,0.2,GitHub_Graph
+SKILL_2025,resume-builder,1,0.2,GitHub_Graph
+SKILL_2026,cloudflare-pages,1,0.2,GitHub_Graph
+SKILL_2027,agentic-framework,1,0.2,GitHub_Graph
+SKILL_2028,scanner,1,0.2,GitHub_Graph
+SKILL_2029,pinecone,1,0.2,GitHub_Graph
+SKILL_2030,retail-analytics,1,0.2,GitHub_Graph
+SKILL_2031,orchestrator,1,0.2,GitHub_Graph
+SKILL_2032,edge-ai,1,0.2,GitHub_Graph
+SKILL_2033,mitre-attack,1,0.2,GitHub_Graph
+SKILL_2034,ble,1,0.2,GitHub_Graph
+SKILL_2035,podcast,1,0.2,GitHub_Graph
+SKILL_2036,todo-app,1,0.2,GitHub_Graph
+SKILL_2037,motion,1,0.2,GitHub_Graph
+SKILL_2038,codex-cli,1,0.2,GitHub_Graph
+SKILL_2039,safety,1,0.2,GitHub_Graph
+SKILL_2040,ebpf,1,0.2,GitHub_Graph
+SKILL_2041,fitness,1,0.2,GitHub_Graph
+SKILL_2042,photography,1,0.2,GitHub_Graph
+SKILL_2043,console-application,1,0.2,GitHub_Graph
+SKILL_2044,predictive-analytics,1,0.2,GitHub_Graph
+SKILL_2045,homebrew-tap,1,0.2,GitHub_Graph
+SKILL_2046,ai-skills,1,0.2,GitHub_Graph
+SKILL_2047,arm64,1,0.2,GitHub_Graph
+SKILL_2048,sports,1,0.2,GitHub_Graph
+SKILL_2049,ab-testing,1,0.2,GitHub_Graph
+SKILL_2050,feature-flags,1,0.2,GitHub_Graph
+SKILL_2051,backend-api,1,0.2,GitHub_Graph
+SKILL_2052,agent-orchestration,1,0.2,GitHub_Graph
+SKILL_2053,durable-execution,1,0.2,GitHub_Graph
+SKILL_2054,comfyui,1,0.2,GitHub_Graph
+SKILL_2055,slurm,1,0.2,GitHub_Graph
+SKILL_2056,claude-skill,1,0.2,GitHub_Graph
+SKILL_2057,gpu-computing,1,0.2,GitHub_Graph
+SKILL_2058,mlx,1,0.2,GitHub_Graph
+SKILL_2059,local,1,0.2,GitHub_Graph
+SKILL_2060,blender,1,0.2,GitHub_Graph
+SKILL_2061,erpnext,1,0.2,GitHub_Graph
+SKILL_2062,dsp,1,0.2,GitHub_Graph
+SKILL_2063,graph-database,1,0.2,GitHub_Graph
+SKILL_2064,windsurf,1,0.2,GitHub_Graph
+SKILL_2065,appsec,1,0.2,GitHub_Graph
+SKILL_2066,atomic,1,0.2,GitHub_Graph
+SKILL_2067,version-control,1,0.2,GitHub_Graph
+SKILL_2068,security-audit,1,0.2,GitHub_Graph
+SKILL_2069,ai-infrastructure,1,0.2,GitHub_Graph
+SKILL_2070,cron,1,0.2,GitHub_Graph
+SKILL_2071,cosine-similarity,1,0.2,GitHub_Graph
+SKILL_2072,temporal,1,0.2,GitHub_Graph
+SKILL_2073,reasoning,1,0.2,GitHub_Graph
+SKILL_2074,grok,1,0.2,GitHub_Graph
+SKILL_2075,openclaw-skill,1,0.2,GitHub_Graph
+SKILL_2076,infosec,1,0.2,GitHub_Graph
+SKILL_2077,vulnerability-management,1,0.2,GitHub_Graph
+SKILL_2078,blue-team,1,0.2,GitHub_Graph
+SKILL_2079,rtl,1,0.2,GitHub_Graph
+SKILL_2080,packages,1,0.2,GitHub_Graph
+SKILL_2081,hono,1,0.2,GitHub_Graph
+SKILL_2082,history,1,0.2,GitHub_Graph
+SKILL_2083,password-manager,1,0.2,GitHub_Graph
+SKILL_2084,drone,1,0.2,GitHub_Graph
+SKILL_2085,termux,1,0.2,GitHub_Graph
+SKILL_2086,hosting,1,0.2,GitHub_Graph
+SKILL_2087,state-machine,1,0.2,GitHub_Graph
+SKILL_2088,hipaa,1,0.2,GitHub_Graph
+SKILL_2089,qdrant,1,0.2,GitHub_Graph
+SKILL_2090,selfhosted,1,0.2,GitHub_Graph
+SKILL_2091,trading-bot,1,0.2,GitHub_Graph
+SKILL_2092,vibecoding,1,0.2,GitHub_Graph
+SKILL_2093,batch-processing,1,0.2,GitHub_Graph
+SKILL_2094,causal-inference,1,0.2,GitHub_Graph
+SKILL_2095,mvc-architecture,1,0.2,GitHub_Graph
+SKILL_2096,kali-linux,1,0.2,GitHub_Graph
+SKILL_2097,personal-site,1,0.2,GitHub_Graph
+SKILL_2098,color,1,0.2,GitHub_Graph
+SKILL_2099,certificate,1,0.2,GitHub_Graph
+SKILL_2100,syntax-highlighting,1,0.2,GitHub_Graph
+SKILL_2101,alignment,1,0.2,GitHub_Graph
+SKILL_2102,canada,1,0.2,GitHub_Graph
+SKILL_2103,convex,1,0.2,GitHub_Graph
+SKILL_2104,mesh,1,0.2,GitHub_Graph
+SKILL_2105,linux-custom-image,1,0.2,GitHub_Graph
+SKILL_2106,kanban,1,0.2,GitHub_Graph
+SKILL_2107,pdf-generation,1,0.2,GitHub_Graph
+SKILL_2108,distributed-sql-database,1,0.2,GitHub_Graph
+SKILL_2109,x86-64,1,0.2,GitHub_Graph
+SKILL_2110,ai-gateway,1,0.2,GitHub_Graph
+SKILL_2111,prediction-markets,1,0.2,GitHub_Graph
+SKILL_2112,ham-radio,1,0.2,GitHub_Graph
+SKILL_2113,kubernetes-operator,1,0.2,GitHub_Graph
+SKILL_2114,forensics,1,0.2,GitHub_Graph
+SKILL_2115,dag,1,0.2,GitHub_Graph
+SKILL_2116,native,1,0.2,GitHub_Graph
+SKILL_2117,customer-segmentation,1,0.2,GitHub_Graph
+SKILL_2118,cloud-storage,1,0.2,GitHub_Graph
+SKILL_2119,firefox-extension,1,0.2,GitHub_Graph
+SKILL_2120,context,1,0.2,GitHub_Graph
+SKILL_2121,bluebuild-image,1,0.2,GitHub_Graph
+SKILL_2122,agent-skill,1,0.2,GitHub_Graph
+SKILL_2123,polymarket,1,0.2,GitHub_Graph
+SKILL_2124,hydrology,1,0.2,GitHub_Graph
+SKILL_2125,peer-to-peer,1,0.2,GitHub_Graph
+SKILL_2126,world-of-warcraft,1,0.2,GitHub_Graph
+SKILL_2127,bullmq,1,0.2,GitHub_Graph
+SKILL_2128,dark-theme,1,0.2,GitHub_Graph
+SKILL_2129,build-tools,1,0.2,GitHub_Graph
+SKILL_2130,userscript,1,0.2,GitHub_Graph
+SKILL_2131,bluebuild,1,0.2,GitHub_Graph
+SKILL_2132,claude-api,1,0.2,GitHub_Graph
+SKILL_2133,development-environment,1,0.2,GitHub_Graph
+SKILL_2134,themes,1,0.2,GitHub_Graph
+SKILL_2135,interoperability,1,0.2,GitHub_Graph
+SKILL_2136,arch-linux,1,0.2,GitHub_Graph
+SKILL_2137,churn-prediction,1,0.2,GitHub_Graph
+SKILL_2138,fuzzing,1,0.2,GitHub_Graph
+SKILL_2139,custom-image,1,0.2,GitHub_Graph
+SKILL_2140,package-management,1,0.2,GitHub_Graph
+SKILL_2141,dotfiles-macos,1,0.2,GitHub_Graph
+SKILL_2142,creative-coding,1,0.2,GitHub_Graph
+SKILL_2143,dependencies,1,0.2,GitHub_Graph
+SKILL_2144,splunk,1,0.2,GitHub_Graph
+SKILL_2145,arrow,1,0.2,GitHub_Graph
+SKILL_2146,australia,1,0.2,GitHub_Graph
+SKILL_2147,lms,1,0.2,GitHub_Graph
+SKILL_2148,unsupervised-learning,1,0.2,GitHub_Graph
+SKILL_2149,numerical-methods,1,0.2,GitHub_Graph
+SKILL_2150,cli-app,1,0.2,GitHub_Graph
+SKILL_2151,sbom,1,0.2,GitHub_Graph
+SKILL_2152,cdc,1,0.2,GitHub_Graph
+SKILL_2153,image-based,1,0.2,GitHub_Graph
+SKILL_2154,data-warehouse,1,0.2,GitHub_Graph
+SKILL_2155,prediction,1,0.2,GitHub_Graph
+SKILL_2156,multilingual,1,0.2,GitHub_Graph
+SKILL_2157,fast,1,0.2,GitHub_Graph
+SKILL_2158,malware-analysis,1,0.2,GitHub_Graph
+SKILL_2159,drug-discovery,1,0.2,GitHub_Graph
+SKILL_2160,tvos,1,0.2,GitHub_Graph
+SKILL_2161,llm-training,1,0.2,GitHub_Graph
+SKILL_2162,monte-carlo-simulation,1,0.2,GitHub_Graph
+SKILL_2163,Batchfile,2301,99.9,GitHub_Graph
+SKILL_2164,Hack,2160,99.9,GitHub_Graph
+SKILL_2165,Blade,2122,99.9,GitHub_Graph
+SKILL_2166,Less,1623,99.9,GitHub_Graph
+SKILL_2167,Roff,1594,99.9,GitHub_Graph
+SKILL_2168,TeX,1508,99.9,GitHub_Graph
+SKILL_2169,Smarty,1477,99.9,GitHub_Graph
+SKILL_2170,TSQL,1420,99.9,GitHub_Graph
+SKILL_2171,PLpgSQL,1418,99.9,GitHub_Graph
+SKILL_2172,Procfile,1401,99.9,GitHub_Graph
+SKILL_2173,HLSL,1377,99.9,GitHub_Graph
+SKILL_2174,HCL,1372,99.9,GitHub_Graph
+SKILL_2175,ShaderLab,1351,99.9,GitHub_Graph
+SKILL_2176,XSLT,1341,99.9,GitHub_Graph
+SKILL_2177,Vim Script,1301,99.9,GitHub_Graph
+SKILL_2178,GLSL,1270,99.9,GitHub_Graph
+SKILL_2179,Objective-C++,1267,99.9,GitHub_Graph
+SKILL_2180,Gherkin,1232,99.9,GitHub_Graph
+SKILL_2181,Starlark,1164,99.9,GitHub_Graph
+SKILL_2182,M4,1124,99.9,GitHub_Graph
+SKILL_2183,Pug,1031,99.9,GitHub_Graph
+SKILL_2184,Jinja,1017,99.9,GitHub_Graph
+SKILL_2185,Emacs Lisp,994,99.9,GitHub_Graph
+SKILL_2186,Rich Text Format,980,99.9,GitHub_Graph
+SKILL_2187,Mako,980,99.9,GitHub_Graph
+SKILL_2188,Awk,977,99.9,GitHub_Graph
+SKILL_2189,Yacc,973,99.9,GitHub_Graph
+SKILL_2190,Lex,918,99.9,GitHub_Graph
+SKILL_2191,Tcl,904,99.9,GitHub_Graph
+SKILL_2192,Mustache,903,99.9,GitHub_Graph
+SKILL_2193,Cython,856,99.9,GitHub_Graph
+SKILL_2194,Pascal,816,99.9,GitHub_Graph
+SKILL_2195,CoffeeScript,783,99.9,GitHub_Graph
+SKILL_2196,sed,762,99.9,GitHub_Graph
+SKILL_2197,Mathematica,744,99.9,GitHub_Graph
+SKILL_2198,PLSQL,708,99.9,GitHub_Graph
+SKILL_2199,Smalltalk,707,99.9,GitHub_Graph
+SKILL_2200,NSIS,697,99.9,GitHub_Graph
+SKILL_2201,Scheme,696,99.9,GitHub_Graph
+SKILL_2202,GDB,696,99.9,GitHub_Graph
+SKILL_2203,Raku,684,99.9,GitHub_Graph
+SKILL_2204,Twig,663,99.9,GitHub_Graph
+SKILL_2205,ANTLR,613,99.9,GitHub_Graph
+SKILL_2206,FreeMarker,576,99.9,GitHub_Graph
+SKILL_2207,Common Lisp,571,99.9,GitHub_Graph
+SKILL_2208,GAP,565,99.9,GitHub_Graph
+SKILL_2209,SmPL,547,99.9,GitHub_Graph
+SKILL_2210,VBScript,544,99.9,GitHub_Graph
+SKILL_2211,SWIG,544,99.9,GitHub_Graph
+SKILL_2212,NASL,544,99.9,GitHub_Graph
+SKILL_2213,Inno Setup,542,99.9,GitHub_Graph
+SKILL_2214,Visual Basic .NET,527,99.9,GitHub_Graph
+SKILL_2215,QML,526,99.9,GitHub_Graph
+SKILL_2216,PureBasic,510,99.9,GitHub_Graph
+SKILL_2217,Forth,499,99.8,GitHub_Graph
+SKILL_2218,Pawn,496,99.2,GitHub_Graph
+SKILL_2219,Stylus,492,98.4,GitHub_Graph
+SKILL_2220,VHDL,487,97.4,GitHub_Graph
+SKILL_2221,Gnuplot,486,97.2,GitHub_Graph
+SKILL_2222,M,456,91.2,GitHub_Graph
+SKILL_2223,Liquid,448,89.6,GitHub_Graph
+SKILL_2224,XS,443,88.6,GitHub_Graph
+SKILL_2225,Processing,439,87.8,GitHub_Graph
+SKILL_2226,DIGITAL Command Language,439,87.8,GitHub_Graph
+SKILL_2227,D,438,87.6,GitHub_Graph
+SKILL_2228,PostScript,430,86.0,GitHub_Graph
+SKILL_2229,AppleScript,424,84.8,GitHub_Graph
+SKILL_2230,Vim Snippet,423,84.6,GitHub_Graph
+SKILL_2231,SourcePawn,397,79.4,GitHub_Graph
+SKILL_2232,Jsonnet,394,78.8,GitHub_Graph
+SKILL_2233,SystemVerilog,392,78.4,GitHub_Graph
+SKILL_2234,Nunjucks,376,75.2,GitHub_Graph
+SKILL_2235,UnrealScript,373,74.6,GitHub_Graph
+SKILL_2236,DTrace,371,74.2,GitHub_Graph
+SKILL_2237,Standard ML,365,73.0,GitHub_Graph
+SKILL_2238,AutoHotkey,355,71.0,GitHub_Graph
+SKILL_2239,AMPL,349,69.8,GitHub_Graph
+SKILL_2240,RenderScript,344,68.8,GitHub_Graph
+SKILL_2241,AIDL,339,67.8,GitHub_Graph
+SKILL_2242,Scilab,325,65.0,GitHub_Graph
+SKILL_2243,Thrift,319,63.8,GitHub_Graph
+SKILL_2244,BitBake,284,56.8,GitHub_Graph
+SKILL_2245,Bicep,281,56.2,GitHub_Graph
+SKILL_2246,RobotFramework,261,52.2,GitHub_Graph
+SKILL_2247,Stata,256,51.2,GitHub_Graph
+SKILL_2248,Logos,252,50.4,GitHub_Graph
+SKILL_2249,Linker Script,250,50.0,GitHub_Graph
+SKILL_2250,POV-Ray SDL,243,48.6,GitHub_Graph
+SKILL_2251,Fluent,231,46.2,GitHub_Graph
+SKILL_2252,ASL,224,44.8,GitHub_Graph
+SKILL_2253,OpenEdge ABL,219,43.8,GitHub_Graph
+SKILL_2254,Classic ASP,209,41.8,GitHub_Graph
+SKILL_2255,Brainfuck,208,41.6,GitHub_Graph
+SKILL_2256,Sage,206,41.2,GitHub_Graph
+SKILL_2257,ActionScript,198,39.6,GitHub_Graph
+SKILL_2258,Module Management System,196,39.2,GitHub_Graph
+SKILL_2259,Rebol,194,38.8,GitHub_Graph
+SKILL_2260,Mermaid,192,38.4,GitHub_Graph
+SKILL_2261,Haml,180,36.0,GitHub_Graph
+SKILL_2262,OpenSCAD,176,35.2,GitHub_Graph
+SKILL_2263,SAS,173,34.6,GitHub_Graph
+SKILL_2264,G-code,173,34.6,GitHub_Graph
+SKILL_2265,jq,170,34.0,GitHub_Graph
+SKILL_2266,Haxe,169,33.8,GitHub_Graph
+SKILL_2267,Racket,166,33.2,GitHub_Graph
+SKILL_2268,PureScript,162,32.4,GitHub_Graph
+SKILL_2269,CUE,160,32.0,GitHub_Graph
+SKILL_2270,Open Policy Agent,158,31.6,GitHub_Graph
+SKILL_2271,Visual Basic 6.0,156,31.2,GitHub_Graph
+SKILL_2272,Reason,151,30.2,GitHub_Graph
+SKILL_2273,Jasmin,145,29.0,GitHub_Graph
+SKILL_2274,Slim,144,28.8,GitHub_Graph
+SKILL_2275,Ragel,142,28.4,GitHub_Graph
+SKILL_2276,Limbo,134,26.8,GitHub_Graph
+SKILL_2277,Cap'n Proto,130,26.0,GitHub_Graph
+SKILL_2278,YASnippet,129,25.8,GitHub_Graph
+SKILL_2279,SQLPL,127,25.4,GitHub_Graph
+SKILL_2280,Nu,125,25.0,GitHub_Graph
+SKILL_2281,Coq,123,24.6,GitHub_Graph
+SKILL_2282,MLIR,120,24.0,GitHub_Graph
+SKILL_2283,Max,115,23.0,GitHub_Graph
+SKILL_2284,Nextflow,112,22.4,GitHub_Graph
+SKILL_2285,ReScript,106,21.2,GitHub_Graph
+SKILL_2286,ABAP,104,20.8,GitHub_Graph
+SKILL_2287,SuperCollider,103,20.6,GitHub_Graph
+SKILL_2288,NewLisp,103,20.6,GitHub_Graph
+SKILL_2289,EmberScript,100,20.0,GitHub_Graph
+SKILL_2290,AGS Script,99,19.8,GitHub_Graph
+SKILL_2291,Mercury,97,19.4,GitHub_Graph
+SKILL_2292,DM,95,19.0,GitHub_Graph
+SKILL_2293,HiveQL,90,18.0,GitHub_Graph
+SKILL_2294,xBase,89,17.8,GitHub_Graph
+SKILL_2295,q,89,17.8,GitHub_Graph
+SKILL_2296,Cool,88,17.6,GitHub_Graph
+SKILL_2297,BASIC,88,17.6,GitHub_Graph
+SKILL_2298,Vala,87,17.4,GitHub_Graph
+SKILL_2299,VCL,87,17.4,GitHub_Graph
+SKILL_2300,Elvish,86,17.2,GitHub_Graph
+SKILL_2301,Terra,85,17.0,GitHub_Graph
+SKILL_2302,kvlang,85,17.0,GitHub_Graph
+SKILL_2303,Xtend,80,16.0,GitHub_Graph
+SKILL_2304,XQuery,78,15.6,GitHub_Graph
+SKILL_2305,Boogie,76,15.2,GitHub_Graph
+SKILL_2306,JetBrains MPS,75,15.0,GitHub_Graph
+SKILL_2307,RAML,74,14.8,GitHub_Graph
+SKILL_2308,Papyrus,73,14.6,GitHub_Graph
+SKILL_2309,SaltStack,72,14.4,GitHub_Graph
+SKILL_2310,PEG.js,71,14.2,GitHub_Graph
+SKILL_2311,AspectJ,66,13.2,GitHub_Graph
+SKILL_2312,Io,64,12.8,GitHub_Graph
+SKILL_2313,V,63,12.6,GitHub_Graph
+SKILL_2314,Lean,62,12.4,GitHub_Graph
+SKILL_2315,Isabelle,61,12.2,GitHub_Graph
+SKILL_2316,Qt Script,61,12.2,GitHub_Graph
+SKILL_2317,ImageJ Macro,60,12.0,GitHub_Graph
+SKILL_2318,Stan,56,11.2,GitHub_Graph
+SKILL_2319,Arc,55,11.0,GitHub_Graph
+SKILL_2320,1C Enterprise,55,11.0,GitHub_Graph
+SKILL_2321,Cadence,55,11.0,GitHub_Graph
+SKILL_2322,MAXScript,54,10.8,GitHub_Graph
+SKILL_2323,mcfunction,51,10.2,GitHub_Graph
+SKILL_2324,Euphoria,51,10.2,GitHub_Graph
+SKILL_2325,PigLatin,48,9.6,GitHub_Graph
+SKILL_2326,Game Maker Language,48,9.6,GitHub_Graph
+SKILL_2327,Motoko,48,9.6,GitHub_Graph
+SKILL_2328,CAP CDS,48,9.6,GitHub_Graph
+SKILL_2329,eC,47,9.4,GitHub_Graph
+SKILL_2330,YARA,45,9.0,GitHub_Graph
+SKILL_2331,Cairo,45,9.0,GitHub_Graph
+SKILL_2332,Agda,44,8.8,GitHub_Graph
+SKILL_2333,Latte,44,8.8,GitHub_Graph
+SKILL_2334,AngelScript,43,8.6,GitHub_Graph
+SKILL_2335,IDL,43,8.6,GitHub_Graph
+SKILL_2336,Ballerina,43,8.6,GitHub_Graph
+SKILL_2337,SMT,43,8.6,GitHub_Graph
+SKILL_2338,Promela,42,8.4,GitHub_Graph
+SKILL_2339,Modelica,41,8.2,GitHub_Graph
+SKILL_2340,Xonsh,41,8.2,GitHub_Graph
+SKILL_2341,Witcher Script,40,8.0,GitHub_Graph
+SKILL_2342,Objective-J,39,7.8,GitHub_Graph
+SKILL_2343,LookML,38,7.6,GitHub_Graph
+SKILL_2344,LiveScript,36,7.2,GitHub_Graph
+SKILL_2345,ColdFusion,35,7.0,GitHub_Graph
+SKILL_2346,CLIPS,34,6.8,GitHub_Graph
+SKILL_2347,Hy,34,6.8,GitHub_Graph
+SKILL_2348,Red,34,6.8,GitHub_Graph
+SKILL_2349,Cypher,34,6.8,GitHub_Graph
+SKILL_2350,AutoIt,33,6.6,GitHub_Graph
+SKILL_2351,CWeb,33,6.6,GitHub_Graph
+SKILL_2352,Eiffel,33,6.6,GitHub_Graph
+SKILL_2353,CodeQL,33,6.6,GitHub_Graph
+SKILL_2354,Turing,33,6.6,GitHub_Graph
+SKILL_2355,RouterOS Script,33,6.6,GitHub_Graph
+SKILL_2356,TLA,32,6.4,GitHub_Graph
+SKILL_2357,SQF,31,6.2,GitHub_Graph
+SKILL_2358,Pike,31,6.2,GitHub_Graph
+SKILL_2359,StringTemplate,31,6.2,GitHub_Graph
+SKILL_2360,Ren'Py,30,6.0,GitHub_Graph
+SKILL_2361,Lasso,30,6.0,GitHub_Graph
+SKILL_2362,Sieve,30,6.0,GitHub_Graph
+SKILL_2363,FreeBasic,30,6.0,GitHub_Graph
+SKILL_2364,GSC,30,6.0,GitHub_Graph
+SKILL_2365,E,28,5.6,GitHub_Graph
+SKILL_2366,Zeek,28,5.6,GitHub_Graph
+SKILL_2367,Dhall,28,5.6,GitHub_Graph
+SKILL_2368,Clean,28,5.6,GitHub_Graph
+SKILL_2369,Slash,27,5.4,GitHub_Graph
+SKILL_2370,LSL,27,5.4,GitHub_Graph
+SKILL_2371,CartoCSS,26,5.2,GitHub_Graph
+SKILL_2372,Clarion,26,5.2,GitHub_Graph
+SKILL_2373,REXX,26,5.2,GitHub_Graph
+SKILL_2374,Cycript,25,5.0,GitHub_Graph
+SKILL_2375,NCL,25,5.0,GitHub_Graph
+SKILL_2376,LabVIEW,25,5.0,GitHub_Graph
+SKILL_2377,nesC,25,5.0,GitHub_Graph
+SKILL_2378,Common Workflow Language,25,5.0,GitHub_Graph
+SKILL_2379,Harbour,25,5.0,GitHub_Graph
+SKILL_2380,ZenScript,25,5.0,GitHub_Graph
+SKILL_2381,LilyPond,25,5.0,GitHub_Graph
+SKILL_2382,mIRC Script,25,5.0,GitHub_Graph
+SKILL_2383,J,25,5.0,GitHub_Graph
+SKILL_2384,Closure Templates,25,5.0,GitHub_Graph
+SKILL_2385,Berry,25,5.0,GitHub_Graph
+SKILL_2386,F*,24,4.8,GitHub_Graph
+SKILL_2387,Nearley,24,4.8,GitHub_Graph
+SKILL_2388,P4,24,4.8,GitHub_Graph
+SKILL_2389,Faust,24,4.8,GitHub_Graph
+SKILL_2390,Alloy,24,4.8,GitHub_Graph
+SKILL_2391,JSONiq,23,4.6,GitHub_Graph
+SKILL_2392,Asymptote,22,4.4,GitHub_Graph
+SKILL_2393,XC,22,4.4,GitHub_Graph
+SKILL_2394,Idris,22,4.4,GitHub_Graph
+SKILL_2395,LOLCODE,22,4.4,GitHub_Graph
+SKILL_2396,Odin,22,4.4,GitHub_Graph
+SKILL_2397,Modula-3,22,4.4,GitHub_Graph
+SKILL_2398,Vyper,22,4.4,GitHub_Graph
+SKILL_2399,Kaitai Struct,20,4.0,GitHub_Graph
+SKILL_2400,Singularity,20,4.0,GitHub_Graph
+SKILL_2401,OpenQASM,20,4.0,GitHub_Graph
+SKILL_2402,BlitzBasic,19,3.8,GitHub_Graph
+SKILL_2403,Filebench WML,19,3.8,GitHub_Graph
+SKILL_2404,Gleam,19,3.8,GitHub_Graph
+SKILL_2405,NetLogo,18,3.6,GitHub_Graph
+SKILL_2406,Chapel,18,3.6,GitHub_Graph
+SKILL_2407,KRL,18,3.6,GitHub_Graph
+SKILL_2408,Squirrel,18,3.6,GitHub_Graph
+SKILL_2409,Earthly,18,3.6,GitHub_Graph
+SKILL_2410,AL,18,3.6,GitHub_Graph
+SKILL_2411,GAMS,17,3.4,GitHub_Graph
+SKILL_2412,Smali,17,3.4,GitHub_Graph
+SKILL_2413,Wollok,17,3.4,GitHub_Graph
+SKILL_2414,Q#,17,3.4,GitHub_Graph
+SKILL_2415,KakouneScript,17,3.4,GitHub_Graph
+SKILL_2416,Fennel,17,3.4,GitHub_Graph
+SKILL_2417,PDDL,17,3.4,GitHub_Graph
+SKILL_2418,Portugol,16,3.2,GitHub_Graph
+SKILL_2419,Monkey C,16,3.2,GitHub_Graph
+SKILL_2420,Velocity Template Language,16,3.2,GitHub_Graph
+SKILL_2421,Modula-2,16,3.2,GitHub_Graph
+SKILL_2422,ChucK,15,3.0,GitHub_Graph
+SKILL_2423,Bikeshed,15,3.0,GitHub_Graph
+SKILL_2424,Smithy,15,3.0,GitHub_Graph
+SKILL_2425,ECL,15,3.0,GitHub_Graph
+SKILL_2426,Mask,14,2.8,GitHub_Graph
+SKILL_2427,Nasal,14,2.8,GitHub_Graph
+SKILL_2428,Befunge,14,2.8,GitHub_Graph
+SKILL_2429,Ink,14,2.8,GitHub_Graph
+SKILL_2430,IGOR Pro,13,2.6,GitHub_Graph
+SKILL_2431,Brightscript,12,2.4,GitHub_Graph
+SKILL_2432,Pony,12,2.4,GitHub_Graph
+SKILL_2433,ZAP,12,2.4,GitHub_Graph
+SKILL_2434,Yul,12,2.4,GitHub_Graph
+SKILL_2435,Augeas,11,2.2,GitHub_Graph
+SKILL_2436,Rascal,10,2.0,GitHub_Graph
+SKILL_2437,Protocol Buffer,9,1.8,GitHub_Graph
+SKILL_2438,MoonScript,9,1.8,GitHub_Graph
+SKILL_2439,Boo,9,1.8,GitHub_Graph
+SKILL_2440,Self,9,1.8,GitHub_Graph
+SKILL_2441,MQL4,9,1.8,GitHub_Graph
+SKILL_2442,API Blueprint,8,1.6,GitHub_Graph
+SKILL_2443,Kit,8,1.6,GitHub_Graph
+SKILL_2444,Dylan,8,1.6,GitHub_Graph
+SKILL_2445,HolyC,8,1.6,GitHub_Graph
+SKILL_2446,Fantom,8,1.6,GitHub_Graph
+SKILL_2447,Grace,8,1.6,GitHub_Graph
+SKILL_2448,Nit,8,1.6,GitHub_Graph
+SKILL_2449,Genie,8,1.6,GitHub_Graph
+SKILL_2450,Ceylon,8,1.6,GitHub_Graph
+SKILL_2451,Ioke,8,1.6,GitHub_Graph
+SKILL_2452,Marko,7,1.4,GitHub_Graph
+SKILL_2453,Janet,7,1.4,GitHub_Graph
+SKILL_2454,DenizenScript,7,1.4,GitHub_Graph
+SKILL_2455,JSON5,7,1.4,GitHub_Graph
+SKILL_2456,ApacheConf,6,1.2,GitHub_Graph
+SKILL_2457,Nemerle,6,1.2,GitHub_Graph
+SKILL_2458,mupad,6,1.2,GitHub_Graph
+SKILL_2459,DataWeave,5,1.0,GitHub_Graph
+SKILL_2460,Dafny,5,1.0,GitHub_Graph
+SKILL_2461,Macaulay2,5,1.0,GitHub_Graph
+SKILL_2462,TXL,5,1.0,GitHub_Graph
+SKILL_2463,SRecode Template,4,0.8,GitHub_Graph
+SKILL_2464,ObjectScript,4,0.8,GitHub_Graph
+SKILL_2465,Csound,4,0.8,GitHub_Graph
+SKILL_2466,reStructuredText,4,0.8,GitHub_Graph
+SKILL_2467,TOML,4,0.8,GitHub_Graph
+SKILL_2468,WebIDL,4,0.8,GitHub_Graph
+SKILL_2469,GCC Machine Description,3,0.6,GitHub_Graph
+SKILL_2470,Factor,3,0.6,GitHub_Graph
+SKILL_2471,Ring,3,0.6,GitHub_Graph
+SKILL_2472,Csound Document,3,0.6,GitHub_Graph
+SKILL_2473,Component Pascal,2,0.4,GitHub_Graph
+SKILL_2474,Opa,2,0.4,GitHub_Graph
+SKILL_2475,HyPhy,2,0.4,GitHub_Graph
+SKILL_2476,Beef,2,0.4,GitHub_Graph
+SKILL_2477,APL,2,0.4,GitHub_Graph
+SKILL_2478,ABAP CDS,2,0.4,GitHub_Graph
+SKILL_2479,Bluespec,2,0.4,GitHub_Graph
+SKILL_2480,XProc,2,0.4,GitHub_Graph
+SKILL_2481,Omgrofl,1,0.2,GitHub_Graph
+SKILL_2482,Shen,1,0.2,GitHub_Graph
+SKILL_2483,Golo,1,0.2,GitHub_Graph
+SKILL_2484,PicoLisp,1,0.2,GitHub_Graph
+SKILL_2485,Frege,1,0.2,GitHub_Graph
+SKILL_2486,Tea,1,0.2,GitHub_Graph
+SKILL_2487,hoon,1,0.2,GitHub_Graph
+SKILL_2488,Slice,1,0.2,GitHub_Graph
+SKILL_2489,Riot,1,0.2,GitHub_Graph
+SKILL_2490,RPGLE,1,0.2,GitHub_Graph
+SKILL_2491,BrighterScript,1,0.2,GitHub_Graph

@@ -5,9 +5,9 @@ import matplotlib.pyplot as plt
 import plotly.express as px
 
 # Import custom backend modules
-from modules.parser import extract_skills
-from modules.recommender import calculate_recommendations
-from modules.gap_analyzer import analyze_skill_gap, generate_roadmap, get_100_percent_suggestions
+from ml_engine.modules.parser import extract_skills
+from ml_engine.modules.recommender import calculate_recommendations
+from ml_engine.modules.gap_analyzer import analyze_skill_gap, generate_roadmap, get_100_percent_suggestions
 
 # -------------------------------------------------------------
 # 1. PAGE CONFIGURATION & DARK THEME CSS

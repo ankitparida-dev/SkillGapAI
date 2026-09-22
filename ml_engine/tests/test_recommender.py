@@ -1,5 +1,5 @@
-from modules.parser import extract_skills
-from modules.recommender import calculate_recommendations
+from ml_engine.modules.parser import extract_skills
+from ml_engine.modules.recommender import calculate_recommendations
 
 sample_pdf = "Resume.pdf"
 

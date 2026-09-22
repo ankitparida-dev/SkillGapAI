@@ -1,4 +1,4 @@
-from modules.parser import extract_skills
+from ml_engine.modules.parser import extract_skills
 
 # Replace with the path to your test resume PDF
 resume_path = "Resume.pdf"
