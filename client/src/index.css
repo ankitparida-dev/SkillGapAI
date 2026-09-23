@@ -1,6 +1,12 @@
 @import "tailwindcss";
+
 /* Enable class-based dark mode (Tailwind v4) */
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Bump the base font size — scales every rem-based size up */
+html {
+  font-size: 17px;
+}
 
 body {
   @apply bg-slate-50 text-slate-800;
@@ -9,6 +15,21 @@ body {
 .dark body {
   @apply bg-slate-950 text-slate-100;
 }
+
+/* Slightly larger inputs / buttons app-wide */
+input,
+select,
+textarea,
+button {
+  font-size: 1rem;
+}
+
+input::placeholder,
+textarea::placeholder {
+  font-size: 1rem;
+}
+
+/* Slide-in animation for toasts */
 @keyframes slide-in {
   from {
     opacity: 0;
@@ -23,6 +44,8 @@ body {
 .animate-slide-in {
   animation: slide-in 0.25s ease-out;
 }
+
+/* Shimmer animation for skeletons */
 @keyframes shimmer {
   0% {
     background-position: -200% 0;

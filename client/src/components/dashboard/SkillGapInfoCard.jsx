@@ -36,17 +36,17 @@ export default function SkillGapInfoCard() {
   return (
     <div className="bg-blue-50/50 dark:bg-blue-950/20 rounded-2xl border border-blue-100 dark:border-blue-900/40 p-6 shadow-sm">
       <div className="flex justify-center mb-4">
-        <div className="w-14 h-14 rounded-full bg-blue-100 dark:bg-blue-950/60 flex items-center justify-center">
-          <Crosshair className="w-7 h-7 text-blue-600 dark:text-blue-400" />
+        <div className="w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-950/60 flex items-center justify-center">
+          <Crosshair className="w-8 h-8 text-blue-600 dark:text-blue-400" />
         </div>
       </div>
 
-      <h3 className="text-center font-bold text-slate-800 dark:text-slate-100 text-base mb-2">
+      <h3 className="text-center font-bold text-slate-800 dark:text-slate-100 text-lg mb-2">
         Get Your Personalized
         <br />
         Skill Gap Analysis
       </h3>
-      <p className="text-center text-xs text-slate-500 dark:text-slate-400 mb-6 max-w-[240px] mx-auto">
+      <p className="text-center text-sm text-slate-500 dark:text-slate-400 mb-6 max-w-[260px] mx-auto">
         Know what skills you have, what you need, and how to get there — step
         by step.
       </p>
@@ -62,21 +62,21 @@ export default function SkillGapInfoCard() {
             >
               <div className="flex items-center gap-3">
                 <div
-                  className={`w-9 h-9 rounded-lg ${bg} flex items-center justify-center shrink-0`}
+                  className={`w-10 h-10 rounded-lg ${bg} flex items-center justify-center shrink-0`}
                 >
-                  <Icon size={16} className={color} />
+                  <Icon size={18} className={color} />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+                  <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                     {feature.title}
                   </p>
-                  <p className="text-[11px] text-slate-400 dark:text-slate-500">
+                  <p className="text-xs text-slate-400 dark:text-slate-500">
                     {feature.description}
                   </p>
                 </div>
               </div>
               <ChevronRight
-                size={14}
+                size={16}
                 className="text-slate-300 dark:text-slate-600"
               />
             </div>
