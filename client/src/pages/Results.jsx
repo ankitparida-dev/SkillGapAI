@@ -40,7 +40,6 @@ export default function Results() {
     roadmap,
   } = mockResults;
 
-  // Stable dedupe key
   const today = new Date().toISOString().slice(0, 10);
   const roleSlug = (targetRole || 'frontend-developer')
     .toLowerCase()
@@ -67,7 +66,6 @@ export default function Results() {
     }
   };
 
-  // Show skeleton while loading
   if (!ready) {
     return <ResultsSkeleton />;
   }
@@ -78,24 +76,24 @@ export default function Results() {
       <div className="mb-6 lg:mb-8">
         <button
           onClick={() => navigate('/')}
-          className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors mb-3"
+          className="flex items-center gap-1.5 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors mb-3"
         >
-          <ArrowLeft size={14} /> Back to Home
+          <ArrowLeft size={16} /> Back to Home
         </button>
 
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-2">
+            <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-2">
               Analysis Results
             </h1>
-            <p className="text-slate-500 dark:text-slate-400 text-sm sm:text-base max-w-2xl">
+            <p className="text-slate-500 dark:text-slate-400 text-base sm:text-lg max-w-2xl">
               Here's how your resume stacks up — and what to learn next.
             </p>
           </div>
 
           <button
             onClick={handleToggleSave}
-            className={`self-start flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors border ${
+            className={`self-start flex items-center gap-2 px-5 py-3 rounded-lg text-base font-medium transition-colors border ${
               isSaved
                 ? 'bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-900/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-950/60'
                 : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -103,11 +101,11 @@ export default function Results() {
           >
             {isSaved ? (
               <>
-                <BookmarkCheck size={16} /> Saved
+                <BookmarkCheck size={18} /> Saved
               </>
             ) : (
               <>
-                <Bookmark size={16} /> Save to Plans
+                <Bookmark size={18} /> Save to Plans
               </>
             )}
           </button>
@@ -120,14 +118,14 @@ export default function Results() {
           {fileName && (
             <div className="flex items-center gap-2">
               <FileText
-                size={14}
+                size={16}
                 className="text-blue-600 dark:text-blue-400 shrink-0"
               />
-              <span className="text-xs font-medium text-slate-700 dark:text-slate-200 truncate max-w-[240px]">
+              <span className="text-sm font-medium text-slate-700 dark:text-slate-200 truncate max-w-[260px]">
                 {fileName}
               </span>
               {fileSize && (
-                <span className="text-[11px] text-slate-400 dark:text-slate-500">
+                <span className="text-xs text-slate-400 dark:text-slate-500">
                   ({(fileSize / 1024 / 1024).toFixed(2)} MB)
                 </span>
               )}
@@ -136,10 +134,10 @@ export default function Results() {
           {targetRole && (
             <div className="flex items-center gap-2">
               <Target
-                size={14}
+                size={16}
                 className="text-emerald-600 dark:text-emerald-400 shrink-0"
               />
-              <span className="text-xs font-medium text-slate-700 dark:text-slate-200">
+              <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
                 Target: {targetRole}
               </span>
             </div>
@@ -148,16 +146,16 @@ export default function Results() {
       ) : (
         <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50 rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
           <Info
-            size={14}
+            size={16}
             className="text-amber-600 dark:text-amber-400 shrink-0"
           />
-          <span className="text-xs font-medium text-slate-700 dark:text-slate-200">
+          <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
             You're viewing a <strong>sample analysis</strong>. Upload a resume to
             get your personalized results.
           </span>
           <button
             onClick={() => navigate('/resume-analysis')}
-            className="ml-auto text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline"
+            className="ml-auto text-sm font-semibold text-amber-700 dark:text-amber-400 hover:underline"
           >
             Upload now →
           </button>
@@ -166,7 +164,7 @@ export default function Results() {
 
       {/* Score gauges */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm mb-6">
-        <h2 className="font-semibold text-slate-800 dark:text-slate-100 text-sm mb-6">
+        <h2 className="font-semibold text-slate-800 dark:text-slate-100 text-base mb-6">
           Score Overview
         </h2>
 
@@ -180,7 +178,7 @@ export default function Results() {
         </div>
 
         <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
-          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             {summary}
           </p>
         </div>
@@ -191,10 +189,10 @@ export default function Results() {
         <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
             <AlertTriangle
-              size={18}
+              size={20}
               className="text-amber-500 dark:text-amber-400"
             />
-            <h2 className="font-semibold text-slate-800 dark:text-slate-100 text-sm">
+            <h2 className="font-semibold text-slate-800 dark:text-slate-100 text-base">
               Skill Gaps to Close
             </h2>
           </div>
@@ -208,7 +206,7 @@ export default function Results() {
                   className="w-2.5 h-2.5 rounded-full"
                   style={{ backgroundColor: colors.bar }}
                 />
-                <span className="text-xs text-slate-500 dark:text-slate-400">
+                <span className="text-sm text-slate-500 dark:text-slate-400">
                   {level} priority
                 </span>
               </div>
@@ -219,10 +217,10 @@ export default function Results() {
         <div className="lg:col-span-1 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
             <CheckCircle2
-              size={18}
+              size={20}
               className="text-emerald-500 dark:text-emerald-400"
             />
-            <h2 className="font-semibold text-slate-800 dark:text-slate-100 text-sm">
+            <h2 className="font-semibold text-slate-800 dark:text-slate-100 text-base">
               Skills Found
             </h2>
           </div>
@@ -231,7 +229,7 @@ export default function Results() {
             {skillsFound.map((skill) => (
               <span
                 key={skill}
-                className="text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-md"
+                className="text-sm font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1.5 rounded-md"
               >
                 {skill}
               </span>
@@ -242,7 +240,7 @@ export default function Results() {
 
       {/* Roadmap */}
       <div className="mt-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
-        <h2 className="font-semibold text-slate-800 dark:text-slate-100 text-sm mb-6">
+        <h2 className="font-semibold text-slate-800 dark:text-slate-100 text-base mb-6">
           Your 4-Week Learning Roadmap
         </h2>
         <RoadmapTimeline roadmap={roadmap} />

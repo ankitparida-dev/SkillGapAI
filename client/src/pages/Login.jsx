@@ -45,7 +45,6 @@ export default function Login() {
 
   const redirectTo = location.state?.from || '/';
 
-  // If already logged in, bounce to the intended page
   if (isAuthenticated) {
     return <Navigate to={redirectTo} replace />;
   }
@@ -54,7 +53,6 @@ export default function Login() {
     e.preventDefault();
     setError('');
 
-    // Basic validation
     if (!email.trim() || !password.trim()) {
       setError('Please enter both email and password.');
       return;
@@ -68,7 +66,6 @@ export default function Login() {
       return;
     }
 
-    // Simulate a network call
     setLoading(true);
     await new Promise((r) => setTimeout(r, 700));
     setLoading(false);
@@ -88,18 +85,17 @@ export default function Login() {
     <div className="min-h-screen flex bg-slate-50 dark:bg-slate-950">
       {/* ============ LEFT PANEL (Brand) ============ */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 text-white p-12 flex-col justify-between">
-        {/* Decorative glow */}
         <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-500/20 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none" />
 
         {/* Brand */}
-        <div className="relative z-10 flex items-center gap-3">
+        <div className="relative z-10 flex items-center gap-4">
           <img
             src={logo}
             alt="SkillGapAI"
-            className="w-11 h-11 object-contain rounded-lg bg-white/10 p-1"
+            className="w-16 h-16 object-contain rounded-xl bg-white/10 p-1.5"
           />
-          <span className="font-bold text-xl tracking-tight">
+          <span className="font-bold text-3xl tracking-tight">
             SkillGap
             <span className="bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
               AI
@@ -110,32 +106,32 @@ export default function Login() {
         {/* Hero */}
         <div className="relative z-10 max-w-md">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/10 mb-6 backdrop-blur-sm">
-            <Sparkles size={14} className="text-emerald-400" />
-            <span className="text-xs font-medium">Powered by AI</span>
+            <Sparkles size={16} className="text-emerald-400" />
+            <span className="text-sm font-medium">Powered by AI</span>
           </div>
 
-          <h1 className="text-4xl font-bold leading-tight mb-4">
+          <h1 className="text-5xl font-bold leading-tight mb-4">
             Your Career,
             <br />
             <span className="bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
               Smarter.
             </span>
           </h1>
-          <p className="text-slate-300 text-sm leading-relaxed mb-8">
+          <p className="text-slate-300 text-base leading-relaxed mb-8">
             Upload your resume, pick a target role, and get a personalized
             roadmap to close your skill gaps.
           </p>
 
           {/* Features */}
-          <div className="space-y-4">
+          <div className="space-y-5">
             {features.map(({ Icon, title, description }) => (
               <div key={title} className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center shrink-0">
-                  <Icon size={16} className="text-emerald-400" />
+                <div className="w-10 h-10 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center shrink-0">
+                  <Icon size={18} className="text-emerald-400" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold">{title}</p>
-                  <p className="text-xs text-slate-400">{description}</p>
+                  <p className="text-base font-semibold">{title}</p>
+                  <p className="text-sm text-slate-400">{description}</p>
                 </div>
               </div>
             ))}
@@ -143,22 +139,22 @@ export default function Login() {
         </div>
 
         {/* Footer */}
-        <div className="relative z-10 text-xs text-slate-500">
+        <div className="relative z-10 text-sm text-slate-500">
           © 2026 SkillGapAI · Analyze · Learn · Grow
         </div>
       </div>
 
       {/* ============ RIGHT PANEL (Form) ============ */}
       <div className="flex-1 flex items-center justify-center p-6 sm:p-12">
-        <div className="w-full max-w-sm">
+        <div className="w-full max-w-md">
           {/* Mobile brand */}
-          <div className="lg:hidden flex items-center gap-2.5 mb-8 justify-center">
+          <div className="lg:hidden flex items-center gap-3 mb-10 justify-center">
             <img
               src={logo}
               alt="SkillGapAI"
-              className="w-10 h-10 object-contain rounded-lg"
+              className="w-16 h-16 object-contain rounded-xl"
             />
-            <span className="font-bold text-xl tracking-tight text-slate-900 dark:text-slate-100">
+            <span className="font-bold text-3xl tracking-tight text-slate-900 dark:text-slate-100">
               SkillGap
               <span className="bg-gradient-to-r from-blue-500 to-emerald-500 bg-clip-text text-transparent">
                 AI
@@ -166,23 +162,23 @@ export default function Login() {
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 mb-2">
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-2">
             Welcome back
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mb-8">
+          <p className="text-base text-slate-500 dark:text-slate-400 mb-8">
             Sign in to continue to your dashboard.
           </p>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-5">
             {/* Email */}
             <div>
-              <label className="text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">
+              <label className="text-base font-medium text-slate-700 dark:text-slate-300 mb-2 block">
                 Email
               </label>
               <div className="relative">
                 <Mail
-                  size={16}
+                  size={18}
                   className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"
                 />
                 <input
@@ -190,27 +186,27 @@ export default function Login() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition"
+                  className="w-full pl-11 pr-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-base text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition"
                 />
               </div>
             </div>
 
             {/* Password */}
             <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
+              <div className="flex items-center justify-between mb-2">
+                <label className="text-base font-medium text-slate-700 dark:text-slate-300">
                   Password
                 </label>
                 <a
                   href="#"
-                  className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                  className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
                 >
                   Forgot?
                 </a>
               </div>
               <div className="relative">
                 <Lock
-                  size={16}
+                  size={18}
                   className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"
                 />
                 <input
@@ -218,56 +214,58 @@ export default function Login() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition"
+                  className="w-full pl-11 pr-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-base text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition"
                 />
               </div>
             </div>
 
             {/* Error */}
             {error && (
-              <p className="text-xs text-red-500 dark:text-red-400">{error}</p>
+              <p className="text-sm text-red-500 dark:text-red-400">{error}</p>
             )}
 
             {/* Submit */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-medium text-sm py-2.5 rounded-lg transition-colors"
+              className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-medium text-base py-3 rounded-lg transition-colors"
             >
               {loading ? (
                 <>
-                  <Loader2 size={16} className="animate-spin" />
+                  <Loader2 size={18} className="animate-spin" />
                   Signing in...
                 </>
               ) : (
                 <>
                   Sign in
-                  <ArrowRight size={16} />
+                  <ArrowRight size={18} />
                 </>
               )}
             </button>
           </form>
 
           {/* Divider */}
-          <div className="flex items-center gap-3 my-6">
+          <div className="flex items-center gap-3 my-7">
             <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
-            <span className="text-xs text-slate-400 dark:text-slate-500">or</span>
+            <span className="text-sm text-slate-400 dark:text-slate-500">
+              or
+            </span>
             <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
           </div>
 
           {/* Quick login */}
           <button
             onClick={handleQuickLogin}
-            className="w-full flex items-center justify-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-800 text-slate-700 dark:text-slate-200 font-medium text-sm py-2.5 rounded-lg transition-colors"
+            className="w-full flex items-center justify-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-800 text-slate-700 dark:text-slate-200 font-medium text-base py-3 rounded-lg transition-colors"
           >
-            <div className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] font-bold">
+            <div className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">
               AC
             </div>
             Continue as Alex Carter
           </button>
 
           {/* Sign up link */}
-          <p className="text-xs text-slate-500 dark:text-slate-400 text-center mt-8">
+          <p className="text-sm text-slate-500 dark:text-slate-400 text-center mt-8">
             Don't have an account?{' '}
             <a
               href="#"

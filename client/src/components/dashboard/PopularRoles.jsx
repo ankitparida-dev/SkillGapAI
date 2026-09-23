@@ -37,16 +37,16 @@ export default function PopularRoles() {
     <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-2">
-          <Flame size={18} className="text-slate-500 dark:text-slate-400" />
-          <h3 className="font-semibold text-slate-800 dark:text-slate-100 text-sm">
+          <Flame size={20} className="text-slate-500 dark:text-slate-400" />
+          <h3 className="font-semibold text-slate-800 dark:text-slate-100 text-base">
             Popular Roles
           </h3>
         </div>
         <a
           href="#"
-          className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 flex items-center gap-1"
+          className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 flex items-center gap-1"
         >
-          View All <ChevronRight size={14} />
+          View All <ChevronRight size={16} />
         </a>
       </div>
 
@@ -62,21 +62,21 @@ export default function PopularRoles() {
             >
               <div className="flex items-center gap-3">
                 <div
-                  className={`w-9 h-9 rounded-lg ${bg} flex items-center justify-center shrink-0`}
+                  className={`w-10 h-10 rounded-lg ${bg} flex items-center justify-center shrink-0`}
                 >
-                  <Icon size={16} className={color} />
+                  <Icon size={18} className={color} />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-slate-800 dark:text-slate-100">
+                  <p className="text-base font-medium text-slate-800 dark:text-slate-100">
                     {item.role}
                   </p>
-                  <p className="text-xs text-slate-400 dark:text-slate-500">
+                  <p className="text-sm text-slate-400 dark:text-slate-500">
                     {item.skills}
                   </p>
                 </div>
               </div>
               <ChevronRight
-                size={14}
+                size={16}
                 className="text-slate-300 dark:text-slate-600 group-hover:text-slate-500 transition-colors"
               />
             </div>

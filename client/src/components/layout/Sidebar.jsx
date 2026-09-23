@@ -22,15 +22,15 @@ const navItems = [
 export default function Sidebar({ onClose }) {
   return (
     <aside className="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col p-4 h-full">
-      {/* Logo + Brand + (Mobile Close Button) */}
+      {/* Logo + Brand */}
       <div className="flex items-center justify-between mb-8 px-2">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           <img
             src={logo}
             alt="SkillGapAI Logo"
-            className="w-9 h-9 object-contain rounded-lg"
+            className="w-14 h-14 object-contain rounded-xl"
           />
-          <span className="font-bold text-lg tracking-tight text-slate-900 dark:text-slate-100">
+          <span className="font-bold text-2xl tracking-tight text-slate-900 dark:text-slate-100">
             SkillGap
             <span className="bg-gradient-to-r from-blue-500 to-emerald-500 bg-clip-text text-transparent">
               AI
@@ -41,10 +41,10 @@ export default function Sidebar({ onClose }) {
         {onClose && (
           <button
             onClick={onClose}
-            className="lg:hidden w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             aria-label="Close sidebar"
           >
-            <X size={18} />
+            <X size={20} />
           </button>
         )}
       </div>
@@ -55,17 +55,17 @@ export default function Sidebar({ onClose }) {
           <NavLink
             key={label}
             to={to}
-            end={to === '/'} // exact match only for home
+            end={to === '/'}
             onClick={onClose}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium text-sm transition-colors ${
+              `flex items-center gap-3 px-3 py-3 rounded-lg font-medium text-base transition-colors ${
                 isActive
                   ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40'
                   : 'text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100'
               }`
             }
           >
-            <Icon size={18} /> {label}
+            <Icon size={20} /> {label}
           </NavLink>
         ))}
       </nav>
