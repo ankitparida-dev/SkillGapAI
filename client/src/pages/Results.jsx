@@ -1,24 +1,11 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import {
-  ArrowLeft,
-  CheckCircle2,
-  AlertTriangle,
-  FileText,
-  Target,
-  Info,
-  Bookmark,
-  BookmarkCheck,
-} from 'lucide-react';
-
+import { ArrowLeft, CheckCircle2, AlertTriangle, Bookmark, BookmarkCheck, Code } from 'lucide-react';
 import ScoreGauge from '../components/results/ScoreGauge';
 import SkillGapChart from '../components/results/SkillGapChart';
 import RoadmapTimeline from '../components/results/RoadmapTimeline';
-import ResultsSkeleton from '../components/results/ResultsSkeleton';
-
-import { mockResults, priorityColors } from '../utils/mockData';
+import { priorityColors } from '../utils/mockData';
 import useSavedPlans from '../hooks/useSavedPlans';
-import useDelayedReady from '../hooks/useDelayedReady';
 import { useToast } from '../context/ToastContext';
 
 export default function Results() {
@@ -26,212 +13,182 @@ export default function Results() {
   const location = useLocation();
   const toast = useToast();
   const { toggle, findByKey } = useSavedPlans();
-  const ready = useDelayedReady(800);
 
-  const { fileName, fileSize, targetRole } = location.state || {};
-  const hasContext = Boolean(fileName || targetRole);
+  // Get real data from UploadCard
+  const realData = location.state?.analysisData;
 
-  const {
-    atsScore,
-    matchScore,
-    summary,
-    skillsFound,
-    skillGaps,
-    roadmap,
-  } = mockResults;
+  if (!realData) {
+    return (
+      <div className="text-center mt-20">
+        <h2 className="text-2xl font-bold mb-4">No analysis data found</h2>
+        <button onClick={() => navigate('/')} className="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition">
+          Go back and upload a resume
+        </button>
+      </div>
+    );
+  }
 
-  const today = new Date().toISOString().slice(0, 10);
-  const roleSlug = (targetRole || 'frontend-developer')
-    .toLowerCase()
-    .replace(/\s+/g, '-');
-  const planKey = `${roleSlug}-${today}`;
+  // Map backend JSON to frontend variables
+  const atsScore = realData.atsScore;
+  const matchScore = realData.matchScore;
+  const summary = `Based on your resume, your best career match is ${realData.matchedRole}.`;
+  const skillsFound = realData.skillsFound || [];
+  
+  // Map string array to chart objects
+  const skillGaps = (realData.skillGaps || []).map(skill => ({
+    skill: skill,
+    weight: 85,
+    priority: 'High' 
+  }));
+  
+  const roadmap = realData.roadmap || [];
 
-  const isSaved = Boolean(findByKey(planKey));
+  const isSaved = Boolean(findByKey(realData._id || realData.matchedRole));
 
   const handleToggleSave = () => {
     const result = toggle({
-      id: `plan-${Date.now()}`,
-      key: planKey,
-      role: targetRole || 'Frontend Developer',
+      id: realData._id || Date.now().toString(),
+      key: realData._id || realData.matchedRole,
+      role: realData.matchedRole,
       savedAt: new Date().toISOString(),
       atsScore,
       matchScore,
-      status: 'In Progress',
+      status: 'Completed',
     });
 
-    if (result.action === 'added') {
-      toast.success('Saved to Plans');
-    } else {
-      toast.info('Removed from saved plans');
-    }
+    if (result.action === 'added') toast.success('Saved to Plans');
+    else toast.info('Removed from saved plans');
   };
-
-  if (!ready) {
-    return <ResultsSkeleton />;
-  }
 
   return (
     <div>
-      {/* Header */}
       <div className="mb-6 lg:mb-8">
-        <button
-          onClick={() => navigate('/')}
-          className="flex items-center gap-1.5 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors mb-3"
-        >
+        <button onClick={() => navigate('/')} className="flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800 mb-3">
           <ArrowLeft size={16} /> Back to Home
         </button>
 
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-2">
-              Analysis Results
-            </h1>
-            <p className="text-slate-500 dark:text-slate-400 text-base sm:text-lg max-w-2xl">
-              Here's how your resume stacks up — and what to learn next.
-            </p>
+            <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-2">Analysis Results</h1>
+            <p className="text-slate-500 dark:text-slate-400 text-base">Here's how your resume stacks up against the market.</p>
           </div>
 
           <button
             onClick={handleToggleSave}
-            className={`self-start flex items-center gap-2 px-5 py-3 rounded-lg text-base font-medium transition-colors border ${
-              isSaved
-                ? 'bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-900/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-950/60'
-                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+            className={`self-start flex items-center gap-2 px-5 py-3 rounded-lg text-base font-medium border transition-colors ${
+              isSaved ? 'bg-blue-50 border-blue-200 text-blue-700' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
             }`}
           >
-            {isSaved ? (
-              <>
-                <BookmarkCheck size={18} /> Saved
-              </>
-            ) : (
-              <>
-                <Bookmark size={18} /> Save to Plans
-              </>
-            )}
+            {isSaved ? <><BookmarkCheck size={18} /> Saved</> : <><Bookmark size={18} /> Save to Plans</>}
           </button>
         </div>
       </div>
 
-      {/* Context banner */}
-      {hasContext ? (
-        <div className="bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50 rounded-xl px-4 py-3 mb-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-          {fileName && (
-            <div className="flex items-center gap-2">
-              <FileText
-                size={16}
-                className="text-blue-600 dark:text-blue-400 shrink-0"
-              />
-              <span className="text-sm font-medium text-slate-700 dark:text-slate-200 truncate max-w-[260px]">
-                {fileName}
-              </span>
-              {fileSize && (
-                <span className="text-xs text-slate-400 dark:text-slate-500">
-                  ({(fileSize / 1024 / 1024).toFixed(2)} MB)
-                </span>
-              )}
-            </div>
-          )}
-          {targetRole && (
-            <div className="flex items-center gap-2">
-              <Target
-                size={16}
-                className="text-emerald-600 dark:text-emerald-400 shrink-0"
-              />
-              <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
-                Target: {targetRole}
-              </span>
-            </div>
-          )}
+      {/* Score Overview */}
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm mb-6">
+        <h2 className="font-semibold text-slate-800 dark:text-slate-100 text-base mb-6">Score Overview</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <ScoreGauge value={atsScore} label="ATS Integrity" color="#3b82f6" />
+          <ScoreGauge value={matchScore} label="Skill Match Score" color="#10b981" />
         </div>
-      ) : (
-        <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50 rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
-          <Info
-            size={16}
-            className="text-amber-600 dark:text-amber-400 shrink-0"
-          />
-          <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
-            You're viewing a <strong>sample analysis</strong>. Upload a resume to
-            get your personalized results.
-          </span>
-          <button
-            onClick={() => navigate('/resume-analysis')}
-            className="ml-auto text-sm font-semibold text-amber-700 dark:text-amber-400 hover:underline"
-          >
-            Upload now →
-          </button>
+        <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+          <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">{summary}</p>
+        </div>
+      </div>
+
+      {/* FULL GITHUB ANALYTICS CARD */}
+      {realData.githubStats && (
+        <div className="bg-slate-900 text-white rounded-2xl border border-slate-800 p-6 shadow-sm mb-6 animate-fade-in">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <img 
+                src={realData.githubStats.avatarUrl} 
+                alt="GitHub Avatar" 
+                className="w-14 h-14 rounded-full border-2 border-slate-700" 
+              />
+              <div>
+                <h2 className="font-bold text-xl flex items-center gap-2">
+                  @{realData.githubUsername} <Code size={18} className="text-slate-400" />
+                </h2>
+                <p className="text-sm text-slate-400">Verified Developer Profile</p>
+              </div>
+            </div>
+            <div className="bg-green-500/20 text-green-400 text-xs font-bold px-3 py-1.5 rounded-full border border-green-500/30">
+              ✓ Verified
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-4 mb-6">
+            <div className="bg-slate-800 rounded-xl p-4 text-center">
+              <p className="text-3xl font-bold text-white">{realData.githubStats.publicRepos}</p>
+              <p className="text-xs text-slate-400 uppercase tracking-wider mt-1">Repositories</p>
+            </div>
+            <div className="bg-slate-800 rounded-xl p-4 text-center">
+              <p className="text-3xl font-bold text-yellow-400">★ {realData.githubStats.totalStars}</p>
+              <p className="text-xs text-slate-400 uppercase tracking-wider mt-1">Total Stars</p>
+            </div>
+            <div className="bg-slate-800 rounded-xl p-4 text-center">
+              <p className="text-3xl font-bold text-blue-400">{realData.githubStats.followers}</p>
+              <p className="text-xs text-slate-400 uppercase tracking-wider mt-1">Followers</p>
+            </div>
+          </div>
+
+          {realData.githubStats.topRepos?.length > 0 && (
+            <div>
+              <p className="text-sm font-semibold text-slate-300 mb-3">Top Repositories</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {realData.githubStats.topRepos.map((repo, i) => (
+                  <a 
+                    key={i} href={repo.url} target="_blank" rel="noreferrer"
+                    className="flex items-center justify-between bg-slate-800 hover:bg-slate-700 transition px-4 py-3 rounded-lg text-sm border border-slate-700"
+                  >
+                    <span className="font-medium text-blue-400 truncate">{repo.name}</span>
+                    <span className="text-yellow-400 text-xs shrink-0 ml-2">★ {repo.stars}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
-      {/* Score gauges */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm mb-6">
-        <h2 className="font-semibold text-slate-800 dark:text-slate-100 text-base mb-6">
-          Score Overview
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <ScoreGauge value={atsScore} label="ATS Integrity" color="#3b82f6" />
-          <ScoreGauge
-            value={matchScore}
-            label="Skill Match Score"
-            color="#10b981"
-          />
-        </div>
-
-        <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
-          <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            {summary}
-          </p>
-        </div>
-      </div>
-
       {/* Two-column grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+        <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 p-6 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
-            <AlertTriangle
-              size={20}
-              className="text-amber-500 dark:text-amber-400"
-            />
-            <h2 className="font-semibold text-slate-800 dark:text-slate-100 text-base">
-              Skill Gaps to Close
-            </h2>
+            <AlertTriangle size={20} className="text-amber-500" />
+            <h2 className="font-semibold text-slate-800 text-base">Skill Gaps to Close</h2>
           </div>
+          
+          {skillGaps.length > 0 ? (
+             <SkillGapChart data={skillGaps} />
+          ) : (
+             <p className="text-slate-500 py-10 text-center">No skill gaps found! You are a perfect match.</p>
+          )}
 
-          <SkillGapChart data={skillGaps} />
-
-          <div className="flex flex-wrap gap-3 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex flex-wrap gap-3 mt-4 pt-4 border-t border-slate-100">
             {Object.entries(priorityColors).map(([level, colors]) => (
               <div key={level} className="flex items-center gap-2">
-                <div
-                  className="w-2.5 h-2.5 rounded-full"
-                  style={{ backgroundColor: colors.bar }}
-                />
-                <span className="text-sm text-slate-500 dark:text-slate-400">
-                  {level} priority
-                </span>
+                <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: colors.bar }} />
+                <span className="text-sm text-slate-500">{level} priority</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="lg:col-span-1 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+        <div className="lg:col-span-1 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 p-6 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
-            <CheckCircle2
-              size={20}
-              className="text-emerald-500 dark:text-emerald-400"
-            />
-            <h2 className="font-semibold text-slate-800 dark:text-slate-100 text-base">
-              Skills Found
-            </h2>
+            <CheckCircle2 size={20} className="text-emerald-500" />
+            <h2 className="font-semibold text-slate-800 text-base">Skills Found</h2>
           </div>
-
           <div className="flex flex-wrap gap-2">
             {skillsFound.map((skill) => (
-              <span
-                key={skill}
-                className="text-sm font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1.5 rounded-md"
-              >
+              <span key={skill} className="text-sm font-medium text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-md border border-emerald-100 flex items-center gap-1.5">
                 {skill}
+                {/* Code Verification Badge (Replaced Github icon) */}
+                {realData.githubVerified?.includes(skill) && (
+                  <Code size={14} className="text-slate-800" />
+                )}
               </span>
             ))}
           </div>
@@ -239,11 +196,13 @@ export default function Results() {
       </div>
 
       {/* Roadmap */}
-      <div className="mt-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
-        <h2 className="font-semibold text-slate-800 dark:text-slate-100 text-base mb-6">
-          Your 4-Week Learning Roadmap
-        </h2>
-        <RoadmapTimeline roadmap={roadmap} />
+      <div className="mt-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 className="font-semibold text-slate-800 text-base mb-6">Your Learning Roadmap</h2>
+        {roadmap.length > 0 ? (
+           <RoadmapTimeline roadmap={roadmap} />
+        ) : (
+           <p className="text-slate-500">Roadmap data not generated. Focus on the skill gaps above!</p>
+        )}
       </div>
     </div>
   );
