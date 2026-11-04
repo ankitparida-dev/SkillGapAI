@@ -2,7 +2,7 @@ import sys
 import json
 import os
 
-# Import your custom modules (ensure your folder structure is correct)
+# Import your custom modules
 from modules.parser import extract_skills
 from modules.recommender import calculate_recommendations
 from modules.gap_analyzer import analyze_skill_gap, generate_roadmap
@@ -15,19 +15,29 @@ def main():
         
         pdf_path = sys.argv[1]
         
-        # 2. Extract skills
-        # We open the file here because Streamlit handles uploads differently 
-        # than Node.js (which saves a physical file to disk).
-        with open(pdf_path, 'rb') as f:
-            user_skills = extract_skills(f)
+        # 2. Get GitHub skills from Node.js (if provided)
+        github_skills = []
+        if len(sys.argv) > 2:
+            try:
+                github_skills = json.loads(sys.argv[2])
+            except json.JSONDecodeError:
+                github_skills = []
 
-        if not user_skills:
-            print(json.dumps({"error": "No skills detected in resume"}))
+        # 3. Extract skills from the PDF Resume
+        with open(pdf_path, 'rb') as f:
+            resume_skills = extract_skills(f)
+
+        if not resume_skills and not github_skills:
+            print(json.dumps({"error": "No skills detected in resume or GitHub"}))
             sys.exit(0)
 
-        # 3. Get Recommendations (using default settings for the API)
+        # 4. COMBINE RESUME + GITHUB SKILLS
+        # Using set() removes duplicates, then convert back to list
+        combined_skills = list(set([s.lower() for s in resume_skills] + [s.lower() for s in github_skills]))
+
+        # 5. Get Recommendations (using default settings)
         recommendations = calculate_recommendations(
-            user_skills, 
+            combined_skills, 
             experience_filter="Fresher", 
             selected_spec="Full-Stack"
         )
@@ -38,27 +48,30 @@ def main():
 
         top_role = recommendations[0]
         
-        # 4. Analyze Gap
-        gap = analyze_skill_gap(user_skills, top_role["required_skills"])
+        # 6. Analyze Gap
+        gap = analyze_skill_gap(combined_skills, top_role["required_skills"])
         
-        # 5. Generate Roadmap
-                # 5. Generate Roadmap
-        # Convert all missing skills to lowercase to match the CSV dataset
+        # 7. Generate Roadmap (using lowercase skills for better matching)
         missing_lower = [skill.lower() for skill in gap["missing_skills"]]
         roadmap = generate_roadmap(missing_lower)
 
-        # 6. Build the JSON response for Node.js and React
+        # 8. Identify which skills were verified by GitHub
+        # (Check if the lowercase skill exists in the github_skills list)
+        verified_skills = [skill for skill in combined_skills if skill in [g.lower() for g in github_skills]]
+
+        # 9. Build the JSON response
         response_data = {
             "status": "success",
             "ats_score": int(top_role.get("match_percentage", 0)), 
             "match_score": int(top_role.get("match_percentage", 0)),
             "matched_role": top_role["role"],
-            "skills_found": user_skills,
+            "skills_found": combined_skills,
+            "github_verified": verified_skills, # Send verified skills back to React
             "skill_gaps": gap["missing_skills"],
             "roadmap": roadmap
         }
 
-        # 7. Print JSON to stdout
+        # 10. Print JSON to stdout
         print(json.dumps(response_data))
 
     except Exception as e:
