@@ -6,16 +6,21 @@ import ProgressCard from '../components/dashboard/ProgressCard';
 import SkillGapInfoCard from '../components/dashboard/SkillGapInfoCard';
 import Skeleton from '../components/ui/Skeleton';
 import useDelayedReady from '../hooks/useDelayedReady';
+import useAuth from '../hooks/useAuth'; // NEW: Import Auth hook
 
 export default function Home() {
   const ready = useDelayedReady(300);
+  const { user } = useAuth(); // Get the logged-in user
+
+  // Get just the first name (e.g., "Ankit" instead of "Ankit Parida")
+  const firstName = user?.name ? user.name.split(' ')[0] : 'User';
 
   return (
     <>
       {/* Header */}
       <div className="mb-6 lg:mb-8">
         <p className="text-sm font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase mb-2">
-          Welcome back, Alex
+          Welcome back, {firstName} {/* DYNAMIC NAME HERE */}
         </p>
         <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-1">
           Your Career, Smarter.
