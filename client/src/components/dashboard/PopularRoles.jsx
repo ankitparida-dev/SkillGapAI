@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Flame,
   Code2,
@@ -33,6 +34,8 @@ const roleIconMap = {
 };
 
 export default function PopularRoles() {
+  const navigate = useNavigate();
+
   return (
     <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
       <div className="flex items-center justify-between mb-5">
@@ -42,12 +45,12 @@ export default function PopularRoles() {
             Popular Roles
           </h3>
         </div>
-        <a
-          href="#"
+        <button
+          onClick={() => navigate('/role-explorer')}
           className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 flex items-center gap-1"
         >
           View All <ChevronRight size={16} />
-        </a>
+        </button>
       </div>
 
       <div className="flex flex-col gap-3">
@@ -58,6 +61,7 @@ export default function PopularRoles() {
           return (
             <div
               key={item.id}
+              onClick={() => navigate('/role-explorer')}
               className="flex items-center justify-between group hover:bg-slate-50 dark:hover:bg-slate-800/60 -mx-2 px-2 py-2 rounded-lg transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3">

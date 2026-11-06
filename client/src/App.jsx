@@ -15,6 +15,7 @@ import SavedPlans from './pages/SavedPlans';
 import Results from './pages/Results';
 import Login from './pages/Login';
 import NotFound from './pages/NotFound';
+import Profile from './pages/Profile'; // NEW: Import Profile page
 
 export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -56,15 +57,12 @@ export default function App() {
                   <div className="max-w-7xl mx-auto">
                     <Routes>
                       <Route path="/" element={<Home />} />
-                      <Route
-                        path="/resume-analysis"
-                        element={<ResumeAnalysis />}
-                      />
+                      <Route path="/resume-analysis" element={<ResumeAnalysis />} />
                       <Route path="/role-explorer" element={<RoleExplorer />} />
                       <Route path="/roadmap" element={<LearningRoadmap />} />
                       <Route path="/saved" element={<SavedPlans />} />
                       <Route path="/results" element={<Results />} />
-                      {/* Catch-all inside the app shell */}
+                      <Route path="/profile" element={<Profile />} /> {/* NEW: Profile Route */}
                       <Route path="*" element={<NotFound />} />
                     </Routes>
                   </div>
