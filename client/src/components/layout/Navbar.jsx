@@ -1,13 +1,12 @@
-import { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Menu, LogOut, User, ChevronDown } from 'lucide-react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
 import useAuth from '../../hooks/useAuth';
 import { useToast } from '../../context/ToastContext';
 
 export default function Navbar({ onMenuClick }) {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
   const toast = useToast();
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
@@ -43,18 +42,8 @@ export default function Navbar({ onMenuClick }) {
       .join('');
   };
 
-  const pageTitle = {
-    '/': 'Overview',
-    '/resume-analysis': 'Resume analysis',
-    '/role-explorer': 'Role explorer',
-    '/roadmap': 'Learning roadmap',
-    '/saved': 'Saved plans',
-    '/results': 'Analysis results',
-    '/profile': 'Profile',
-  }[pathname] || 'Workspace';
-
   return (
-    <header className="h-[68px] bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 sm:px-8 shrink-0">
+    <header className="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 sm:px-8 shrink-0">
       {/* Hamburger */}
       <button
         onClick={onMenuClick}
@@ -64,12 +53,7 @@ export default function Navbar({ onMenuClick }) {
         <Menu size={22} />
       </button>
 
-      <div className="hidden lg:flex items-center gap-3 mr-auto ml-2">
-        <span className="w-2 h-2 rounded-full bg-lime-400" aria-hidden="true" />
-        <span className="text-sm font-medium text-slate-700 dark:text-slate-300">{pageTitle}</span>
-        <span className="text-slate-300 dark:text-slate-700">/</span>
-        <span className="text-xs tracking-wide text-slate-400 dark:text-slate-500">CAREER WORKSPACE</span>
-      </div>
+      <div className="hidden lg:block"></div>
 
       <div className="flex items-center gap-4">
         <ThemeToggle />
@@ -83,7 +67,7 @@ export default function Navbar({ onMenuClick }) {
             <span className="hidden sm:inline text-slate-600 dark:text-slate-300 text-base font-medium">
               {user?.name || 'Guest'}
             </span>
-            <div className="w-9 h-9 rounded-full bg-[#292e2b] text-lime-300 border border-white/10 flex items-center justify-center text-sm font-semibold">
+            <div className="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold">
               {getInitials()}
             </div>
             <ChevronDown

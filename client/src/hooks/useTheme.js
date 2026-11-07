@@ -6,8 +6,11 @@ export default function useTheme() {
     const saved = localStorage.getItem('theme');
     if (saved === 'dark' || saved === 'light') return saved;
 
-    // The workspace defaults to dark; the user can still switch themes.
-    return 'dark';
+    // 2. Otherwise fall back to system preference
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      return 'dark';
+    }
+    return 'light';
   });
 
   // Apply theme to <html> whenever it changes

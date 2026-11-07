@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { Mail, Lock, ArrowRight, Sparkles, User, Loader2, ArrowLeft } from 'lucide-react';
 import logo from '../assets/logo.png';
@@ -59,33 +59,33 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0b0c0c] relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-slate-900 relative overflow-hidden">
       
       {/* Background Gradients */}
-      <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-white/[0.03] blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-lime-400/[0.025] blur-[140px] pointer-events-none" />
+      <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-600/30 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-emerald-500/20 blur-[120px] pointer-events-none" />
 
       {/* Main Card */}
-      <div className="relative z-10 w-full max-w-5xl flex rounded-2xl overflow-hidden shadow-2xl border border-white/[0.08] bg-[#121414] my-8 mx-4">
+      <div className="relative z-10 w-full max-w-5xl flex rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-slate-900/60 backdrop-blur-xl my-8 mx-4">
         
         {/* Left Side - Brand & Features */}
-        <div className="hidden lg:flex w-1/2 flex-col justify-between p-12 bg-[#101212] border-r border-white/[0.06]">
+        <div className="hidden lg:flex w-1/2 flex-col justify-between p-12 bg-slate-900/80 border-r border-white/5">
           <div className="flex items-center gap-3">
             <img src={logo} alt="SkillGapAI" className="w-10 h-10 object-contain rounded-lg bg-white/10 p-1" />
-            <span className="font-semibold text-2xl tracking-tight text-white">
-              SkillGap<span className="text-lime-300">AI</span>
+            <span className="font-bold text-2xl tracking-tight text-white">
+              SkillGap<span className="text-emerald-400">AI</span>
             </span>
           </div>
 
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-lime-300/[0.06] border border-lime-300/10 mb-6 text-lime-200">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 mb-6 text-blue-400">
               <Sparkles size={14} />
               <span className="text-xs font-semibold tracking-wide uppercase">AI-Powered Career Analysis</span>
             </div>
             
             <h1 className="text-4xl font-bold text-white leading-tight mb-4">
               Discover your true <br />
-              <span className="text-lime-200">Market Value.</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Market Value.</span>
             </h1>
             <p className="text-slate-400 text-base leading-relaxed max-w-md">
               Upload your resume, link your GitHub, and let our Python ML engine identify exactly what skills you need to land your dream job.
@@ -102,7 +102,7 @@ export default function Login() {
         </div>
 
         {/* Right Side - Form */}
-        <div className="w-full lg:w-1/2 p-8 sm:p-12 relative flex flex-col justify-center bg-[#131515]">
+        <div className="w-full lg:w-1/2 p-8 sm:p-12 relative flex flex-col justify-center bg-slate-900/40">
           
           {/* Back Button */}
           <button onClick={() => navigate('/')} className="absolute top-8 left-8 text-slate-400 hover:text-white flex items-center gap-2 text-sm font-medium transition-colors">
@@ -113,7 +113,7 @@ export default function Login() {
             {/* Mobile Logo */}
             <div className="lg:hidden flex items-center gap-2 mb-8">
               <img src={logo} alt="SkillGapAI" className="w-10 h-10 rounded-lg" />
-              <span className="font-semibold text-2xl text-white">SkillGap<span className="text-lime-300">AI</span></span>
+              <span className="font-bold text-2xl text-white">SkillGap<span className="text-emerald-400">AI</span></span>
             </div>
 
             <h2 className="text-3xl font-bold text-white mb-2">
@@ -132,7 +132,7 @@ export default function Login() {
                     <input
                       type="text" value={name} onChange={(e) => setName(e.target.value)}
                       placeholder="Ankit Parida"
-                      className="w-full pl-10 pr-4 py-3 rounded-lg border border-white/[0.09] bg-[#1a1d1c] text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-lime-300/20 focus:border-lime-300/40 transition-all"
+                      className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-700 bg-slate-800/50 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all"
                     />
                   </div>
                 </div>
@@ -145,7 +145,7 @@ export default function Login() {
                   <input
                     type="email" value={email} onChange={(e) => setEmail(e.target.value)}
                     placeholder="ankit@example.com"
-                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-white/[0.09] bg-[#1a1d1c] text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-lime-300/20 focus:border-lime-300/40 transition-all"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-700 bg-slate-800/50 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all"
                   />
                 </div>
               </div>
@@ -153,14 +153,14 @@ export default function Login() {
               <div>
                 <div className="flex justify-between items-center mb-1.5">
                   <label className="text-sm font-medium text-slate-300">Password</label>
-                  {!isRegistering && <a href="#" className="text-xs text-lime-200 hover:text-lime-100">Forgot password?</a>}
+                  {!isRegistering && <a href="#" className="text-xs text-blue-400 hover:text-blue-300">Forgot password?</a>}
                 </div>
                 <div className="relative">
                   <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                   <input
                     type="password" value={password} onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-white/[0.09] bg-[#1a1d1c] text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-lime-300/20 focus:border-lime-300/40 transition-all"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-700 bg-slate-800/50 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all"
                   />
                 </div>
               </div>
@@ -169,7 +169,7 @@ export default function Login() {
 
               <button
                 type="submit" disabled={loading}
-                className="w-full flex items-center justify-center gap-2 bg-[#a3b18a] hover:bg-[#b2bf9a] disabled:opacity-50 text-[#141611] font-semibold text-base py-3 rounded-lg transition-colors"
+                className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-medium text-base py-3 rounded-xl transition-all shadow-lg shadow-blue-600/20"
               >
                 {loading ? <><Loader2 size={18} className="animate-spin" /> Processing...</> : <>{isRegistering ? 'Sign Up' : 'Sign In'} <ArrowRight size={18} /></>}
               </button>
@@ -177,7 +177,7 @@ export default function Login() {
 
             <p className="text-sm text-slate-400 text-center mt-8">
               {isRegistering ? 'Already have an account?' : "Don't have an account?"}{' '}
-              <button onClick={() => { setIsRegistering(!isRegistering); setError(''); }} className="font-semibold text-lime-200 hover:text-lime-100 transition-colors">
+              <button onClick={() => { setIsRegistering(!isRegistering); setError(''); }} className="font-semibold text-blue-400 hover:text-blue-300 transition-colors">
                 {isRegistering ? 'Sign In' : 'Create one'}
               </button>
             </p>

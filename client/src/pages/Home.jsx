@@ -1,3 +1,4 @@
+import React from 'react';
 import UploadCard from '../components/upload/UploadCard';
 import RecentAnalysis from '../components/dashboard/RecentAnalysis';
 import PopularRoles from '../components/dashboard/PopularRoles';
@@ -18,13 +19,13 @@ export default function Home() {
     <>
       {/* Header */}
       <div className="mb-6 lg:mb-8">
-        <p className="text-xs font-semibold tracking-[0.18em] text-slate-400 dark:text-slate-500 uppercase mb-3">
+        <p className="text-sm font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase mb-2">
           Welcome back, {firstName} {/* DYNAMIC NAME HERE */}
         </p>
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 mb-1">
+        <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-1">
           Your Career, Smarter.
         </h1>
-        <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-lime-400 mb-4">
+        <h2 className="text-4xl sm:text-5xl font-bold text-blue-600 dark:text-blue-400 mb-4">
           Powered by AI.
         </h2>
         <p className="text-slate-500 dark:text-slate-400 max-w-2xl text-base sm:text-lg">
@@ -33,21 +34,23 @@ export default function Home() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 lg:gap-6 items-start">
-        <div className="lg:col-span-3 flex min-w-0 flex-col gap-5 lg:gap-6">
+      {/* Two-column layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 flex flex-col gap-6">
           <UploadCard />
 
           {ready ? (
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 lg:gap-6 items-start">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <RecentAnalysis />
               <PopularRoles />
+              <ProgressCard />
             </div>
           ) : (
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 lg:gap-6">
-              {[...Array(2)].map((_, i) => (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[...Array(3)].map((_, i) => (
                 <div
                   key={i}
-                  className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 min-h-[200px]"
+                  className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 min-h-[220px]"
                 >
                   <Skeleton className="h-5 w-36 mb-6" />
                   {[...Array(3)].map((__, j) => (
@@ -65,9 +68,8 @@ export default function Home() {
           )}
         </div>
 
-        <div className="lg:col-span-1 flex flex-col gap-5 lg:gap-6">
+        <div className="lg:col-span-1">
           <SkillGapInfoCard />
-          <ProgressCard />
         </div>
       </div>
     </>
