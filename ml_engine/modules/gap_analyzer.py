@@ -1,5 +1,6 @@
 import os
 import re
+import sys
 import pandas as pd
 
 def analyze_skill_gap(user_skills, target_role_required_skills):
@@ -29,14 +30,33 @@ def analyze_skill_gap(user_skills, target_role_required_skills):
         "missing_skills": [s.title() for s in missing_skills]
     }
 
-def generate_roadmap(missing_skills, roadmaps_csv_path="data/processed/roadmaps.csv"):
-    if not missing_skills or not os.path.exists(roadmaps_csv_path):
+def generate_roadmap(missing_skills, roadmaps_csv_path=None):
+    if not missing_skills:
         return []
+
+    # 1. Safely find the roadmaps.csv file regardless of where Node runs it from
+    if not roadmaps_csv_path:
+        possible_paths = [
+            "data/processed/roadmaps.csv",
+            "../ml_engine/data/processed/roadmaps.csv",
+            "../../ml_engine/data/processed/roadmaps.csv",
+            os.path.join(os.path.dirname(__file__), "..", "data", "processed", "roadmaps.csv")
+        ]
+        for path in possible_paths:
+            if os.path.exists(path):
+                roadmaps_csv_path = path
+                break
+
+    if not roadmaps_csv_path or not os.path.exists(roadmaps_csv_path):
+        print(f"⚠️ Roadmap CSV not found. Generating fallback.", file=sys.stderr)
+        # Fallback if file is totally missing
+        return [{"skill": str(s).title(), "week": i+1, "topic": f"Learn {str(s).title()}"} for i, s in enumerate(missing_skills[:4])]
 
     try:
         df_roadmaps = pd.read_csv(roadmaps_csv_path)
-    except Exception:
-        return []
+    except Exception as e:
+        print(f"⚠️ Error reading roadmap CSV: {e}", file=sys.stderr)
+        return [{"skill": str(s).title(), "week": i+1, "topic": f"Learn {str(s).title()}"} for i, s in enumerate(missing_skills[:4])]
 
     if df_roadmaps.empty:
         return []
@@ -60,6 +80,16 @@ def generate_roadmap(missing_skills, roadmaps_csv_path="data/processed/roadmaps.
             "week": row[week_col] if week_col else 1,
             "topic": str(row[topic_col]) if topic_col else "General milestone"
         })
+
+    # 🚨 FALLBACK: If no exact matches were found in the CSV, generate a generic roadmap
+    # so the frontend never displays an empty state.
+    if not roadmap_steps:
+        for i, skill in enumerate(missing_skills[:4]):
+            roadmap_steps.append({
+                "skill": str(skill).title(),
+                "week": i + 1,
+                "topic": f"Master the fundamentals of {str(skill).title()}"
+            })
 
     return roadmap_steps
 

@@ -19,6 +19,7 @@ export default function UploadCard() {
   const [githubUsername, setGithubUsername] = useState('');
   const [error, setError] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(false); // NEW: Advanced modal state
 
   const onDrop = useCallback((acceptedFiles, rejectedFiles) => {
     setError('');
@@ -157,7 +158,11 @@ export default function UploadCard() {
 
       {/* Action Buttons */}
       <div className="flex items-center justify-between mt-6">
-        <button type="button" className="flex items-center gap-2 px-4 py-2.5 text-base font-medium text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+        <button
+          type="button"
+          onClick={() => setShowAdvanced(true)}
+          className="flex items-center gap-2 px-4 py-2.5 text-base font-medium text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+        >
           <Settings size={18} /> Advanced Options
         </button>
 
@@ -170,6 +175,39 @@ export default function UploadCard() {
           {isAnalyzing ? <><Loader2 size={18} className="animate-spin" /> Analyzing...</> : <>Analyze Resume <ArrowRight size={18} /></>}
         </button>
       </div>
+
+      {/* Advanced Options Modal */}
+      {showAdvanced && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 w-full max-w-md shadow-xl border border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100">Advanced Options</h3>
+              <button onClick={() => setShowAdvanced(false)} className="text-slate-400 hover:text-slate-600">
+                <X size={20} />
+              </button>
+            </div>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
+              These settings allow you to fine-tune your analysis. (Coming soon in the next update).
+            </p>
+            <div className="space-y-4">
+              <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
+                <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Strict ATS Matching</span>
+                <input type="checkbox" className="w-4 h-4 text-blue-600 rounded" defaultChecked />
+              </div>
+              <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
+                <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Include Soft Skills</span>
+                <input type="checkbox" className="w-4 h-4 text-blue-600 rounded" />
+              </div>
+            </div>
+            <button
+              onClick={() => setShowAdvanced(false)}
+              className="mt-6 w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors"
+            >
+              Save Preferences
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

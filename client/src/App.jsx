@@ -4,6 +4,7 @@ import { Routes, Route } from 'react-router-dom';
 // Layout
 import Sidebar from './components/layout/Sidebar';
 import Navbar from './components/layout/Navbar';
+import Footer from './components/layout/Footer'; // NEW: Import Footer
 import ProtectedRoute from './components/auth/ProtectedRoute';
 
 // Pages
@@ -15,7 +16,7 @@ import SavedPlans from './pages/SavedPlans';
 import Results from './pages/Results';
 import Login from './pages/Login';
 import NotFound from './pages/NotFound';
-import Profile from './pages/Profile'; // NEW: Import Profile page
+import Profile from './pages/Profile';
 
 export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -31,10 +32,13 @@ export default function App() {
         element={
           <ProtectedRoute>
             <div className="flex h-screen bg-slate-50 dark:bg-slate-950 font-sans">
+              
+              {/* Desktop Sidebar */}
               <div className="hidden lg:flex shrink-0">
                 <Sidebar />
               </div>
 
+              {/* Mobile Sidebar Overlay */}
               {sidebarOpen && (
                 <div
                   onClick={() => setSidebarOpen(false)}
@@ -50,22 +54,34 @@ export default function App() {
                 <Sidebar onClose={() => setSidebarOpen(false)} />
               </div>
 
+              {/* Main Content Area */}
               <main className="flex-1 flex flex-col overflow-hidden">
+                
+                {/* Navbar */}
                 <Navbar onMenuClick={() => setSidebarOpen(true)} />
 
-                <div className="flex-1 overflow-auto p-4 sm:p-6 lg:p-8">
-                  <div className="max-w-7xl mx-auto">
-                    <Routes>
-                      <Route path="/" element={<Home />} />
-                      <Route path="/resume-analysis" element={<ResumeAnalysis />} />
-                      <Route path="/role-explorer" element={<RoleExplorer />} />
-                      <Route path="/roadmap" element={<LearningRoadmap />} />
-                      <Route path="/saved" element={<SavedPlans />} />
-                      <Route path="/results" element={<Results />} />
-                      <Route path="/profile" element={<Profile />} /> {/* NEW: Profile Route */}
-                      <Route path="*" element={<NotFound />} />
-                    </Routes>
+                {/* Scrollable Page Content + Footer */}
+                <div className="flex-1 overflow-auto flex flex-col">
+                  
+                  {/* Actual Page Routes */}
+                  <div className="flex-1 p-4 sm:p-6 lg:p-8">
+                    <div className="max-w-7xl mx-auto">
+                      <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/resume-analysis" element={<ResumeAnalysis />} />
+                        <Route path="/role-explorer" element={<RoleExplorer />} />
+                        <Route path="/roadmap" element={<LearningRoadmap />} />
+                        <Route path="/saved" element={<SavedPlans />} />
+                        <Route path="/results" element={<Results />} />
+                        <Route path="/profile" element={<Profile />} />
+                        <Route path="*" element={<NotFound />} />
+                      </Routes>
+                    </div>
                   </div>
+
+                  {/* Footer (Sits at the bottom) */}
+                  <Footer />
+                  
                 </div>
               </main>
             </div>

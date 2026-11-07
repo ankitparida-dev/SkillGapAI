@@ -1,18 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation, Navigate } from 'react-router-dom';
-import {
-  Mail, Lock, ArrowRight, Sparkles, Target, BookOpen, TrendingUp, Loader2, User
-} from 'lucide-react';
+import { Mail, Lock, ArrowRight, Sparkles, User, Loader2, ArrowLeft } from 'lucide-react';
 import logo from '../assets/logo.png';
 import api from '../services/api';
 import useAuth from '../hooks/useAuth';
 import { useToast } from '../context/ToastContext';
-
-const features = [
-  { Icon: Target, title: 'Match with Job Roles', description: 'See the exact skills employers want.' },
-  { Icon: BookOpen, title: 'Personalized Roadmaps', description: 'A step-by-step plan to close your gaps.' },
-  { Icon: TrendingUp, title: 'Track Your Growth', description: 'Watch your ATS score climb week over week.' },
-];
 
 export default function Login() {
   const navigate = useNavigate();
@@ -38,7 +30,7 @@ export default function Login() {
     setError('');
 
     if (!email.trim() || !password.trim()) {
-      setError('Please enter both email and password.');
+      setError('Please fill in all fields.');
       return;
     }
     if (isRegistering && !name.trim()) {
@@ -49,21 +41,14 @@ export default function Login() {
     setLoading(true);
     try {
       if (isRegistering) {
-        // Register API call
         await api.post('/auth/register', { name, email, password });
         toast.success('Account created! Please log in.');
-        setIsRegistering(false); // Switch to login mode
+        setIsRegistering(false);
       } else {
-        // Login API call
         const response = await api.post('/auth/login', { email, password });
-        
-        // Save token
         localStorage.setItem('token', response.data.token);
-        
-        // Update Auth Context
         login(response.data.user);
-        
-        toast.success(`Welcome back, ${response.data.user.name}!`);
+        toast.success(`Welcome back, ${response.data.user.name.split(' ')[0]}!`);
         navigate(redirectTo, { replace: true });
       }
     } catch (err) {
@@ -74,125 +59,129 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex bg-slate-50 dark:bg-slate-950">
-      {/* LEFT PANEL */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 text-white p-12 flex-col justify-between">
-        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-500/20 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none" />
+    <div className="min-h-screen flex items-center justify-center bg-slate-900 relative overflow-hidden">
+      
+      {/* Background Gradients */}
+      <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-600/30 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-emerald-500/20 blur-[120px] pointer-events-none" />
 
-        <div className="relative z-10 flex items-center gap-4">
-          <img src={logo} alt="SkillGapAI" className="w-16 h-16 object-contain rounded-xl bg-white/10 p-1.5" />
-          <span className="font-bold text-3xl tracking-tight">
-            SkillGap<span className="bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">AI</span>
-          </span>
-        </div>
-
-        <div className="relative z-10 max-w-md">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/10 mb-6 backdrop-blur-sm">
-            <Sparkles size={16} className="text-emerald-400" />
-            <span className="text-sm font-medium">Powered by AI</span>
-          </div>
-
-          <h1 className="text-5xl font-bold leading-tight mb-4">
-            Your Career,<br />
-            <span className="bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">Smarter.</span>
-          </h1>
-          <p className="text-slate-300 text-base leading-relaxed mb-8">
-            Upload your resume, pick a target role, and get a personalized roadmap to close your skill gaps.
-          </p>
-
-          <div className="space-y-5">
-            {features.map(({ Icon, title, description }) => (
-              <div key={title} className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center shrink-0">
-                  <Icon size={18} className="text-emerald-400" />
-                </div>
-                <div>
-                  <p className="text-base font-semibold">{title}</p>
-                  <p className="text-sm text-slate-400">{description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="relative z-10 text-sm text-slate-500">
-          © 2026 SkillGapAI · Analyze · Learn · Grow
-        </div>
-      </div>
-
-      {/* RIGHT PANEL */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-12">
-        <div className="w-full max-w-md">
-          <div className="lg:hidden flex items-center gap-3 mb-10 justify-center">
-            <img src={logo} alt="SkillGapAI" className="w-16 h-16 object-contain rounded-xl" />
-            <span className="font-bold text-3xl tracking-tight text-slate-900 dark:text-slate-100">
-              SkillGap<span className="bg-gradient-to-r from-blue-500 to-emerald-500 bg-clip-text text-transparent">AI</span>
+      {/* Main Card */}
+      <div className="relative z-10 w-full max-w-5xl flex rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-slate-900/60 backdrop-blur-xl my-8 mx-4">
+        
+        {/* Left Side - Brand & Features */}
+        <div className="hidden lg:flex w-1/2 flex-col justify-between p-12 bg-slate-900/80 border-r border-white/5">
+          <div className="flex items-center gap-3">
+            <img src={logo} alt="SkillGapAI" className="w-10 h-10 object-contain rounded-lg bg-white/10 p-1" />
+            <span className="font-bold text-2xl tracking-tight text-white">
+              SkillGap<span className="text-emerald-400">AI</span>
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-2">
-            {isRegistering ? 'Create an account' : 'Welcome back'}
-          </h2>
-          <p className="text-base text-slate-500 dark:text-slate-400 mb-8">
-            {isRegistering ? 'Sign up to start analyzing your resume.' : 'Sign in to continue to your dashboard.'}
-          </p>
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 mb-6 text-blue-400">
+              <Sparkles size={14} />
+              <span className="text-xs font-semibold tracking-wide uppercase">AI-Powered Career Analysis</span>
+            </div>
+            
+            <h1 className="text-4xl font-bold text-white leading-tight mb-4">
+              Discover your true <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Market Value.</span>
+            </h1>
+            <p className="text-slate-400 text-base leading-relaxed max-w-md">
+              Upload your resume, link your GitHub, and let our Python ML engine identify exactly what skills you need to land your dream job.
+            </p>
+          </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
-            {isRegistering && (
+          <div className="flex items-center gap-4 text-sm text-slate-500">
+            <span>© 2026 SkillGapAI</span>
+            <span>•</span>
+            <a href="#" className="hover:text-white transition-colors">Privacy</a>
+            <span>•</span>
+            <a href="#" className="hover:text-white transition-colors">Terms</a>
+          </div>
+        </div>
+
+        {/* Right Side - Form */}
+        <div className="w-full lg:w-1/2 p-8 sm:p-12 relative flex flex-col justify-center bg-slate-900/40">
+          
+          {/* Back Button */}
+          <button onClick={() => navigate('/')} className="absolute top-8 left-8 text-slate-400 hover:text-white flex items-center gap-2 text-sm font-medium transition-colors">
+            <ArrowLeft size={16} /> Back
+          </button>
+
+          <div className="max-w-sm w-full mx-auto mt-8">
+            {/* Mobile Logo */}
+            <div className="lg:hidden flex items-center gap-2 mb-8">
+              <img src={logo} alt="SkillGapAI" className="w-10 h-10 rounded-lg" />
+              <span className="font-bold text-2xl text-white">SkillGap<span className="text-emerald-400">AI</span></span>
+            </div>
+
+            <h2 className="text-3xl font-bold text-white mb-2">
+              {isRegistering ? 'Create an account' : 'Welcome back'}
+            </h2>
+            <p className="text-slate-400 text-sm mb-8">
+              {isRegistering ? 'Start your journey to a better career today.' : 'Enter your details to access your dashboard.'}
+            </p>
+
+            <form onSubmit={handleSubmit} className="space-y-5">
+              {isRegistering && (
+                <div>
+                  <label className="text-sm font-medium text-slate-300 mb-1.5 block">Full Name</label>
+                  <div className="relative">
+                    <User size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                    <input
+                      type="text" value={name} onChange={(e) => setName(e.target.value)}
+                      placeholder="Ankit Parida"
+                      className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-700 bg-slate-800/50 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all"
+                    />
+                  </div>
+                </div>
+              )}
+
               <div>
-                <label className="text-base font-medium text-slate-700 dark:text-slate-300 mb-2 block">Name</label>
+                <label className="text-sm font-medium text-slate-300 mb-1.5 block">Email Address</label>
                 <div className="relative">
-                  <User size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                   <input
-                    type="text" value={name} onChange={(e) => setName(e.target.value)}
-                    placeholder="Alex Carter"
-                    className="w-full pl-11 pr-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                    type="email" value={email} onChange={(e) => setEmail(e.target.value)}
+                    placeholder="ankit@example.com"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-700 bg-slate-800/50 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all"
                   />
                 </div>
               </div>
-            )}
 
-            <div>
-              <label className="text-base font-medium text-slate-700 dark:text-slate-300 mb-2 block">Email</label>
-              <div className="relative">
-                <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  className="w-full pl-11 pr-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-blue-500/30"
-                />
+              <div>
+                <div className="flex justify-between items-center mb-1.5">
+                  <label className="text-sm font-medium text-slate-300">Password</label>
+                  {!isRegistering && <a href="#" className="text-xs text-blue-400 hover:text-blue-300">Forgot password?</a>}
+                </div>
+                <div className="relative">
+                  <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                  <input
+                    type="password" value={password} onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-700 bg-slate-800/50 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all"
+                  />
+                </div>
               </div>
-            </div>
 
-            <div>
-              <label className="text-base font-medium text-slate-700 dark:text-slate-300 mb-2 block">Password</label>
-              <div className="relative">
-                <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full pl-11 pr-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-blue-500/30"
-                />
-              </div>
-            </div>
+              {error && <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">{error}</div>}
 
-            {error && <p className="text-sm text-red-500 font-medium">{error}</p>}
+              <button
+                type="submit" disabled={loading}
+                className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-medium text-base py-3 rounded-xl transition-all shadow-lg shadow-blue-600/20"
+              >
+                {loading ? <><Loader2 size={18} className="animate-spin" /> Processing...</> : <>{isRegistering ? 'Sign Up' : 'Sign In'} <ArrowRight size={18} /></>}
+              </button>
+            </form>
 
-            <button
-              type="submit" disabled={loading}
-              className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-medium text-base py-3 rounded-lg transition-colors"
-            >
-              {loading ? <><Loader2 size={18} className="animate-spin" /> Processing...</> : <>{isRegistering ? 'Sign up' : 'Sign in'} <ArrowRight size={18} /></>}
-            </button>
-          </form>
-
-          <p className="text-sm text-slate-500 dark:text-slate-400 text-center mt-8">
-            {isRegistering ? 'Already have an account?' : "Don't have an account?"}{' '}
-            <button onClick={() => setIsRegistering(!isRegistering)} className="font-medium text-blue-600 dark:text-blue-400 hover:underline">
-              {isRegistering ? 'Sign in' : 'Create one'}
-            </button>
-          </p>
+            <p className="text-sm text-slate-400 text-center mt-8">
+              {isRegistering ? 'Already have an account?' : "Don't have an account?"}{' '}
+              <button onClick={() => { setIsRegistering(!isRegistering); setError(''); }} className="font-semibold text-blue-400 hover:text-blue-300 transition-colors">
+                {isRegistering ? 'Sign In' : 'Create one'}
+              </button>
+            </p>
+          </div>
         </div>
       </div>
     </div>
