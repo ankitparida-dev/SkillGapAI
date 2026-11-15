@@ -1,11 +1,24 @@
 import sys
 import json
 import os
+import joblib
+import pandas as pd
+from sklearn.metrics.pairwise import cosine_similarity
 
 # Import your custom modules
 from modules.parser import extract_skills
-from modules.recommender import calculate_recommendations
 from modules.gap_analyzer import analyze_skill_gap, generate_roadmap
+
+# ============================================================
+# 🚨 CRITICAL FIX: The Custom Tokenizer
+# This MUST match the function you used in Google Colab exactly.
+# ============================================================
+def custom_skill_tokenizer(text):
+    return [skill.strip().lower() for skill in text.split(';')]
+
+# Path to your serialized models (created in Colab)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_DIR = os.path.join(BASE_DIR, 'models')
 
 def main():
     try:
@@ -32,46 +45,79 @@ def main():
             sys.exit(0)
 
         # 4. COMBINE RESUME + GITHUB SKILLS
-        # Using set() removes duplicates, then convert back to list
         combined_skills = list(set([s.lower() for s in resume_skills] + [s.lower() for s in github_skills]))
 
-        # 5. Get Recommendations (using default settings)
-        recommendations = calculate_recommendations(
-            combined_skills, 
-            experience_filter="Fresher", 
-            selected_spec="Full-Stack"
-        )
+        # 5. LOAD YOUR COLAB MODELS (.pkl files)
+        print("📦 Loading serialized models...", file=sys.stderr)
         
-        if not recommendations:
-            print(json.dumps({"error": "No matching roles found"}))
-            sys.exit(0)
+        try:
+            tfidf_vectorizer = joblib.load(os.path.join(MODEL_DIR, 'tfidf_vectorizer.pkl'))
+            roles_tfidf_matrix = joblib.load(os.path.join(MODEL_DIR, 'roles_tfidf_matrix.pkl'))
+            roles_df = joblib.load(os.path.join(MODEL_DIR, 'roles_processed.pkl'))
+        except FileNotFoundError as e:
+            raise Exception(f"Model file missing in 'ml_engine/models/': {e}")
+        except AttributeError as e:
+            raise Exception(f"Tokenizer mismatch. Error: {e}")
 
-        top_role = recommendations[0]
+        # 6. TRANSFORM USER SKILLS TO VECTOR & CALCULATE SIMILARITY
+        print("🔍 Computing cosine similarity...", file=sys.stderr)
         
-        # 6. Analyze Gap
-        gap = analyze_skill_gap(combined_skills, top_role["required_skills"])
+        # We join with '; ' because that is what the tokenizer and CSV expect
+        input_text = "; ".join(combined_skills)
         
-        # 7. Generate Roadmap (using lowercase skills for better matching)
+        input_vector = tfidf_vectorizer.transform([input_text])
+        similarity_scores = cosine_similarity(input_vector, roles_tfidf_matrix).flatten()
+
+        # ============================================================
+        # 🖨️ PRINT THE TOP 3 MATCHES TO TERMINAL (For Debugging & Demo)
+        # ============================================================
+        print("\n--- 🧠 AI MODEL CALCULATIONS ---", file=sys.stderr)
+        top_3_indices = similarity_scores.argsort()[-3:][::-1]
+        for idx in top_3_indices:
+            role_name = str(roles_df.iloc[idx]['base_devtype'])
+            score = round(float(similarity_scores[idx]) * 100, 2)
+            print(f"🎯 Match: {role_name} | Cosine Similarity Score: {score}%", file=sys.stderr)
+        print("--------------------------------\n", file=sys.stderr)
+
+        # 7. GET TOP MATCH
+        top_idx = similarity_scores.argsort()[-1]
+        top_score = round(float(similarity_scores[top_idx]) * 100, 2)
+        
+        top_role_name = str(roles_df.iloc[top_idx]['base_devtype'])
+        
+        # 8. GAP ANALYSIS (FIXED SPLITTING LOGIC)
+        required_skills_str = str(roles_df.iloc[top_idx]['top_required_skills'])
+        
+        # Check if the CSV separates by semicolon or comma
+        if ';' in required_skills_str:
+            required_skills_raw = required_skills_str.split(';')
+        else:
+            required_skills_raw = required_skills_str.split(',')
+            
+        required_skills = [s.strip().lower() for s in required_skills_raw if s.strip()]
+        
+        gap = analyze_skill_gap(combined_skills, required_skills)
+
+        # 9. GENERATE ROADMAP
         missing_lower = [skill.lower() for skill in gap["missing_skills"]]
         roadmap = generate_roadmap(missing_lower)
 
-        # 8. Identify which skills were verified by GitHub
-        # (Check if the lowercase skill exists in the github_skills list)
+        # 10. IDENTIFY GITHUB VERIFIED SKILLS
         verified_skills = [skill for skill in combined_skills if skill in [g.lower() for g in github_skills]]
 
-        # 9. Build the JSON response
+        # 11. BUILD THE FINAL JSON RESPONSE
         response_data = {
             "status": "success",
-            "ats_score": int(top_role.get("match_percentage", 0)), 
-            "match_score": int(top_role.get("match_percentage", 0)),
-            "matched_role": top_role["role"],
+            "ats_score": int(top_score), 
+            "match_score": int(top_score),
+            "matched_role": top_role_name,
             "skills_found": combined_skills,
-            "github_verified": verified_skills, # Send verified skills back to React
+            "github_verified": verified_skills,
             "skill_gaps": gap["missing_skills"],
             "roadmap": roadmap
         }
 
-        # 10. Print JSON to stdout
+        # 12. Print JSON to stdout for Node.js to read
         print(json.dumps(response_data))
 
     except Exception as e:

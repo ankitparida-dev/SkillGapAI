@@ -15,20 +15,25 @@ const runMLAnalysis = (pdfPath, githubSkills = []) => {
     const githubSkillsString = JSON.stringify(githubSkills);
     
     // 3. Spawn the Python process with both arguments
-    // Use 'python' on Windows, 'python3' on Mac/Linux
     const pythonProcess = spawn('python', [pythonScriptPath, pdfPath, githubSkillsString]);
 
     let resultData = '';
     let errorData = '';
 
-    // 4. Listen to stdout (Syllabus: EventEmitter, Streams, Buffers)
+    // 4. Listen to stdout (This receives the final JSON string)
     pythonProcess.stdout.on('data', (data) => {
       resultData += data.toString();
     });
 
-    // 5. Listen to stderr for any Python errors
+    // 5. Listen to stderr (This receives your print statements and errors)
     pythonProcess.stderr.on('data', (data) => {
-      errorData += data.toString();
+      const text = data.toString();
+      errorData += text;
+      
+      // Print the ML logs directly to your Node terminal for debugging/demo
+      if (text.includes("🧠") || text.includes("🎯") || text.includes("📦") || text.includes("🔍")) {
+        process.stderr.write(text); 
+      }
     });
 
     // 6. Handle process completion
