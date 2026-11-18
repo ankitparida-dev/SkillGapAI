@@ -1,19 +1,41 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Compass, SearchX, Loader2 } from 'lucide-react';
+import { Compass, SearchX } from 'lucide-react';
 import api from '../services/api';
 import RoleFilters from '../components/roles/RoleFilters';
 import RoleCard from '../components/roles/RoleCard';
 import Skeleton from '../components/ui/Skeleton';
 
-// Helper function to assign a category based on the role name
+// 🧠 Categorization Engine (Database merged into Data & AI)
 const getRoleCategory = (role) => {
   const r = role.toLowerCase();
-  if (r.includes('front')) return 'Frontend';
-  if (r.includes('back') || r.includes('full')) return 'Backend';
-  if (r.includes('data') || r.includes('machine')) return 'Data';
-  if (r.includes('manager') || r.includes('product')) return 'Product';
-  return 'Other';
+  
+  if (r.includes('front') || r.includes('web') || r.includes('ui') || r.includes('designer')) return 'Frontend & Design';
+  if (r.includes('full-stack') || r.includes('full stack')) return 'Full Stack';
+  if (r.includes('back-end') || r.includes('backend') || r.includes('devops') || r.includes('cloud') || r.includes('sysadmin') || r.includes('server')) return 'Backend & Cloud';
+  
+  // Merge Database into Data & AI
+  if (r.includes('data') || r.includes('machine learning') || r.includes('ai') || r.includes('scientist') || r.includes('database') || r.includes('dba') || r.includes('sql')) {
+    return 'Data & AI';
+  }
+  
+  if (r.includes('mobile') || r.includes('ios') || r.includes('android')) return 'Mobile Development';
+  if (r.includes('security') || r.includes('cyber')) return 'Security';
+  if (r.includes('manager') || r.includes('product') || r.includes('executive') || r.includes('advocate')) return 'Product & Management';
+  
+  return 'Other Roles';
 };
+
+// Removed 'Database' from the order
+const CATEGORY_ORDER = [
+  'Frontend & Design',
+  'Full Stack',
+  'Backend & Cloud',
+  'Data & AI',
+  'Mobile Development',
+  'Security',
+  'Product & Management',
+  'Other Roles'
+];
 
 export default function RoleExplorer() {
   const [roles, setRoles] = useState([]);
@@ -21,19 +43,17 @@ export default function RoleExplorer() {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
 
-  // Fetch real roles from your CSV via the Node backend
   useEffect(() => {
     const fetchRoles = async () => {
       try {
         const response = await api.get('/roles');
         
-        // Map the raw strings into the object format your RoleCard expects
         const formattedRoles = response.data.map((roleName, index) => ({
           id: `role-${index}`,
           role: roleName,
           category: getRoleCategory(roleName),
-          description: `Explore the required skills, market demand, and personalized learning path for a ${roleName}.`,
-          skills: ['View Skills', 'Market Data'], // Placeholder for UI
+          description: `Explore the required skills, market demand, and learning path for a ${roleName}.`,
+          skills: ['View Skills', 'Market Data'],
           difficulty: 'Intermediate',
           demand: 'High'
         }));
@@ -48,7 +68,6 @@ export default function RoleExplorer() {
     fetchRoles();
   }, []);
 
-  // Filter based on search and category
   const filteredRoles = useMemo(() => {
     return roles.filter((role) => {
       const matchesCategory = activeCategory === 'All' || role.category === activeCategory;
@@ -57,6 +76,15 @@ export default function RoleExplorer() {
       return matchesCategory && matchesQuery;
     });
   }, [roles, query, activeCategory]);
+
+  const groupedRoles = useMemo(() => {
+    const groups = {};
+    filteredRoles.forEach(role => {
+      if (!groups[role.category]) groups[role.category] = [];
+      groups[role.category].push(role);
+    });
+    return groups;
+  }, [filteredRoles]);
 
   if (loading) {
     return (
@@ -84,7 +112,7 @@ export default function RoleExplorer() {
         </div>
         <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-2">Role Explorer</h1>
         <p className="text-slate-500 dark:text-slate-400 text-base sm:text-lg max-w-2xl">
-          Browse {roles.length} career paths extracted directly from the real-world job market dataset.
+          Browse {roles.length} career paths categorized by domain, extracted directly from the Stack Overflow survey dataset.
         </p>
       </div>
 
@@ -95,15 +123,35 @@ export default function RoleExplorer() {
         onCategoryChange={setActiveCategory}
       />
 
-      <p className="text-sm text-slate-400 dark:text-slate-500 mb-4">
-        Showing {filteredRoles.length} of {roles.length} roles
+      <p className="text-sm text-slate-400 dark:text-slate-500 mb-8 border-b border-slate-200 dark:border-slate-800 pb-4">
+        Showing {filteredRoles.length} roles
       </p>
 
       {filteredRoles.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-          {filteredRoles.map((role) => (
-            <RoleCard key={role.id} role={role} />
-          ))}
+        <div className="flex flex-col gap-12">
+          {CATEGORY_ORDER.map((category) => {
+            const categoryRoles = groupedRoles[category];
+            if (!categoryRoles || categoryRoles.length === 0) return null;
+
+            return (
+              <div key={category}>
+                <div className="flex items-center gap-3 mb-5">
+                  <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100">
+                    {category}
+                  </h2>
+                  <span className="bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 text-xs font-bold px-2.5 py-1 rounded-full">
+                    {categoryRoles.length} {categoryRoles.length === 1 ? 'role' : 'roles'}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                  {categoryRoles.map((role) => (
+                    <RoleCard key={role.id} role={role} />
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </div>
       ) : (
         <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-12 text-center">
