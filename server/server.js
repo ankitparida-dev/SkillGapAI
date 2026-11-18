@@ -11,8 +11,8 @@ require('dotenv').config();
 // Import Routes
 const authRoutes = require('./routes/auth');
 const analyzeRoutes = require('./routes/analyze');
-const rolesRoutes = require('./routes/roles'); // NEW: Import roles route
-const verifyToken = require('./middleware/auth');
+const rolesRoutes = require('./routes/roles');
+const pdfRoutes = require('./routes/pdf');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -41,14 +41,13 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Auth Routes (Login / Register)
+// Public Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/roles', rolesRoutes);
 
-// Roles Route (Fetches from CSV)
-app.use('/api/roles', rolesRoutes); // NEW: Connect the roles route
-
-// Protected Analyze Routes (Upload PDF / History)
-app.use('/api/analyze', verifyToken, analyzeRoutes);
+// Protected Routes (verifyToken is applied inside their respective route files)
+app.use('/api/analyze', analyzeRoutes);
+app.use('/api/pdf', pdfRoutes);
 
 // Start the server
 app.listen(PORT, () => {

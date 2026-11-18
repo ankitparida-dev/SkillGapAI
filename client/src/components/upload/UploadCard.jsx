@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { useNavigate } from 'react-router-dom';
 import { 
-  UploadCloud, Search, Settings, ArrowRight, X, FileText, Loader2, Code 
+  UploadCloud, Search, Settings, ArrowRight, X, FileText, Loader2, Code, Target
 } from 'lucide-react';
 import Stepper from './Stepper';
 import { useToast } from '../../context/ToastContext';
@@ -19,7 +19,7 @@ export default function UploadCard() {
   const [githubUsername, setGithubUsername] = useState('');
   const [error, setError] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [showAdvanced, setShowAdvanced] = useState(false); // NEW: Advanced modal state
+  const [showAdvanced, setShowAdvanced] = useState(false);
 
   const onDrop = useCallback((acceptedFiles, rejectedFiles) => {
     setError('');
@@ -46,14 +46,20 @@ export default function UploadCard() {
       setError('Please upload a resume first.');
       return;
     }
+    if (!targetRole.trim()) {
+      setError('Please enter a Target Role to get an accurate match.');
+      toast.warning('Target Role is required');
+      return;
+    }
 
     setIsAnalyzing(true);
-    toast.info('Analyzing your resume... This may take a moment.', 0);
+    setError('');
+    toast.info('Analyzing your resume... This may take a moment.', 3000);
 
     try {
       const formData = new FormData();
       formData.append('resume', file);
-      if (targetRole) formData.append('targetRole', targetRole);
+      formData.append('targetRole', targetRole.trim()); // Always send target role
       if (githubUsername) formData.append('githubUsername', githubUsername);
 
       const response = await api.post('/analyze', formData, {
@@ -64,8 +70,8 @@ export default function UploadCard() {
       navigate('/results', { state: { analysisData: response.data } });
 
     } catch (err) {
-      console.error(err);
-      const msg = err.response?.data?.error || 'Failed to analyze resume. Ensure you are logged in.';
+      console.error("Upload Error Details:", err.response || err);
+      const msg = err.response?.data?.error || 'Failed to analyze resume. Check backend terminal for details.';
       setError(msg);
       toast.error(msg);
     } finally {
@@ -120,20 +126,22 @@ export default function UploadCard() {
         )}
       </div>
 
-      {error && <p className="text-red-500 dark:text-red-400 text-base mt-3">{error}</p>}
+      {error && <p className="text-red-500 dark:text-red-400 text-base mt-3 p-3 bg-red-50 dark:bg-red-950/30 rounded-lg">{error}</p>}
 
       {/* Inputs Row */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
         
-        {/* Target Role Input */}
+        {/* Target Role Input (REQUIRED NOW) */}
         <div>
-          <label className="text-base font-medium text-slate-700 dark:text-slate-300 mb-2 block">
-            Target Role <span className="text-slate-400 font-normal">(Optional)</span>
+          <label className="text-base font-medium text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-1">
+            Target Role <span className="text-red-500">*</span>
           </label>
           <div className="relative">
-            <Search size={20} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Target size={20} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
-              type="text" value={targetRole} onChange={(e) => setTargetRole(e.target.value)}
+              type="text" 
+              value={targetRole} 
+              onChange={(e) => setTargetRole(e.target.value)}
               placeholder="e.g. Frontend Developer"
               className="w-full pl-11 pr-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base focus:outline-none focus:ring-2 focus:ring-blue-500/30"
             />

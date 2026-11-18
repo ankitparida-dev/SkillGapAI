@@ -7,9 +7,7 @@ const Analysis = require('../models/Analysis');
 const verifyToken = require('../middleware/auth');
 const fs = require('fs');
 
-// ==========================================
-// POST /api/analyze (Upload and Analyze)
-// ==========================================
+// POST /api/analyze
 router.post('/', verifyToken, upload.single('resume'), async (req, res) => {
   try {
     if (!req.file) {
@@ -20,7 +18,6 @@ router.post('/', verifyToken, upload.single('resume'), async (req, res) => {
     const originalName = req.file.originalname;
     const githubUsername = req.body.githubUsername || null;
 
-    // 1. Fetch GitHub Data (if provided)
     let githubData = { verifiedSkills: [], stats: null };
     if (githubUsername) {
       console.log(`🐙 Fetching GitHub data for: ${githubUsername}`);
@@ -29,11 +26,8 @@ router.post('/', verifyToken, upload.single('resume'), async (req, res) => {
     }
 
     console.log(`🧠 Calling Python ML Engine...`);
-
-    // 2. Call Python ML Engine (passing resume + github skills)
     const mlResult = await runMLAnalysis(pdfPath, githubData.verifiedSkills);
 
-    // 3. Save to MongoDB
     const savedAnalysis = await Analysis.create({
       userId: req.user.userId,
       fileName: originalName,
@@ -45,17 +39,15 @@ router.post('/', verifyToken, upload.single('resume'), async (req, res) => {
       skillGaps: mlResult.skill_gaps,
       roadmap: mlResult.roadmap,
       githubUsername: githubUsername,
-      githubStats: githubData.stats // <-- Saving full stats to DB
+      githubStats: githubData.stats
     });
 
     console.log(`💾 Result saved to MongoDB with ID: ${savedAnalysis._id}`);
 
-    // 4. Delete temp PDF
     fs.unlink(pdfPath, (err) => {
       if (err) console.error('Failed to delete temp file:', err);
     });
 
-    // 5. Send response
     res.status(200).json(savedAnalysis);
 
   } catch (error) {
@@ -65,9 +57,7 @@ router.post('/', verifyToken, upload.single('resume'), async (req, res) => {
   }
 });
 
-// ==========================================
-// GET /api/analyze/history (Get User History)
-// ==========================================
+// GET /api/analyze/history
 router.get('/history', verifyToken, async (req, res) => {
   try {
     const history = await Analysis.find({ userId: req.user.userId }).sort({ createdAt: -1 });
