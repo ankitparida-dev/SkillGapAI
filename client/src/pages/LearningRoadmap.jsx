@@ -1,125 +1,165 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BookOpen, RotateCcw, Upload, Sparkles } from 'lucide-react';
-import { fullRoadmap } from '../utils/mockData';
+import { 
+  BookOpen, RotateCcw, Upload, Sparkles, Target, PlayCircle, Loader2 
+} from 'lucide-react';
+import RoadmapTimeline from '../components/results/RoadmapTimeline';
 import ProgressBar from '../components/roadmap/ProgressBar';
-import WeekCard from '../components/roadmap/WeekCard';
-import useRoadmapProgress from '../hooks/useRoadmapProgress';
 import { useToast } from '../context/ToastContext';
+import api from '../services/api';
 
 export default function LearningRoadmap() {
   const navigate = useNavigate();
   const toast = useToast();
-  const { completed, toggle, reset } = useRoadmapProgress();
 
-  const totalWeeks = fullRoadmap.length;
-  const completedCount = completed.length;
+  const [latestAnalysis, setLatestAnalysis] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState(0);
 
-  const handleReset = () => {
-    reset();
-    toast.info('Roadmap progress reset');
-  };
+  // Fetch the user's most recent analysis to get the Top 3 roadmaps
+  useEffect(() => {
+    const fetchLatest = async () => {
+      try {
+        const res = await api.get('/analyze/history');
+        if (res.data && res.data.length > 0) {
+          setLatestAnalysis(res.data[0]); // Get the most recent one
+        }
+      } catch (error) {
+        console.error("Failed to load roadmap data", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchLatest();
+  }, []);
 
-  const handleToggleWeek = (id) => {
-    const wasCompleted = completed.includes(id);
-    toggle(id);
-    toast.success(
-      wasCompleted ? 'Week marked as incomplete' : 'Week marked as complete'
+  if (loading) {
+    return (
+      <div className="flex flex-col items-center justify-center h-[60vh]">
+        <Loader2 className="w-10 h-10 text-blue-600 animate-spin mb-4" />
+        <p className="text-slate-500 font-medium">Loading your personalized roadmaps...</p>
+      </div>
     );
-  };
+  }
+
+  if (!latestAnalysis) {
+    return (
+      <div className="text-center mt-20 max-w-lg mx-auto">
+        <div className="w-20 h-20 bg-blue-50 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
+          <BookOpen size={32} className="text-blue-600 dark:text-blue-400" />
+        </div>
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">No Roadmaps Yet</h2>
+        <p className="text-slate-500 dark:text-slate-400 mb-8">Upload your resume first to get your personalized Top 3 career roadmaps.</p>
+        <button onClick={() => navigate('/resume-analysis')} className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-3 rounded-xl transition-all shadow-md">
+          Upload Resume
+        </button>
+      </div>
+    );
+  }
+
+  // Get the Top 3 recommendations
+  const topRecs = latestAnalysis.topRecommendations || [
+    { role: latestAnalysis.matchedRole, roadmap: latestAnalysis.roadmap || [] }
+  ];
+
+  // Ensure we have at least one roadmap to show
+  const activeRole = topRecs[activeTab] || topRecs[0];
+  const activeRoadmap = activeRole?.roadmap || [];
 
   return (
-    <div>
-      <div className="mb-6 lg:mb-8">
-        <div className="flex items-center gap-2 mb-2">
-          <BookOpen size={22} className="text-blue-600 dark:text-blue-400" />
-          <p className="text-sm font-semibold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
-            Learning Path
-          </p>
-        </div>
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-          <div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-2">
-              Your Learning Roadmap
-            </h1>
-            <p className="text-slate-500 dark:text-slate-400 text-base sm:text-lg max-w-2xl">
-              A step-by-step plan to close your skill gaps and land your target
-              role.
-            </p>
+    <div className="max-w-6xl mx-auto pb-12">
+      
+      {/* Header */}
+      <div className="mb-8">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+            <BookOpen size={24} className="text-blue-600 dark:text-blue-400" />
           </div>
-
-          {completedCount > 0 && (
-            <button
-              onClick={handleReset}
-              className="self-start flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 px-4 py-2.5 rounded-lg transition-colors"
-            >
-              <RotateCcw size={16} /> Reset progress
-            </button>
-          )}
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Learning Roadmap</h1>
+            <p className="text-slate-500 dark:text-slate-400">Your step-by-step plan to close skill gaps and land the job.</p>
+          </div>
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm mb-6">
-        <ProgressBar completed={completedCount} total={totalWeeks} />
-      </div>
-
-      <div className="flex flex-col gap-4">
-        {fullRoadmap.map((week) => (
-          <WeekCard
-            key={week.id}
-            week={week}
-            isCompleted={completed.includes(week.id)}
-            onToggle={handleToggleWeek}
-          />
-        ))}
-      </div>
-
-      {completedCount === totalWeeks ? (
-        <div className="mt-6 bg-gradient-to-br from-emerald-50 to-emerald-100/50 dark:from-emerald-950/40 dark:to-emerald-900/20 border border-emerald-200 dark:border-emerald-900/60 rounded-2xl p-6 flex items-start gap-4">
-          <div className="w-12 h-12 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center shrink-0">
-            <Sparkles
-              size={22}
-              className="text-emerald-600 dark:text-emerald-400"
-            />
+      {/* Main Content Area */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        {/* Left Column - Role Selector & Progress */}
+        <div className="lg:col-span-1 flex flex-col gap-6">
+          
+          {/* Top 3 Roles Selector */}
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <Target size={20} className="text-blue-500" /> Select Target Role
+            </h2>
+            <div className="flex flex-col gap-3">
+              {topRecs.map((rec, index) => (
+                <button
+                  key={index}
+                  onClick={() => setActiveTab(index)}
+                  className={`w-full text-left p-4 rounded-xl border-2 transition-all flex items-center justify-between ${
+                    activeTab === index 
+                      ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/20' 
+                      : 'border-slate-100 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 bg-white dark:bg-slate-800/50'
+                  }`}
+                >
+                  <div>
+                    <p className={`font-bold ${activeTab === index ? 'text-blue-700 dark:text-blue-400' : 'text-slate-700 dark:text-slate-300'}`}>
+                      {rec.role}
+                    </p>
+                    <p className="text-xs text-slate-500 mt-1">{rec.score}% Match</p>
+                  </div>
+                  {activeTab === index && (
+                    <div className="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center">
+                      <PlayCircle size={14} className="text-white" />
+                    </div>
+                  )}
+                </button>
+              ))}
+            </div>
           </div>
-          <div>
-            <h3 className="font-semibold text-slate-800 dark:text-slate-100 text-base mb-1">
-              🎉 You've completed your roadmap!
-            </h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">
-              Upload a fresh resume to see how far you've come, or explore a new
-              role.
-            </p>
-            <button
-              onClick={() => navigate('/')}
-              className="text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-lg transition-colors"
-            >
-              Analyze a new resume
-            </button>
+
+          {/* General Progress Card */}
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+             <h3 className="font-bold text-slate-900 dark:text-white mb-4">Overall Progress</h3>
+             <ProgressBar completed={0} total={activeRoadmap.length} />
+             <button 
+                onClick={() => navigate('/resume-analysis')}
+                className="mt-6 w-full py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold rounded-xl transition-colors flex items-center justify-center gap-2"
+             >
+                <Upload size={18} /> New Analysis
+             </button>
+          </div>
+
+        </div>
+
+        {/* Right Column - The Active Roadmap Timeline */}
+        <div className="lg:col-span-2">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 shadow-sm h-full">
+            <div className="flex items-center justify-between mb-8 border-b border-slate-100 dark:border-slate-800 pb-6">
+              <div>
+                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{activeRole.role}</h2>
+                <p className="text-sm text-slate-500">4-Week Personalized Upskilling Plan</p>
+              </div>
+              <button className="flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white transition-colors">
+                <RotateCcw size={16} /> Reset
+              </button>
+            </div>
+
+            {activeRoadmap.length > 0 ? (
+              <RoadmapTimeline roadmap={activeRoadmap} />
+            ) : (
+              <div className="text-center py-20 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700">
+                <Sparkles size={32} className="text-slate-400 mx-auto mb-3" />
+                <p className="text-slate-500 font-medium">No specific roadmap generated for this role.</p>
+                <p className="text-sm text-slate-400 mt-1">Try uploading a resume with more skills to generate a roadmap.</p>
+              </div>
+            )}
           </div>
         </div>
-      ) : (
-        <div className="mt-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex items-start gap-4">
-          <div className="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center shrink-0">
-            <Upload size={20} className="text-blue-600 dark:text-blue-400" />
-          </div>
-          <div>
-            <h3 className="font-semibold text-slate-800 dark:text-slate-100 text-base mb-1">
-              Ready for a different role?
-            </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mb-3">
-              Upload a new resume or pick a different target role to generate a
-              fresh roadmap.
-            </p>
-            <button
-              onClick={() => navigate('/resume-analysis')}
-              className="text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg transition-colors"
-            >
-              Start new analysis
-            </button>
-          </div>
-        </div>
-      )}
+
+      </div>
     </div>
   );
 }

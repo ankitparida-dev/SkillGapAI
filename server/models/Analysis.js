@@ -6,12 +6,13 @@ const analysisSchema = new mongoose.Schema({
   atsScore: { type: Number, required: true },
   matchScore: { type: Number, required: true },
   matchedRole: { type: String, required: true },
+  topRecommendations: [{ type: Object }],
   skillsFound: [{ type: String }],
-  githubVerified: [{ type: String }], // <-- Added
+  githubVerified: [{ type: String }],
   skillGaps: [{ type: String }],
   roadmap: [{ type: Object }],
-  githubUsername: { type: String },   // <-- Added
-  githubStats: { type: Object }       // <-- Added (Stores repos, stars, followers, topRepos)
+  githubUsername: { type: String },
+  githubStats: { type: Object }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Analysis', analysisSchema);

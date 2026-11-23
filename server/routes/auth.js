@@ -1,23 +1,24 @@
 const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
+const crypto = require('crypto'); 
 const User = require('../models/User');
 
-// Secret key for JWT (In a real app, this goes in your .env file)
 const JWT_SECRET = "skillgap_super_secret_key";
 
+// ==========================================
 // POST /api/auth/register
+// ==========================================
 router.post('/register', async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
-    // Check if user already exists
     const existingUser = await User.findOne({ email });
     if (existingUser) {
       return res.status(400).json({ error: 'User already exists' });
     }
 
-    // Create new user
+    // Save password as plain text for the demo
     const newUser = await User.create({ name, email, password });
 
     res.status(201).json({
@@ -30,18 +31,20 @@ router.post('/register', async (req, res) => {
   }
 });
 
+// ==========================================
 // POST /api/auth/login
+// ==========================================
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // Find user
     const user = await User.findOne({ email });
+    
+    // Check if user exists AND password matches exactly
     if (!user || user.password !== password) {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
 
-    // Generate JWT Token
     const token = jwt.sign({ userId: user._id }, JWT_SECRET, { expiresIn: '7d' });
 
     res.status(200).json({
@@ -49,6 +52,65 @@ router.post('/login', async (req, res) => {
       token: token,
       user: { id: user._id, name: user.name, email: user.email }
     });
+
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ==========================================
+// POST /api/auth/forgot-password
+// ==========================================
+router.post('/forgot-password', async (req, res) => {
+  try {
+    const { email } = req.body;
+    const user = await User.findOne({ email });
+
+    if (!user) {
+      return res.status(404).json({ error: 'User with this email does not exist' });
+    }
+
+    const resetToken = crypto.randomBytes(20).toString('hex');
+    
+    user.resetPasswordToken = resetToken;
+    user.resetPasswordExpires = Date.now() + 3600000; // 1 hour
+    
+    await user.save();
+
+    // Return token directly for the demo
+    res.status(200).json({ 
+      message: 'Reset token generated successfully', 
+      resetToken: resetToken 
+    });
+
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ==========================================
+// POST /api/auth/reset-password
+// ==========================================
+router.post('/reset-password', async (req, res) => {
+  try {
+    const { token, newPassword } = req.body;
+    
+    const user = await User.findOne({ 
+      resetPasswordToken: token,
+      resetPasswordExpires: { $gt: Date.now() } 
+    });
+
+    if (!user) {
+      return res.status(400).json({ error: 'Password reset token is invalid or has expired' });
+    }
+
+    // Update password as plain text
+    user.password = newPassword; 
+    user.resetPasswordToken = undefined;
+    user.resetPasswordExpires = undefined;
+    await user.save();
+
+    res.status(200).json({ message: 'Password has been reset successfully' });
 
   } catch (error) {
     res.status(500).json({ error: error.message });
