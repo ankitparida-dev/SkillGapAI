@@ -8,31 +8,37 @@ const verifyToken = require('../middleware/auth');
 const fs = require('fs');
 
 // POST /api/analyze
-router.post('/', verifyToken, upload.single('resume'), async (req, res) => {
+router.post('/', verifyToken, upload.fields([
+  { name: 'resume', maxCount: 1 },
+  { name: 'jdFile', maxCount: 1 }
+]), async (req, res) => {
   try {
-    if (!req.file) {
-      return res.status(400).json({ error: 'Please upload a PDF file' });
+    const resumeFile = req.files['resume'] ? req.files['resume'][0] : null;
+    const jdFile = req.files['jdFile'] ? req.files['jdFile'][0] : null;
+
+    if (!resumeFile) {
+      return res.status(400).json({ error: 'Please upload a resume PDF' });
     }
 
-    const pdfPath = req.file.path;
-    const originalName = req.file.originalname;
+    const pdfPath = resumeFile.path;
+    const jdPdfPath = jdFile ? jdFile.path : "none";
+    const originalName = resumeFile.originalname;
     const githubUsername = req.body.githubUsername || null;
     const targetRole = req.body.targetRole || ""; 
 
-    // 1. Fetch GitHub Data
+    // Fetch GitHub Data
     let githubData = { verifiedSkills: [], stats: null };
     if (githubUsername) {
-      console.log(`🐙 Fetching GitHub data for: ${githubUsername}`);
       const data = await fetchGitHubSkills(githubUsername);
       if (data) githubData = data;
     }
 
     console.log(`🧠 Calling Python ML Engine...`);
+    
+    // Call Python with 4 arguments
+    const mlResult = await runMLAnalysis(pdfPath, githubData.verifiedSkills, targetRole, jdPdfPath);
 
-    // 2. Call Python ML Engine
-    const mlResult = await runMLAnalysis(pdfPath, githubData.verifiedSkills, targetRole);
-
-    // 3. Save to MongoDB
+    // Save to MongoDB
     const savedAnalysis = await Analysis.create({
       userId: req.user.userId,
       fileName: originalName,
@@ -44,34 +50,35 @@ router.post('/', verifyToken, upload.single('resume'), async (req, res) => {
       githubVerified: mlResult.github_verified, 
       skillGaps: mlResult.skill_gaps,
       roadmap: mlResult.roadmap,
+      jdMatchScore: mlResult.jd_match_score,
+      jdMissingSkills: mlResult.jd_missing_skills,
       githubUsername: githubUsername,
       githubStats: githubData.stats
     });
 
-    console.log(`💾 Result saved to MongoDB with ID: ${savedAnalysis._id}`);
+    // Cleanup files
+    fs.unlink(pdfPath, () => {});
+    if (jdFile) fs.unlink(jdPdfPath, () => {});
 
-    // 4. Delete temp PDF
-    fs.unlink(pdfPath, (err) => {
-      if (err) console.error('Failed to delete temp file:', err);
-    });
-
-    // 5. Send response
     res.status(200).json(savedAnalysis);
 
   } catch (error) {
     console.error('❌ Analysis Error:', error.message);
-    if (req.file && req.file.path) fs.unlink(req.file.path, () => {});
-    res.status(500).json({ error: 'Failed to analyze resume. ' + error.message });
+    // Cleanup on error
+    if (req.files) {
+        if (req.files['resume']) fs.unlink(req.files['resume'][0].path, () => {});
+        if (req.files['jdFile']) fs.unlink(req.files['jdFile'][0].path, () => {});
+    }
+    res.status(500).json({ error: 'Failed to analyze. ' + error.message });
   }
 });
 
-// GET /api/analyze/history
+// GET history (unchanged)
 router.get('/history', verifyToken, async (req, res) => {
   try {
     const history = await Analysis.find({ userId: req.user.userId }).sort({ createdAt: -1 });
     res.status(200).json(history);
   } catch (error) {
-    console.error('❌ History Fetch Error:', error.message);
     res.status(500).json({ error: error.message });
   }
 });
