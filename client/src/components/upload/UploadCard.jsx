@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { useNavigate } from 'react-router-dom';
 import { 
-  UploadCloud, Search, Settings, ArrowRight, X, FileText, Loader2, Code, Target
+  UploadCloud, Search, Settings, ArrowRight, X, FileText, Loader2, Code, Target, FileSearch 
 } from 'lucide-react';
 import Stepper from './Stepper';
 import { useToast } from '../../context/ToastContext';
@@ -15,6 +15,7 @@ export default function UploadCard() {
   const toast = useToast();
   
   const [file, setFile] = useState(null);
+  const [jdFile, setJdFile] = useState(null);
   const [targetRole, setTargetRole] = useState('');
   const [githubUsername, setGithubUsername] = useState('');
   const [error, setError] = useState('');
@@ -46,9 +47,11 @@ export default function UploadCard() {
       setError('Please upload a resume first.');
       return;
     }
-    if (!targetRole.trim()) {
-      setError('Please enter a Target Role to get an accurate match.');
-      toast.warning('Target Role is required');
+
+    // 🚨 If no JD file is uploaded, we still require a target role
+    if (!jdFile && !targetRole.trim()) {
+      setError('Please either upload a Job Description PDF or type a Target Role.');
+      toast.warning('Target Role is required if no JD is uploaded.');
       return;
     }
 
@@ -59,7 +62,8 @@ export default function UploadCard() {
     try {
       const formData = new FormData();
       formData.append('resume', file);
-      formData.append('targetRole', targetRole.trim()); // Always send target role
+      if (jdFile) formData.append('jdFile', jdFile);
+      if (targetRole.trim()) formData.append('targetRole', targetRole.trim());
       if (githubUsername) formData.append('githubUsername', githubUsername);
 
       const response = await api.post('/analyze', formData, {
@@ -71,7 +75,7 @@ export default function UploadCard() {
 
     } catch (err) {
       console.error("Upload Error Details:", err.response || err);
-      const msg = err.response?.data?.error || 'Failed to analyze resume. Check backend terminal for details.';
+      const msg = err.response?.data?.error || 'Failed to analyze resume.';
       setError(msg);
       toast.error(msg);
     } finally {
@@ -83,7 +87,7 @@ export default function UploadCard() {
     <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 shadow-sm">
       <Stepper currentStep={1} />
 
-      {/* Dropzone */}
+      {/* Resume Dropzone */}
       <div
         {...getRootProps()}
         className={`border-2 border-dashed rounded-xl p-10 text-center transition-colors cursor-pointer ${
@@ -104,7 +108,7 @@ export default function UploadCard() {
             </p>
             <p className="text-slate-400 dark:text-slate-500 text-base mb-5">or</p>
             <button type="button" onClick={(e) => { e.stopPropagation(); open(); }} className="bg-blue-600 hover:bg-blue-700 text-white font-medium text-base px-6 py-3 rounded-lg transition-colors">
-              Choose File
+              Choose Resume
             </button>
             <p className="text-slate-400 dark:text-slate-500 text-sm mt-4">PDF (max. 200MB)</p>
           </>
@@ -130,25 +134,20 @@ export default function UploadCard() {
 
       {/* Inputs Row */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-        
-        {/* Target Role Input (REQUIRED NOW) */}
         <div>
           <label className="text-base font-medium text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-1">
-            Target Role <span className="text-red-500">*</span>
+            Target Role <span className="text-slate-400 font-normal">(Required if no JD)</span>
           </label>
           <div className="relative">
             <Target size={20} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
-              type="text" 
-              value={targetRole} 
-              onChange={(e) => setTargetRole(e.target.value)}
+              type="text" value={targetRole} onChange={(e) => setTargetRole(e.target.value)}
               placeholder="e.g. Frontend Developer"
               className="w-full pl-11 pr-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base focus:outline-none focus:ring-2 focus:ring-blue-500/30"
             />
           </div>
         </div>
 
-        {/* GitHub Username Input */}
         <div>
           <label className="text-base font-medium text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-1.5">
             GitHub Username <span className="text-slate-400 font-normal">(Optional)</span>
@@ -164,14 +163,32 @@ export default function UploadCard() {
         </div>
       </div>
 
+      {/* Job Description Upload */}
+      <div className="mt-6 border-t border-slate-200 dark:border-slate-800 pt-6">
+        <label className="text-base font-medium text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2">
+          <FileSearch size={18} className="text-blue-500" />
+          Upload Job Description <span className="text-slate-400 font-normal">(Optional PDF)</span>
+        </label>
+        <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
+          If you upload a JD, the target role will be auto-detected.
+        </p>
+        <input 
+          type="file" 
+          accept=".pdf"
+          onChange={(e) => setJdFile(e.target.files[0])}
+          className="block w-full text-sm text-slate-500 dark:text-slate-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 dark:file:bg-blue-900/30 file:text-blue-700 dark:file:text-blue-400 hover:file:bg-blue-100 transition-colors"
+        />
+        {jdFile && <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2 font-medium">✅ {jdFile.name} attached</p>}
+      </div>
+
       {/* Action Buttons */}
-      <div className="flex items-center justify-between mt-6">
+      <div className="flex items-center justify-between mt-8">
         <button
           type="button"
           onClick={() => setShowAdvanced(true)}
           className="flex items-center gap-2 px-4 py-2.5 text-base font-medium text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
         >
-          <Settings size={18} /> Advanced Options
+          <Settings size={18} /> Advanced
         </button>
 
         <button
@@ -195,18 +212,8 @@ export default function UploadCard() {
               </button>
             </div>
             <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
-              These settings allow you to fine-tune your analysis. (Coming soon in the next update).
+              These settings allow you to fine-tune your analysis. (Coming soon).
             </p>
-            <div className="space-y-4">
-              <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
-                <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Strict ATS Matching</span>
-                <input type="checkbox" className="w-4 h-4 text-blue-600 rounded" defaultChecked />
-              </div>
-              <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
-                <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Include Soft Skills</span>
-                <input type="checkbox" className="w-4 h-4 text-blue-600 rounded" />
-              </div>
-            </div>
             <button
               onClick={() => setShowAdvanced(false)}
               className="mt-6 w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors"
