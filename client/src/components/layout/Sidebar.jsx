@@ -6,6 +6,7 @@ import {
   Compass,
   BookOpen,
   Bookmark,
+  Briefcase, // NEW
   X,
 } from 'lucide-react';
 import logo from '../../assets/logo.png';
@@ -17,33 +18,22 @@ const navItems = [
   { icon: Compass, label: 'Role Explorer', to: '/role-explorer' },
   { icon: BookOpen, label: 'Learning Roadmap', to: '/roadmap' },
   { icon: Bookmark, label: 'Saved Plans', to: '/saved' },
+  { icon: Briefcase, label: 'Application Tracker', to: '/applications' }, // NEW
 ];
 
 export default function Sidebar({ onClose }) {
   return (
     <aside className="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col p-4 h-full">
-      {/* Logo + Brand */}
+      {/* Logo */}
       <div className="flex items-center justify-between mb-8 px-2">
-        <div className="flex items-center gap-3">
-          <img
-            src={logo}
-            alt="SkillGapAI Logo"
-            className="w-14 h-14 object-contain rounded-xl"
-          />
-          <span className="font-bold text-2xl tracking-tight text-slate-900 dark:text-slate-100">
-            SkillGap
-            <span className="bg-gradient-to-r from-blue-500 to-emerald-500 bg-clip-text text-transparent">
-              AI
-            </span>
+        <div className="flex items-center gap-2.5">
+          <img src={logo} alt="SkillGapAI Logo" className="w-10 h-10 object-contain rounded-lg" />
+          <span className="font-bold text-xl tracking-tight text-slate-900 dark:text-slate-100">
+            SkillGap<span className="bg-gradient-to-r from-blue-500 to-emerald-500 bg-clip-text text-transparent">AI</span>
           </span>
         </div>
-
         {onClose && (
-          <button
-            onClick={onClose}
-            className="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-            aria-label="Close sidebar"
-          >
+          <button onClick={onClose} className="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
             <X size={20} />
           </button>
         )}
