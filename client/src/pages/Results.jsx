@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { 
   ArrowLeft, CheckCircle2, AlertTriangle, Bookmark, BookmarkCheck, 
-  Code, Download, Plus, Target, PlayCircle
+  Code, Download, Plus, Target, PlayCircle, Briefcase, X
 } from 'lucide-react';
 import ScoreGauge from '../components/results/ScoreGauge';
 import RoadmapTimeline from '../components/results/RoadmapTimeline';
@@ -17,10 +17,13 @@ export default function Results() {
   const { toggle, findByKey } = useSavedPlans();
 
   const realData = location.state?.analysisData;
-  
-  // --- WHAT-IF SIMULATOR STATE ---
   const [simulatedSkills, setSimulatedSkills] = useState([]);
   const [activeRoadmapTab, setActiveRoadmapTab] = useState(0);
+
+  // --- NEW: Application Tracker Modal State ---
+  const [showTrackModal, setShowTrackModal] = useState(false);
+  const [trackRole, setTrackRole] = useState('');
+  const [trackCompany, setTrackCompany] = useState('');
 
   if (!realData) {
     return (
@@ -33,35 +36,49 @@ export default function Results() {
     );
   }
 
-  const baseAtsScore = realData.atsScore;
-  const baseMatchScore = realData.matchScore;
+  const atsScore = realData.atsScore;
+  const matchScore = realData.matchScore;
   const skillsFound = realData.skillsFound || [];
   
-  // Ensure 3 roles
-  let displayRecs = realData.topRecommendations || realData.top_recommendations || [{ role: realData.matchedRole, score: baseMatchScore, role_gaps: realData.skillGaps }];
+  let displayRecs = realData.topRecommendations || realData.top_recommendations || [{ role: realData.matchedRole, score: matchScore, role_gaps: realData.skillGaps }];
   const fallbackRoles = ["Full Stack Developer", "Frontend Developer", "Data Analyst"];
   let fIdx = 0;
   while (displayRecs.length < 3) {
     let r = fallbackRoles[fIdx % fallbackRoles.length];
-    if (!displayRecs.some(x => x.role === r)) displayRecs.push({ role: r, score: Math.max(10, baseMatchScore - (displayRecs.length * 10)), role_gaps: ["General Skills"], roadmap: [] });
+    if (!displayRecs.some(x => x.role === r)) displayRecs.push({ role: r, score: Math.max(10, matchScore - (displayRecs.length * 10)), role_gaps: ["General Skills"], roadmap: [] });
     fIdx++;
   }
 
-  // Get gaps for the currently selected role tab
   const activeRoleGaps = displayRecs[activeRoadmapTab]?.role_gaps || realData.skillGaps || [];
-
-  // --- SIMULATOR CALCULATIONS ---
-  // If user simulates a skill, the score goes up!
-  const simulatedBoost = simulatedSkills.length * 5; 
-  const currentAtsScore = Math.min(100, baseAtsScore + simulatedBoost);
-  const currentMatchScore = Math.min(100, baseMatchScore + simulatedBoost);
+  const currentAtsScore = Math.min(100, atsScore + (simulatedSkills.length * 3));
+  const currentMatchScore = Math.min(100, matchScore + (simulatedSkills.length * 4));
 
   const handleSimulateSkill = (skill) => {
     if (!simulatedSkills.includes(skill)) {
       setSimulatedSkills([...simulatedSkills, skill]);
-      toast.success(`Simulated learning ${skill}! ATS score increased by 5%.`);
+      toast.success(`Simulated learning ${skill}!`);
     } else {
       setSimulatedSkills(simulatedSkills.filter(s => s !== skill));
+    }
+  };
+
+  // --- NEW: Track Application Handlers ---
+  const handleTrackApplication = (role) => {
+    setTrackRole(role);
+    setTrackCompany(''); // Clear previous input
+    setShowTrackModal(true);
+  };
+
+  const submitTrackApplication = async (e) => {
+    e.preventDefault();
+    if (!trackCompany.trim()) return toast.warning('Please enter a company name');
+    
+    try {
+      await api.post('/applications', { company: trackCompany, role: trackRole });
+      toast.success(`Tracked ${trackRole} at ${trackCompany}!`);
+      setShowTrackModal(false);
+    } catch (error) {
+      toast.error('Failed to add to tracker');
     }
   };
 
@@ -86,7 +103,7 @@ export default function Results() {
   const handleToggleSave = () => {
     const result = toggle({
       id: realData._id || Date.now().toString(), key: realData._id || realData.matchedRole,
-      role: realData.matchedRole, savedAt: new Date().toISOString(), atsScore: baseAtsScore, matchScore: baseMatchScore, status: 'Completed',
+      role: realData.matchedRole, savedAt: new Date().toISOString(), atsScore, matchScore, status: 'Completed',
     });
     if (result.action === 'added') toast.success('Saved to Plans');
     else toast.info('Removed from saved plans');
@@ -120,23 +137,19 @@ export default function Results() {
 
       {/* Top Metrics (Gauges) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 relative">
-        
-        {/* Simulator Active Badge */}
         {simulatedSkills.length > 0 && (
           <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-emerald-500 text-white px-4 py-1.5 rounded-full text-sm font-bold shadow-lg z-10 animate-pulse">
-            🚀 Simulated Boost: +{simulatedBoost}%
+            🚀 Simulated Boost: +{simulatedSkills.length * 3}%
           </div>
         )}
 
         <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 shadow-sm flex flex-col items-center justify-center relative overflow-hidden transition-all duration-500">
           <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 dark:bg-blue-500/10 rounded-bl-full pointer-events-none"></div>
           <ScoreGauge value={currentAtsScore} label="ATS Compatibility" color="#3b82f6" />
-          <p className="text-sm text-center text-slate-500 dark:text-slate-400 mt-4 max-w-xs">Your resume's ability to pass automated screening systems.</p>
         </div>
         <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 shadow-sm flex flex-col items-center justify-center relative overflow-hidden transition-all duration-500">
           <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 dark:bg-emerald-500/10 rounded-bl-full pointer-events-none"></div>
           <ScoreGauge value={currentMatchScore} label="Market Match Score" color="#10b981" />
-          <p className="text-sm text-center text-slate-500 dark:text-slate-400 mt-4 max-w-xs">How closely your skills align with current industry demands.</p>
         </div>
       </div>
 
@@ -168,7 +181,7 @@ export default function Results() {
                 {rec.role}
               </h3>
               
-              <div className="mt-4">
+              <div className="mt-4 mb-4">
                 <div className="flex justify-between text-sm font-semibold mb-1">
                   <span className={activeRoadmapTab === index ? 'text-blue-100' : 'text-slate-500 dark:text-slate-400'}>Match</span>
                   <span className={activeRoadmapTab === index ? 'text-white' : 'text-slate-900 dark:text-white'}>{rec.score}%</span>
@@ -180,6 +193,18 @@ export default function Results() {
                   ></div>
                 </div>
               </div>
+
+              {/* Track Application Button */}
+              <button 
+                onClick={(e) => { e.stopPropagation(); handleTrackApplication(rec.role); }}
+                className={`w-full text-xs font-bold py-2 rounded-lg transition-colors flex items-center justify-center gap-1 ${
+                  activeRoadmapTab === index 
+                    ? 'bg-white/20 text-white hover:bg-white/30' 
+                    : 'bg-slate-100 text-slate-600 hover:bg-blue-50 hover:text-blue-700 dark:bg-slate-800 dark:text-slate-300'
+                }`}
+              >
+                <Briefcase size={12} /> Track Application
+              </button>
             </div>
           ))}
         </div>
@@ -193,7 +218,7 @@ export default function Results() {
               <AlertTriangle size={20} className="text-amber-500" /> Skill Gaps
             </h2>
             <span className="text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 px-3 py-1.5 rounded-lg animate-pulse">
-              👆 Click to simulate learning
+              👆 Click to simulate
             </span>
           </div>
           
@@ -201,26 +226,10 @@ export default function Results() {
             {activeRoleGaps.map((gap, index) => {
               const isSimulated = simulatedSkills.includes(gap);
               return (
-                <div 
-                  key={index} 
-                  onClick={() => handleSimulateSkill(gap)} 
-                  className={`flex items-center justify-between p-3.5 rounded-xl border-2 transition-all cursor-pointer ${
-                    isSimulated 
-                      ? 'bg-emerald-50 border-emerald-200 dark:bg-emerald-900/20 dark:border-emerald-800' 
-                      : 'bg-white border-slate-100 dark:bg-slate-800 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md'
-                  }`}
-                >
+                <div key={index} onClick={() => handleSimulateSkill(gap)} className={`flex items-center justify-between p-3.5 rounded-xl border-2 transition-all cursor-pointer ${isSimulated ? 'bg-emerald-50 border-emerald-200 dark:bg-emerald-900/20 dark:border-emerald-800' : 'bg-white border-slate-100 dark:bg-slate-800 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md'}`}>
                   <div className="flex items-center gap-3">
-                    {isSimulated ? (
-                      <CheckCircle2 size={18} className="text-emerald-500" />
-                    ) : (
-                      <div className="w-5 h-5 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center">
-                        <Plus size={12} className="text-slate-400" />
-                      </div>
-                    )}
-                    <span className={`text-sm font-semibold ${isSimulated ? 'text-emerald-700 dark:text-emerald-400 line-through' : 'text-slate-700 dark:text-slate-200'}`}>
-                      {gap}
-                    </span>
+                    {isSimulated ? <CheckCircle2 size={18} className="text-emerald-500" /> : <div className="w-5 h-5 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center"><Plus size={12} className="text-slate-400" /></div>}
+                    <span className={`text-sm font-semibold ${isSimulated ? 'text-emerald-700 dark:text-emerald-400 line-through' : 'text-slate-700 dark:text-slate-200'}`}>{gap}</span>
                   </div>
                 </div>
               )
@@ -281,6 +290,49 @@ export default function Results() {
           )}
         </div>
       </div>
+
+      {/* Track Application Modal */}
+      {showTrackModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 w-full max-w-md shadow-xl border border-slate-200 dark:border-slate-800">
+            <div className="flex justify-between items-center mb-2">
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white">Track Application</h3>
+              <button onClick={() => setShowTrackModal(false)} className="text-slate-400 hover:text-slate-600"><X size={20} /></button>
+            </div>
+            <p className="text-sm text-slate-500 mb-6">
+              You are tracking the role: <strong className="text-blue-600">{trackRole}</strong>
+            </p>
+            
+            <form onSubmit={submitTrackApplication}>
+              <label className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-2 block">Company Name</label>
+              <input 
+                type="text" 
+                value={trackCompany} 
+                onChange={(e) => setTrackCompany(e.target.value)}
+                placeholder="e.g. Juspay"
+                className="w-full p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 mb-6 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                autoFocus
+              />
+              
+              <div className="flex gap-3">
+                <button 
+                  type="button" 
+                  onClick={() => setShowTrackModal(false)} 
+                  className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg transition-colors"
+                >
+                  Cancel
+                </button>
+                <button 
+                  type="submit" 
+                  className="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors"
+                >
+                  Save Application
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

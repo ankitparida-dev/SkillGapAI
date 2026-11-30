@@ -13,6 +13,7 @@ const authRoutes = require('./routes/auth');
 const analyzeRoutes = require('./routes/analyze');
 const rolesRoutes = require('./routes/roles');
 const pdfRoutes = require('./routes/pdf');
+const applicationRoutes = require('./routes/applications'); // NEW
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -32,7 +33,6 @@ app.use(express.json());
 
 // --- ROUTES ---
 
-// Basic Health Check
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     status: 'success',
@@ -41,13 +41,11 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Public Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/roles', rolesRoutes);
-
-// Protected Routes (verifyToken is applied inside their respective route files)
 app.use('/api/analyze', analyzeRoutes);
 app.use('/api/pdf', pdfRoutes);
+app.use('/api/applications', applicationRoutes); // NEW
 
 // Start the server
 app.listen(PORT, () => {

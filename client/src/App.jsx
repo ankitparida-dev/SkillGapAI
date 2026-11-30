@@ -4,7 +4,7 @@ import { Routes, Route } from 'react-router-dom';
 // Layout
 import Sidebar from './components/layout/Sidebar';
 import Navbar from './components/layout/Navbar';
-import Footer from './components/layout/Footer'; // NEW: Import Footer
+import Footer from './components/layout/Footer';
 import ProtectedRoute from './components/auth/ProtectedRoute';
 
 // Pages
@@ -17,28 +17,25 @@ import Results from './pages/Results';
 import Login from './pages/Login';
 import NotFound from './pages/NotFound';
 import Profile from './pages/Profile';
+import ApplicationTracker from './pages/ApplicationTracker'; // NEW
 
 export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
     <Routes>
-      {/* Public */}
       <Route path="/login" element={<Login />} />
 
-      {/* Protected shell */}
       <Route
         path="*"
         element={
           <ProtectedRoute>
             <div className="flex h-screen bg-slate-50 dark:bg-slate-950 font-sans">
               
-              {/* Desktop Sidebar */}
               <div className="hidden lg:flex shrink-0">
                 <Sidebar />
               </div>
 
-              {/* Mobile Sidebar Overlay */}
               {sidebarOpen && (
                 <div
                   onClick={() => setSidebarOpen(false)}
@@ -54,16 +51,10 @@ export default function App() {
                 <Sidebar onClose={() => setSidebarOpen(false)} />
               </div>
 
-              {/* Main Content Area */}
               <main className="flex-1 flex flex-col overflow-hidden">
-                
-                {/* Navbar */}
                 <Navbar onMenuClick={() => setSidebarOpen(true)} />
 
-                {/* Scrollable Page Content + Footer */}
                 <div className="flex-1 overflow-auto flex flex-col">
-                  
-                  {/* Actual Page Routes */}
                   <div className="flex-1 p-4 sm:p-6 lg:p-8">
                     <div className="max-w-7xl mx-auto">
                       <Routes>
@@ -74,14 +65,12 @@ export default function App() {
                         <Route path="/saved" element={<SavedPlans />} />
                         <Route path="/results" element={<Results />} />
                         <Route path="/profile" element={<Profile />} />
+                        <Route path="/applications" element={<ApplicationTracker />} /> {/* NEW */}
                         <Route path="*" element={<NotFound />} />
                       </Routes>
                     </div>
                   </div>
-
-                  {/* Footer (Sits at the bottom) */}
                   <Footer />
-                  
                 </div>
               </main>
             </div>
