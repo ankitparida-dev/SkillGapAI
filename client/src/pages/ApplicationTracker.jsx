@@ -10,7 +10,7 @@ export default function ApplicationTracker() {
   const [apps, setApps] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
-  const [newApp, setNewApp] = useState({ company: '', role: '', interviewRound: 'None' });
+  const [newApp, setNewApp] = useState({ company: '', role: '' });
   const toast = useToast();
 
   const fetchApps = async () => {
@@ -29,11 +29,14 @@ export default function ApplicationTracker() {
   const handleAdd = async (e) => {
     e.preventDefault();
     try {
-      const res = await api.post('/applications', newApp);
+      // Force status to 'Applied' for new applications
+      const payload = { ...newApp, status: 'Applied' };
+      const res = await api.post('/applications', payload);
+      
       setApps([res.data, ...apps]);
       setShowModal(false);
-      setNewApp({ company: '', role: '', interviewRound: 'None' });
-      toast.success('Application added!');
+      setNewApp({ company: '', role: '' });
+      toast.success('Application added to Applied!');
     } catch (error) {
       toast.error('Failed to add application');
     }
@@ -47,12 +50,12 @@ export default function ApplicationTracker() {
       );
       setApps(updatedApps);
 
-      // Find the app to send the full updated data
       const targetApp = updatedApps.find(a => a._id === id);
       
       await api.patch(`/applications/${id}`, { 
         status: targetApp.status, 
-        interviewRound: targetApp.interviewRound 
+        interviewRound: targetApp.interviewRound || 'None',
+        rejectionRound: targetApp.rejectionRound || 'None'
       });
       
       toast.success(`Updated successfully`);
@@ -130,7 +133,7 @@ export default function ApplicationTracker() {
                       </select>
                     </div>
 
-                    {/* Interview Round Dropdown (Only show if Interviewing) */}
+                    {/* Interview Round Dropdown */}
                     {app.status === 'Interviewing' && (
                       <div>
                         <label className="text-[10px] uppercase font-bold text-slate-400 mb-1 block">Current Round</label>
@@ -138,6 +141,20 @@ export default function ApplicationTracker() {
                           value={app.interviewRound || 'None'}
                           onChange={(e) => handleUpdate(app._id, 'interviewRound', e.target.value)}
                           className="w-full text-xs font-semibold p-2 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 cursor-pointer"
+                        >
+                          {ROUNDS.map(r => <option key={r} value={r}>{r}</option>)}
+                        </select>
+                      </div>
+                    )}
+
+                    {/* Rejection Round Dropdown */}
+                    {app.status === 'Rejected' && (
+                      <div>
+                        <label className="text-[10px] uppercase font-bold text-red-400 mb-1 block">Rejected At</label>
+                        <select 
+                          value={app.rejectionRound || 'None'}
+                          onChange={(e) => handleUpdate(app._id, 'rejectionRound', e.target.value)}
+                          className="w-full text-xs font-semibold p-2 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 cursor-pointer"
                         >
                           {ROUNDS.map(r => <option key={r} value={r}>{r}</option>)}
                         </select>
@@ -173,12 +190,6 @@ export default function ApplicationTracker() {
               <div>
                 <label className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-1 block">Role</label>
                 <input required value={newApp.role} onChange={e => setNewApp({...newApp, role: e.target.value})} className="w-full p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" placeholder="e.g. Frontend Engineer" />
-              </div>
-              <div>
-                <label className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-1 block">Initial Status</label>
-                <select value={newApp.status || 'Applied'} onChange={e => setNewApp({...newApp, status: e.target.value})} className="w-full p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-semibold">
-                  {COLUMNS.map(c => <option key={c} value={c}>{c}</option>)}
-                </select>
               </div>
               <button type="submit" className="w-full py-3 bg-blue-600 text-white font-bold rounded-xl mt-2 hover:bg-blue-700">Save Application</button>
             </form>
