@@ -9,11 +9,9 @@ const applicationSchema = new mongoose.Schema({
     enum: ['Applied', 'Interviewing', 'Offer', 'Rejected'], 
     default: 'Applied' 
   },
-  // 👇 NEW: Track the specific interview round
-  interviewRound: { 
-    type: String, 
-    default: 'None' // e.g., "Round 1", "Round 2", "HR Round"
-  },
+  interviewRound: { type: String, default: 'None' },
+  // 👇 NEW: Track which round they were rejected in
+  rejectionRound: { type: String, default: 'None' }, 
   dateApplied: { type: Date, default: Date.now },
   notes: { type: String }
 }, { timestamps: true });

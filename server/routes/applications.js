@@ -31,12 +31,13 @@ router.post('/', verifyToken, async (req, res) => {
 });
 
 // PATCH update status/round
+// PATCH update status/round
 router.patch('/:id', verifyToken, async (req, res) => {
   try {
-    const { status, interviewRound } = req.body;
+    const { status, interviewRound, rejectionRound } = req.body;
     const updated = await Application.findOneAndUpdate(
       { _id: req.params.id, userId: req.user.userId },
-      { status, interviewRound }, // Update both
+      { status, interviewRound, rejectionRound }, // Update all three
       { new: true }
     );
     if (!updated) return res.status(404).json({ error: 'Application not found' });
@@ -45,7 +46,6 @@ router.patch('/:id', verifyToken, async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 });
-
 // DELETE application
 router.delete('/:id', verifyToken, async (req, res) => {
   try {
