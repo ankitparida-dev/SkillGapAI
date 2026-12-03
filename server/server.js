@@ -1,7 +1,3 @@
-// 1. Force Google DNS to fix MongoDB Atlas connection issues on Windows
-const dns = require('node:dns');
-dns.setServers(['8.8.8.8', '8.8.4.4']);
-
 const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
@@ -13,7 +9,7 @@ const authRoutes = require('./routes/auth');
 const analyzeRoutes = require('./routes/analyze');
 const rolesRoutes = require('./routes/roles');
 const pdfRoutes = require('./routes/pdf');
-const applicationRoutes = require('./routes/applications'); // NEW
+const applicationRoutes = require('./routes/applications');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -27,7 +23,12 @@ mongoose.connect(process.env.MONGO_URI)
   });
 
 // --- MIDDLEWARE ---
-app.use(cors());
+// 🚨 UPDATE: Use the CLIENT_URL environment variable for CORS
+app.use(cors({
+  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  credentials: true
+}));
+
 app.use(morgan('dev'));
 app.use(express.json());
 
@@ -45,9 +46,9 @@ app.use('/api/auth', authRoutes);
 app.use('/api/roles', rolesRoutes);
 app.use('/api/analyze', analyzeRoutes);
 app.use('/api/pdf', pdfRoutes);
-app.use('/api/applications', applicationRoutes); // NEW
+app.use('/api/applications', applicationRoutes);
 
 // Start the server
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
+  console.log(`🚀 Server running on port ${PORT}`);
 });
