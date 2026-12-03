@@ -1,4 +1,4 @@
-FROM node:18-slim
+FROM node:20-slim
 
 # Install Python, pip, and build tools
 RUN apt-get update && apt-get install -y \
