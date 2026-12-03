@@ -1,8 +1,13 @@
-# Use Node.js base image
-FROM node:18-alpine
+# Use a Debian-based Node.js image instead of Alpine
+FROM node:18-slim
 
-# Install Python 3, pip, and build tools (needed for some Python packages)
-RUN apk add --no-cache python3 py3-pip make g++
+# Install Python 3, pip, and build tools
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    python3-dev \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
 
 # Set working directory
 WORKDIR /app
@@ -18,7 +23,7 @@ COPY server ./server
 COPY ml_engine ./ml_engine
 
 # 4. Install Python dependencies
-RUN pip3 install --no-cache-dir -r ml_engine/requirements.txt --break-system-packages
+RUN pip3 install --no-cache-dir -r ml_engine/requirements.txt
 
 # Set working directory to server for the CMD
 WORKDIR /app/server
