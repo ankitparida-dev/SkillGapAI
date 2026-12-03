@@ -1,3 +1,9 @@
+// 🚨 FIX: Only run this on your local Windows machine, not on Render/Linux
+if (process.env.NODE_ENV !== 'production') {
+  const dns = require('node:dns');
+  dns.setServers(['8.8.8.8', '8.8.4.4']);
+}
+
 const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
@@ -23,7 +29,6 @@ mongoose.connect(process.env.MONGO_URI)
   });
 
 // --- MIDDLEWARE ---
-// 🚨 UPDATE: Use the CLIENT_URL environment variable for CORS
 app.use(cors({
   origin: process.env.CLIENT_URL || 'http://localhost:5173',
   credentials: true
