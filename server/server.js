@@ -25,12 +25,24 @@ mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('✅ Connected to MongoDB Atlas'))
   .catch((err) => {
     console.error('❌ MongoDB Connection Error:', err.message);
-    process.exit(1); 
+    process.exit(1);
   });
 
 // --- MIDDLEWARE ---
+// Supports comma-separated URLs in CLIENT_URL (e.g. "http://localhost:5173,https://your-app.vercel.app")
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: (origin, callback) => {
+    // Allow requests with no origin (like curl, Postman, or Render health checks)
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS policy blocked origin: ${origin}`));
+  },
   credentials: true
 }));
 
@@ -38,6 +50,13 @@ app.use(morgan('dev'));
 app.use(express.json());
 
 // --- ROUTES ---
+app.get('/', (req, res) => {
+  res.status(200).json({
+    status: 'success',
+    service: 'SkillGapAI Backend API',
+    health: '/api/health'
+  });
+});
 
 app.get('/api/health', (req, res) => {
   res.status(200).json({
@@ -52,6 +71,14 @@ app.use('/api/roles', rolesRoutes);
 app.use('/api/analyze', analyzeRoutes);
 app.use('/api/pdf', pdfRoutes);
 app.use('/api/applications', applicationRoutes);
+
+// --- 404 FALLBACK (Must stay after all valid routes) ---
+app.use((req, res) => {
+  res.status(404).json({
+    status: 'error',
+    message: `Route ${req.method} ${req.originalUrl} not found`
+  });
+});
 
 // Start the server
 app.listen(PORT, () => {
