@@ -1,34 +1,30 @@
-# Use a Debian-based Node.js image instead of Alpine
 FROM node:18-slim
 
-# Install Python 3, pip, and build tools
+# Install Python, pip, and build tools
 RUN apt-get update && apt-get install -y \
     python3 \
     python3-pip \
+    python3-venv \
     python3-dev \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-# Set working directory
 WORKDIR /app
 
-# 1. Copy the server package.json and install Node dependencies
+# 1. Copy server files and install Node dependencies
 COPY server/package*.json ./server/
 RUN cd server && npm install
 
-# 2. Copy the entire server folder
+# 2. Copy the server and ml_engine folders
 COPY server ./server
-
-# 3. Copy the entire ml_engine folder (including your .pkl models and data)
 COPY ml_engine ./ml_engine
 
-# 4. Install Python dependencies
-RUN pip3 install --no-cache-dir -r ml_engine/requirements.txt
+# 3. Create a virtual environment and install Python packages inside it
+RUN python3 -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+RUN pip install --no-cache-dir -r ml_engine/requirements.txt
 
-# Set working directory to server for the CMD
 WORKDIR /app/server
-
-# Expose port
 EXPOSE 10000
 
 # Start the Node server
