@@ -18,7 +18,7 @@ router.post('/register', async (req, res) => {
       return res.status(400).json({ error: 'User already exists' });
     }
 
-    // Save password as plain text for the demo
+    // Create user (default role is 'user' from the Mongoose schema)
     const newUser = await User.create({ name, email, password });
 
     res.status(201).json({
@@ -40,7 +40,6 @@ router.post('/login', async (req, res) => {
 
     const user = await User.findOne({ email });
     
-    // Check if user exists AND password matches exactly
     if (!user || user.password !== password) {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
@@ -50,7 +49,13 @@ router.post('/login', async (req, res) => {
     res.status(200).json({
       message: 'Login successful',
       token: token,
-      user: { id: user._id, name: user.name, email: user.email }
+      // 🚨 CRITICAL: Must send the role to the frontend for the Admin Panel
+      user: { 
+        id: user._id, 
+        name: user.name, 
+        email: user.email, 
+        role: user.role // <-- This allows the sidebar to show the Admin tab
+      } 
     });
 
   } catch (error) {
@@ -74,13 +79,11 @@ router.post('/forgot-password', async (req, res) => {
     
     user.resetPasswordToken = resetToken;
     user.resetPasswordExpires = Date.now() + 3600000; // 1 hour
-    
     await user.save();
 
-    // Return token directly for the demo
     res.status(200).json({ 
-      message: 'Reset token generated successfully', 
-      resetToken: resetToken 
+      message: 'Reset token generated', 
+      resetToken: resetToken
     });
 
   } catch (error) {
@@ -101,16 +104,15 @@ router.post('/reset-password', async (req, res) => {
     });
 
     if (!user) {
-      return res.status(400).json({ error: 'Password reset token is invalid or has expired' });
+      return res.status(400).json({ error: 'Invalid or expired token' });
     }
 
-    // Update password as plain text
-    user.password = newPassword; 
+    user.password = newPassword;
     user.resetPasswordToken = undefined;
     user.resetPasswordExpires = undefined;
     await user.save();
 
-    res.status(200).json({ message: 'Password has been reset successfully' });
+    res.status(200).json({ message: 'Password reset successful' });
 
   } catch (error) {
     res.status(500).json({ error: error.message });

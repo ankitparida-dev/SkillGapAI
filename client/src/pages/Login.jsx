@@ -22,7 +22,7 @@ export default function Login() {
   const [newPassword, setNewPassword] = useState('');
   
   // Forgot password state
-  const [resetStep, setResetStep] = useState(1); // 1 = enter email, 2 = enter new password
+  const [resetStep, setResetStep] = useState(1);
   const [resetToken, setResetToken] = useState('');
   
   const [loading, setLoading] = useState(false);
@@ -49,7 +49,10 @@ export default function Login() {
       } else {
         const response = await api.post('/auth/login', { email, password });
         localStorage.setItem('token', response.data.token);
+        
+        // 🚨 CRITICAL: Pass the ENTIRE user object (including role)
         login(response.data.user);
+        
         toast.success(`Welcome back, ${response.data.user.name.split(' ')[0]}!`);
         navigate(redirectTo, { replace: true });
       }
@@ -67,7 +70,6 @@ export default function Login() {
     setLoading(true);
     try {
       const res = await api.post('/auth/forgot-password', { email });
-      // For demo, we auto-fill the token from the response
       setResetToken(res.data.resetToken);
       toast.success('Reset token generated!');
       setResetStep(2);

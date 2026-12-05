@@ -16,6 +16,7 @@ const analyzeRoutes = require('./routes/analyze');
 const rolesRoutes = require('./routes/roles');
 const pdfRoutes = require('./routes/pdf');
 const applicationRoutes = require('./routes/applications');
+const adminRoutes = require('./routes/admin'); // 🚨 NEW: Admin Routes
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -29,7 +30,6 @@ mongoose.connect(process.env.MONGO_URI)
   });
 
 // --- MIDDLEWARE ---
-// Supports comma-separated URLs in CLIENT_URL (e.g. "http://localhost:5173,https://your-app.vercel.app")
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
   .map((origin) => origin.trim())
@@ -37,7 +37,6 @@ const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
 
 app.use(cors({
   origin: (origin, callback) => {
-    // Allow requests with no origin (like curl, Postman, or Render health checks)
     if (!origin || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
@@ -71,8 +70,9 @@ app.use('/api/roles', rolesRoutes);
 app.use('/api/analyze', analyzeRoutes);
 app.use('/api/pdf', pdfRoutes);
 app.use('/api/applications', applicationRoutes);
+app.use('/api/admin', adminRoutes); // 🚨 NEW: Connect Admin Routes
 
-// --- 404 FALLBACK (Must stay after all valid routes) ---
+// --- 404 FALLBACK ---
 app.use((req, res) => {
   res.status(404).json({
     status: 'error',
