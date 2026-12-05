@@ -1,23 +1,31 @@
 const jwt = require('jsonwebtoken');
-const JWT_SECRET = "skillgap_super_secret_key";
+
+const JWT_SECRET = process.env.JWT_SECRET || 'skillgap_super_secret_key';
 
 const verifyToken = (req, res, next) => {
-  // Look for the token in the headers
   const authHeader = req.header('Authorization');
 
   if (!authHeader) {
     return res.status(401).json({ error: 'Access denied. No token provided.' });
   }
 
-  // Token usually comes as "Bearer eyJhbGciOi..."
-  const token = authHeader.split(' ')[1];
+  // Expects "Bearer <token>"
+  const parts = authHeader.trim().split(/\s+/);
+  const token = parts.length === 2 && parts[0] === 'Bearer' ? parts[1] : null;
+
+  if (!token) {
+    return res.status(401).json({ error: 'Access denied. Malformed token.' });
+  }
 
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
-    req.user = decoded; // Attach user ID to the request
-    next(); // Let them pass to the route
+    // Attach decoded payload (e.g. { userId, role, iat, exp })
+    req.user = decoded;
+    return next();
   } catch (error) {
-    res.status(400).json({ error: 'Invalid token' });
+    const message =
+      error.name === 'TokenExpiredError' ? 'Token has expired' : 'Invalid token';
+    return res.status(401).json({ error: message });
   }
 };
 
