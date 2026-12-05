@@ -4,7 +4,7 @@ const userSchema = new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
-  // 👇 NEW FIELDS FOR FORGOT PASSWORD
+  role: { type: String, enum: ['user', 'admin'], default: 'user' }, // 👈 NEW
   resetPasswordToken: { type: String },
   resetPasswordExpires: { type: Date }
 }, { timestamps: true });

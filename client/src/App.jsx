@@ -17,7 +17,8 @@ import Results from './pages/Results';
 import Login from './pages/Login';
 import NotFound from './pages/NotFound';
 import Profile from './pages/Profile';
-import ApplicationTracker from './pages/ApplicationTracker'; // NEW
+import ApplicationTracker from './pages/ApplicationTracker';
+import AdminDashboard from './pages/AdminDashboard'; // 🚨 NEW: Admin Dashboard
 
 export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -65,7 +66,8 @@ export default function App() {
                         <Route path="/saved" element={<SavedPlans />} />
                         <Route path="/results" element={<Results />} />
                         <Route path="/profile" element={<Profile />} />
-                        <Route path="/applications" element={<ApplicationTracker />} /> {/* NEW */}
+                        <Route path="/applications" element={<ApplicationTracker />} />
+                        <Route path="/admin" element={<AdminDashboard />} /> {/* 🚨 NEW */}
                         <Route path="*" element={<NotFound />} />
                       </Routes>
                     </div>

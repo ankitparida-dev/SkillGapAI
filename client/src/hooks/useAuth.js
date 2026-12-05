@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 
 const STORAGE_KEY = 'auth-user';
 
-// Simulated default user (used by "Continue as Alex Carter")
 export const DEFAULT_USER = {
   name: 'Alex Carter',
   email: 'alex@skillgapai.com',
   initials: 'AC',
+  role: 'admin', // 👈 Added this just in case you use the quick login
 };
 
 export default function useAuth() {
@@ -28,7 +28,6 @@ export default function useAuth() {
   }, [user]);
 
   const login = (payload) => {
-    // Accept either a full user object or { email, name }
     const initials =
       payload.initials ||
       (payload.name || payload.email || 'U')
@@ -39,8 +38,10 @@ export default function useAuth() {
         .join('');
 
     const nextUser = {
+      id: payload.id || payload._id,  // 👈 Save ID
       name: payload.name || payload.email.split('@')[0],
       email: payload.email,
+      role: payload.role || 'user',   // 🚨 THE FIX: Save the role!
       initials,
     };
     setUser(nextUser);

@@ -6,22 +6,32 @@ import {
   Compass,
   BookOpen,
   Bookmark,
-  Briefcase, // NEW
+  Briefcase,
+  Shield, // 🚨 NEW: Admin Icon
   X,
 } from 'lucide-react';
 import logo from '../../assets/logo.png';
 import SidebarPromoCard from './SidebarPromoCard';
-
-const navItems = [
-  { icon: HomeIcon, label: 'Home', to: '/' },
-  { icon: FileText, label: 'Resume Analysis', to: '/resume-analysis' },
-  { icon: Compass, label: 'Role Explorer', to: '/role-explorer' },
-  { icon: BookOpen, label: 'Learning Roadmap', to: '/roadmap' },
-  { icon: Bookmark, label: 'Saved Plans', to: '/saved' },
-  { icon: Briefcase, label: 'Application Tracker', to: '/applications' }, // NEW
-];
+import useAuth from '../../hooks/useAuth'; // 🚨 NEW: Import Auth Hook
 
 export default function Sidebar({ onClose }) {
+  const { user } = useAuth(); // Get the logged-in user
+
+  // Build the nav items array
+  const navItems = [
+    { icon: HomeIcon, label: 'Home', to: '/' },
+    { icon: FileText, label: 'Resume Analysis', to: '/resume-analysis' },
+    { icon: Compass, label: 'Role Explorer', to: '/role-explorer' },
+    { icon: BookOpen, label: 'Learning Roadmap', to: '/roadmap' },
+    { icon: Bookmark, label: 'Saved Plans', to: '/saved' },
+    { icon: Briefcase, label: 'Application Tracker', to: '/applications' },
+  ];
+
+  // 🚨 NEW: Conditionally add the Admin link if the user is an admin
+  if (user && user.role === 'admin') {
+    navItems.push({ icon: Shield, label: 'Admin Panel', to: '/admin' });
+  }
+
   return (
     <aside className="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col p-4 h-full">
       {/* Logo */}
