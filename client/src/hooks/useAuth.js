@@ -1,36 +1,28 @@
-import { useEffect, useState } from 'react';
+import { createContext, createElement, useContext, useState } from 'react';
 
 const STORAGE_KEY = 'auth-user';
+const AuthContext = createContext(null);
 
-export const DEFAULT_USER = {
-  name: 'Alex Carter',
-  email: 'alex@skillgapai.com',
-  initials: 'AC',
-  role: 'admin', // 👈 Added this just in case you use the quick login
-};
+function getStoredUser() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
 
-export default function useAuth() {
+export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch {
-      return null;
-    }
+    return getStoredUser();
   });
 
-  useEffect(() => {
-    if (user) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-    } else {
-      localStorage.removeItem(STORAGE_KEY);
-    }
-  }, [user]);
-
   const login = (payload) => {
+    const email = payload.email || '';
+    const name = payload.name || email.split('@')[0] || 'User';
     const initials =
       payload.initials ||
-      (payload.name || payload.email || 'U')
+      (name || email || 'U')
         .split(' ')
         .filter(Boolean)
         .slice(0, 2)
@@ -38,19 +30,36 @@ export default function useAuth() {
         .join('');
 
     const nextUser = {
-      id: payload.id || payload._id,  // 👈 Save ID
-      name: payload.name || payload.email.split('@')[0],
-      email: payload.email,
-      role: payload.role || 'user',   // 🚨 THE FIX: Save the role!
+      id: payload.id || payload._id,
+      name,
+      email,
+      role: payload.role === 'admin' ? 'admin' : 'user',
       initials,
     };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(nextUser));
     setUser(nextUser);
     return nextUser;
   };
 
-  const logout = () => setUser(null);
+  const logout = () => {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem('token');
+    setUser(null);
+  };
 
   const isAuthenticated = Boolean(user);
 
-  return { user, login, logout, isAuthenticated };
+  return createElement(
+    AuthContext.Provider,
+    { value: { user, login, logout, isAuthenticated } },
+    children
+  );
+}
+
+export default function useAuth() {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
 }

@@ -67,7 +67,14 @@ export default function App() {
                         <Route path="/results" element={<Results />} />
                         <Route path="/profile" element={<Profile />} />
                         <Route path="/applications" element={<ApplicationTracker />} />
-                        <Route path="/admin" element={<AdminDashboard />} /> {/* 🚨 NEW */}
+                        <Route
+                          path="/admin"
+                          element={
+                            <ProtectedRoute allowedRoles={['admin']}>
+                              <AdminDashboard />
+                            </ProtectedRoute>
+                          }
+                        />
                         <Route path="*" element={<NotFound />} />
                       </Routes>
                     </div>
