@@ -8,6 +8,7 @@ const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
 const mongoose = require('mongoose');
+const logger = require('./utils/logger'); // 🚨 Import Winston
 require('dotenv').config();
 
 // Import Routes
@@ -16,16 +17,17 @@ const analyzeRoutes = require('./routes/analyze');
 const rolesRoutes = require('./routes/roles');
 const pdfRoutes = require('./routes/pdf');
 const applicationRoutes = require('./routes/applications');
-const adminRoutes = require('./routes/admin'); // 🚨 NEW: Admin Routes
+const adminRoutes = require('./routes/admin');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
 // --- DATABASE CONNECTION ---
+logger.info('Connecting to MongoDB Atlas...');
 mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log('✅ Connected to MongoDB Atlas'))
+  .then(() => logger.info('✅ Connected to MongoDB Atlas'))
   .catch((err) => {
-    console.error('❌ MongoDB Connection Error:', err.message);
+    logger.error('❌ MongoDB Connection Error:', err);
     process.exit(1);
   });
 
@@ -45,8 +47,10 @@ app.use(cors({
   credentials: true
 }));
 
-app.use(morgan('dev'));
 app.use(express.json());
+
+// 🚨 MORGAN INTEGRATION: Log HTTP requests via Winston
+app.use(morgan('dev', { stream: logger.stream }));
 
 // --- ROUTES ---
 app.get('/', (req, res) => {
@@ -70,10 +74,11 @@ app.use('/api/roles', rolesRoutes);
 app.use('/api/analyze', analyzeRoutes);
 app.use('/api/pdf', pdfRoutes);
 app.use('/api/applications', applicationRoutes);
-app.use('/api/admin', adminRoutes); // 🚨 NEW: Connect Admin Routes
+app.use('/api/admin', adminRoutes);
 
 // --- 404 FALLBACK ---
 app.use((req, res) => {
+  logger.warn(`404 Not Found: ${req.method} ${req.originalUrl}`);
   res.status(404).json({
     status: 'error',
     message: `Route ${req.method} ${req.originalUrl} not found`
@@ -82,5 +87,5 @@ app.use((req, res) => {
 
 // Start the server
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
+  logger.info(`🚀 Server running on port ${PORT}`);
 });
