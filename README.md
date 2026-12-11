@@ -9,7 +9,7 @@
 
 **SkillGapAI** is a full-stack, production-grade career intelligence platform. It bridges the gap between a candidate's resume and the actual demands of the job market by utilizing a custom Machine Learning pipeline, a highly scalable Node.js backend, and a modern React frontend.
 
-🔗 **Live Demo:** [https://skillgapai.vercel.app](https://skillgapai.vercel.app) *(Replace with your actual Vercel link)*
+🔗 **Live Demo:** [https://skill-gap-ai-one.vercel.app/](https://skill-gap-ai-one.vercel.app/) 
 
 ---
 
