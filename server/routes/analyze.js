@@ -6,6 +6,7 @@ const { fetchGitHubSkills } = require('../services/githubService');
 const Analysis = require('../models/Analysis');
 const verifyToken = require('../middleware/auth');
 const fs = require('fs');
+const logger = require('../utils/logger'); // 🚨 Import Winston
 
 // POST /api/analyze
 router.post('/', verifyToken, upload.fields([
@@ -17,6 +18,7 @@ router.post('/', verifyToken, upload.fields([
     const jdFile = req.files['jdFile'] ? req.files['jdFile'][0] : null;
 
     if (!resumeFile) {
+      logger.warn('Analysis rejected: No resume file uploaded');
       return res.status(400).json({ error: 'Please upload a resume PDF' });
     }
 
@@ -26,17 +28,22 @@ router.post('/', verifyToken, upload.fields([
     const githubUsername = req.body.githubUsername || null;
     const targetRole = req.body.targetRole || ""; 
 
+    logger.info(`Starting analysis for: ${originalName} (User: ${req.user.userId})`);
+
     // Fetch GitHub Data
     let githubData = { verifiedSkills: [], stats: null };
     if (githubUsername) {
+      logger.info(`Fetching GitHub data for: ${githubUsername}`);
       const data = await fetchGitHubSkills(githubUsername);
       if (data) githubData = data;
     }
 
-    console.log(`🧠 Calling Python ML Engine...`);
+    logger.info(`Spawning Python Engine for PDF: ${originalName}`);
     
     // Call Python with 4 arguments
     const mlResult = await runMLAnalysis(pdfPath, githubData.verifiedSkills, targetRole, jdPdfPath);
+
+    logger.info(`ML Analysis complete. Top Role: ${mlResult.matched_role || 'N/A'}`);
 
     // Save to MongoDB
     const savedAnalysis = await Analysis.create({
@@ -56,15 +63,17 @@ router.post('/', verifyToken, upload.fields([
       githubStats: githubData.stats
     });
 
+    logger.info(`Analysis saved to MongoDB (ID: ${savedAnalysis._id})`);
+
     // Cleanup files
     fs.unlink(pdfPath, () => {});
     if (jdFile) fs.unlink(jdPdfPath, () => {});
+    logger.info(`Temp files cleaned up`);
 
     res.status(200).json(savedAnalysis);
 
   } catch (error) {
-    console.error('❌ Analysis Error:', error.message);
-    // Cleanup on error
+    logger.error('Analysis Error:', error);
     if (req.files) {
         if (req.files['resume']) fs.unlink(req.files['resume'][0].path, () => {});
         if (req.files['jdFile']) fs.unlink(req.files['jdFile'][0].path, () => {});
@@ -73,12 +82,14 @@ router.post('/', verifyToken, upload.fields([
   }
 });
 
-// GET history (unchanged)
+// GET history
 router.get('/history', verifyToken, async (req, res) => {
   try {
+    logger.info(`Fetching history for user: ${req.user.userId}`);
     const history = await Analysis.find({ userId: req.user.userId }).sort({ createdAt: -1 });
     res.status(200).json(history);
   } catch (error) {
+    logger.error('History Fetch Error:', error);
     res.status(500).json({ error: error.message });
   }
 });

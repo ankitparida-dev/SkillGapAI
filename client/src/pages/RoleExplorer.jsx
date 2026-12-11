@@ -5,36 +5,21 @@ import RoleFilters from '../components/roles/RoleFilters';
 import RoleCard from '../components/roles/RoleCard';
 import Skeleton from '../components/ui/Skeleton';
 
-// 🧠 Categorization Engine (Database merged into Data & AI)
 const getRoleCategory = (role) => {
   const r = role.toLowerCase();
-  
   if (r.includes('front') || r.includes('web') || r.includes('ui') || r.includes('designer')) return 'Frontend & Design';
   if (r.includes('full-stack') || r.includes('full stack')) return 'Full Stack';
-  if (r.includes('back-end') || r.includes('backend') || r.includes('devops') || r.includes('cloud') || r.includes('sysadmin') || r.includes('server')) return 'Backend & Cloud';
-  
-  // Merge Database into Data & AI
-  if (r.includes('data') || r.includes('machine learning') || r.includes('ai') || r.includes('scientist') || r.includes('database') || r.includes('dba') || r.includes('sql')) {
-    return 'Data & AI';
-  }
-  
+  if (r.includes('back-end') || r.includes('backend') || r.includes('devops') || r.includes('cloud') || r.includes('sysadmin')) return 'Backend & Cloud';
+  if (r.includes('data') || r.includes('machine learning') || r.includes('ai') || r.includes('scientist') || r.includes('database')) return 'Data & AI';
   if (r.includes('mobile') || r.includes('ios') || r.includes('android')) return 'Mobile Development';
   if (r.includes('security') || r.includes('cyber')) return 'Security';
   if (r.includes('manager') || r.includes('product') || r.includes('executive') || r.includes('advocate')) return 'Product & Management';
-  
   return 'Other Roles';
 };
 
-// Removed 'Database' from the order
 const CATEGORY_ORDER = [
-  'Frontend & Design',
-  'Full Stack',
-  'Backend & Cloud',
-  'Data & AI',
-  'Mobile Development',
-  'Security',
-  'Product & Management',
-  'Other Roles'
+  'Frontend & Design', 'Full Stack', 'Backend & Cloud', 'Data & AI', 
+  'Mobile Development', 'Security', 'Product & Management', 'Other Roles'
 ];
 
 export default function RoleExplorer() {
@@ -47,7 +32,6 @@ export default function RoleExplorer() {
     const fetchRoles = async () => {
       try {
         const response = await api.get('/roles');
-        
         const formattedRoles = response.data.map((roleName, index) => ({
           id: `role-${index}`,
           role: roleName,
@@ -57,7 +41,6 @@ export default function RoleExplorer() {
           difficulty: 'Intermediate',
           demand: 'High'
         }));
-
         setRoles(formattedRoles);
       } catch (error) {
         console.error("Failed to load roles from CSV", error);
@@ -112,7 +95,7 @@ export default function RoleExplorer() {
         </div>
         <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-2">Role Explorer</h1>
         <p className="text-slate-500 dark:text-slate-400 text-base sm:text-lg max-w-2xl">
-          Browse {roles.length} career paths categorized by domain, extracted directly from the Stack Overflow survey dataset.
+          Browse {roles.length} career paths extracted from the cleaned hybrid dataset (Stack Overflow + O*NET).
         </p>
       </div>
 
@@ -124,7 +107,7 @@ export default function RoleExplorer() {
       />
 
       <p className="text-sm text-slate-400 dark:text-slate-500 mb-8 border-b border-slate-200 dark:border-slate-800 pb-4">
-        Showing {filteredRoles.length} roles
+        Showing {filteredRoles.length} of {roles.length} roles
       </p>
 
       {filteredRoles.length > 0 ? (

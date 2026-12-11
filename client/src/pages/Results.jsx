@@ -19,8 +19,6 @@ export default function Results() {
   const realData = location.state?.analysisData;
   const [simulatedSkills, setSimulatedSkills] = useState([]);
   const [activeRoadmapTab, setActiveRoadmapTab] = useState(0);
-
-  // --- NEW: Application Tracker Modal State ---
   const [showTrackModal, setShowTrackModal] = useState(false);
   const [trackRole, setTrackRole] = useState('');
   const [trackCompany, setTrackCompany] = useState('');
@@ -40,7 +38,7 @@ export default function Results() {
   const matchScore = realData.matchScore;
   const skillsFound = realData.skillsFound || [];
   
-  let displayRecs = realData.topRecommendations || realData.top_recommendations || [{ role: realData.matchedRole, score: matchScore, role_gaps: realData.skillGaps }];
+  let displayRecs = realData.topRecommendations || realData.top_recommendations || [{ role: realData.matchedRole, score: matchScore, role_gaps: realData.skillGaps, roadmap: realData.roadmap }];
   const fallbackRoles = ["Full Stack Developer", "Frontend Developer", "Data Analyst"];
   let fIdx = 0;
   while (displayRecs.length < 3) {
@@ -62,17 +60,15 @@ export default function Results() {
     }
   };
 
-  // --- NEW: Track Application Handlers ---
   const handleTrackApplication = (role) => {
     setTrackRole(role);
-    setTrackCompany(''); // Clear previous input
+    setTrackCompany('');
     setShowTrackModal(true);
   };
 
   const submitTrackApplication = async (e) => {
     e.preventDefault();
     if (!trackCompany.trim()) return toast.warning('Please enter a company name');
-    
     try {
       await api.post('/applications', { company: trackCompany, role: trackRole });
       toast.success(`Tracked ${trackRole} at ${trackCompany}!`);
@@ -135,6 +131,22 @@ export default function Results() {
         </div>
       </div>
 
+      {/* 🚨 CUSTOM ROLE BANNER */}
+      {!realData.inDataset && realData.matched_role && (
+        <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-2xl p-4 mb-6 flex items-start gap-4">
+          <div className="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-800/50 flex items-center justify-center shrink-0">
+            <AlertTriangle size={20} className="text-amber-600 dark:text-amber-400" />
+          </div>
+          <div>
+            <h3 className="font-bold text-amber-800 dark:text-amber-200">Custom / Out-of-Catalog Role Detected</h3>
+            <p className="text-sm text-amber-700 dark:text-amber-300 mt-1">
+              "<strong>{realData.matched_role}</strong>" is not directly listed in the 182-role dataset. 
+              Skill gaps were computed from the JD skills, and <strong>{realData.closestCatalogRole}</strong> is shown as the closest catalog reference.
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Top Metrics (Gauges) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 relative">
         {simulatedSkills.length > 0 && (
@@ -194,7 +206,6 @@ export default function Results() {
                 </div>
               </div>
 
-              {/* Track Application Button */}
               <button 
                 onClick={(e) => { e.stopPropagation(); handleTrackApplication(rec.role); }}
                 className={`w-full text-xs font-bold py-2 rounded-lg transition-colors flex items-center justify-center gap-1 ${
@@ -261,7 +272,6 @@ export default function Results() {
           </div>
         </div>
         
-        {/* Tabs */}
         <div className="flex gap-2 mb-8 border-b border-slate-200 dark:border-slate-800 pb-4 overflow-x-auto">
           {displayRecs.map((rec, index) => (
             <button
@@ -278,7 +288,6 @@ export default function Results() {
           ))}
         </div>
 
-        {/* Timeline Content */}
         <div className="mt-4">
           {activeRoadmap.length > 0 ? (
             <RoadmapTimeline roadmap={activeRoadmap} />

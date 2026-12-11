@@ -2,13 +2,13 @@ import React, { useState, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { useNavigate } from 'react-router-dom';
 import { 
-  UploadCloud, Search, Settings, ArrowRight, X, FileText, Loader2, Code, Target, FileSearch 
+  UploadCloud, Search, Settings, ArrowRight, X, FileText, Loader2, Code, Target, FileSearch, Sparkles
 } from 'lucide-react';
 import Stepper from './Stepper';
 import { useToast } from '../../context/ToastContext';
 import api from '../../services/api';
 
-const MAX_FILE_SIZE = 200 * 1024 * 1024;
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
 export default function UploadCard() {
   const navigate = useNavigate();
@@ -26,7 +26,7 @@ export default function UploadCard() {
     setError('');
     if (rejectedFiles.length > 0) {
       let msg = 'Invalid file. Please upload a PDF.';
-      if (rejectedFiles[0].errors[0]?.code === 'file-too-large') msg = 'File is too large. Max 200 MB.';
+      if (rejectedFiles[0].errors[0]?.code === 'file-too-large') msg = 'File is too large. Max 10 MB.';
       if (rejectedFiles[0].errors[0]?.code === 'file-invalid-type') msg = 'Only PDF files are allowed.';
       setError(msg);
       toast.error(msg);
@@ -47,11 +47,8 @@ export default function UploadCard() {
       setError('Please upload a resume first.');
       return;
     }
-
-    // 🚨 If no JD file is uploaded, we still require a target role
     if (!jdFile && !targetRole.trim()) {
       setError('Please either upload a Job Description PDF or type a Target Role.');
-      toast.warning('Target Role is required if no JD is uploaded.');
       return;
     }
 
@@ -74,13 +71,18 @@ export default function UploadCard() {
       navigate('/results', { state: { analysisData: response.data } });
 
     } catch (err) {
-      console.error("Upload Error Details:", err.response || err);
       const msg = err.response?.data?.error || 'Failed to analyze resume.';
       setError(msg);
       toast.error(msg);
     } finally {
       setIsAnalyzing(false);
     }
+  };
+
+  // 🚨 NEW: Demo Sample Button
+  const handleLoadSample = () => {
+    setTargetRole('Full Stack Developer');
+    toast.info('Sample role loaded. Upload a resume to test.');
   };
 
   return (
@@ -110,7 +112,7 @@ export default function UploadCard() {
             <button type="button" onClick={(e) => { e.stopPropagation(); open(); }} className="bg-blue-600 hover:bg-blue-700 text-white font-medium text-base px-6 py-3 rounded-lg transition-colors">
               Choose Resume
             </button>
-            <p className="text-slate-400 dark:text-slate-500 text-sm mt-4">PDF (max. 200MB)</p>
+            <p className="text-slate-400 dark:text-slate-500 text-sm mt-4">PDF (max. 10MB)</p>
           </>
         ) : (
           <div className="flex items-center justify-between bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-3">
@@ -146,6 +148,10 @@ export default function UploadCard() {
               className="w-full pl-11 pr-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base focus:outline-none focus:ring-2 focus:ring-blue-500/30"
             />
           </div>
+          {/* Sample Button */}
+          <button onClick={handleLoadSample} className="mt-2 flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700">
+            <Sparkles size={12} /> Try Sample Role
+          </button>
         </div>
 
         <div>

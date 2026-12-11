@@ -15,10 +15,8 @@ router.get('/', (req, res) => {
     const lines = csvData.split('\n').filter(line => line.trim() !== '');
     
     const headers = lines[0].split(',').map(h => h.trim().replace(/"/g, ''));
-    
-    // Find columns
     const roleIndex = headers.indexOf('base_devtype');
-    const expIndex = headers.indexOf('experience_level'); // Read Experience
+    const expIndex = headers.indexOf('experience_level');
 
     if (roleIndex === -1) {
       return res.status(500).json({ error: 'Could not find base_devtype column' });
@@ -30,13 +28,13 @@ router.get('/', (req, res) => {
       if (columns[roleIndex]) {
         let rawRole = columns[roleIndex].replace(/"/g, '').trim();
         
-        // Clean up the role name (e.g., "Developer, full-stack" -> "Full Stack Developer")
+        // Clean up names
         if (rawRole.toLowerCase().includes('full-stack')) rawRole = 'Full Stack Developer';
         else if (rawRole.toLowerCase().includes('back-end')) rawRole = 'Backend Developer';
         else if (rawRole.toLowerCase().includes('front-end')) rawRole = 'Frontend Developer';
         else rawRole = rawRole.charAt(0).toUpperCase() + rawRole.slice(1);
 
-        // Append Experience Level to make them unique (if it exists)
+        // Append Experience Level to differentiate (e.g., "Designer (Senior)")
         let exp = '';
         if (expIndex !== -1 && columns[expIndex]) {
           exp = ` (${columns[expIndex].replace(/"/g, '').trim()})`;
