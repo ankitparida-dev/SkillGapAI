@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Code, Mail } from 'lucide-react';
+import { Code } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -42,20 +42,12 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               <li>
                 <a 
-                  href="https://github.com" 
+                  href="https://github.com/ankitparida-dev/SkillGapAI" 
                   target="_blank" 
                   rel="noreferrer" 
                   className="flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors"
                 >
-                  <Code size={16} /> GitHub
-                </a>
-              </li>
-              <li>
-                <a 
-                  href="mailto:hello@skillgapai.com" 
-                  className="flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors"
-                >
-                  <Mail size={16} /> Email Us
+                  <Code size={16} /> GitHub Repository
                 </a>
               </li>
             </ul>
