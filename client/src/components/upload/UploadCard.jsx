@@ -156,13 +156,13 @@ export default function UploadCard() {
 
         <div>
           <label className="text-base font-medium text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-1.5">
-            GitHub Username <span className="text-slate-400 font-normal">(Optional)</span>
+            GitHub Profile or Username <span className="text-slate-400 font-normal">(Optional)</span>
           </label>
           <div className="relative">
             <Code size={20} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text" value={githubUsername} onChange={(e) => setGithubUsername(e.target.value)}
-              placeholder="e.g. ankitparida-dev"
+              placeholder="https://github.com/username or username"
               className="w-full pl-11 pr-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base focus:outline-none focus:ring-2 focus:ring-blue-500/30"
             />
           </div>
