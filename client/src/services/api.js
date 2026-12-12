@@ -1,9 +1,19 @@
 import axios from 'axios';
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL || 'https://skillgapai-6pqv.onrender.com';
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
+const isLocalApiUrl = (value) => {
+  try {
+    return ['localhost', '127.0.0.1', '0.0.0.0', '::1', '[::1]'].includes(new URL(value).hostname);
+  } catch {
+    return false;
+  }
+};
 
-// const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_BASE_URL = import.meta.env.PROD
+  ? configuredApiUrl && !isLocalApiUrl(configuredApiUrl)
+    ? configuredApiUrl
+    : 'https://skillgapai-6pqv.onrender.com'
+  : configuredApiUrl || 'http://localhost:5000';
 
 // Normalize so baseURL always ends with /api without doubling it
 const normalizedBase = API_BASE_URL.replace(/\/+$/, '');
