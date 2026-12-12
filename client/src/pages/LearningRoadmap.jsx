@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
-  BookOpen, RotateCcw, Upload, Sparkles, Target, PlayCircle, Loader2 
+  BookOpen, RotateCcw, Upload, Sparkles, Target, PlayCircle, Loader2, CheckCircle2 
 } from 'lucide-react';
-import RoadmapTimeline from '../components/results/RoadmapTimeline';
-import ProgressBar from '../components/roadmap/ProgressBar';
 import { useToast } from '../context/ToastContext';
 import api from '../services/api';
+
+// 🚨 Use localStorage to remember progress per role
+const STORAGE_KEY = 'roadmap-progress-per-role';
 
 export default function LearningRoadmap() {
   const navigate = useNavigate();
@@ -15,14 +16,27 @@ export default function LearningRoadmap() {
   const [latestAnalysis, setLatestAnalysis] = useState(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState(0);
+  
+  // 🚨 State: { "Frontend Developer": [0, 2], "Data Analyst": [1] }
+  const [progressData, setProgressData] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
 
-  // Fetch the user's most recent analysis to get the Top 3 roadmaps
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progressData));
+  }, [progressData]);
+
   useEffect(() => {
     const fetchLatest = async () => {
       try {
         const res = await api.get('/analyze/history');
         if (res.data && res.data.length > 0) {
-          setLatestAnalysis(res.data[0]); // Get the most recent one
+          setLatestAnalysis(res.data[0]);
         }
       } catch (error) {
         console.error("Failed to load roadmap data", error);
@@ -57,18 +71,34 @@ export default function LearningRoadmap() {
     );
   }
 
-  // Get the Top 3 recommendations
   const topRecs = latestAnalysis.topRecommendations || [
     { role: latestAnalysis.matchedRole, roadmap: latestAnalysis.roadmap || [] }
   ];
 
-  // Ensure we have at least one roadmap to show
   const activeRole = topRecs[activeTab] || topRecs[0];
   const activeRoadmap = activeRole?.roadmap || [];
+  
+  // 🚨 Get progress for the CURRENT role only
+  const roleKey = activeRole?.role || 'default';
+  const currentCompleted = progressData[roleKey] || [];
+
+  const handleToggleWeek = (index) => {
+    setProgressData(prev => {
+      const current = prev[roleKey] || [];
+      const newCompleted = current.includes(index) 
+        ? current.filter(i => i !== index) 
+        : [...current, index];
+      return { ...prev, [roleKey]: newCompleted };
+    });
+  };
+
+  const handleReset = () => {
+    setProgressData(prev => ({ ...prev, [roleKey]: [] }));
+    toast.info(`Progress reset for ${activeRole.role}.`);
+  };
 
   return (
     <div className="max-w-6xl mx-auto pb-12">
-      
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-4">
@@ -82,13 +112,10 @@ export default function LearningRoadmap() {
         </div>
       </div>
 
-      {/* Main Content Area */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
-        {/* Left Column - Role Selector & Progress */}
+        {/* Left Column */}
         <div className="lg:col-span-1 flex flex-col gap-6">
-          
-          {/* Top 3 Roles Selector */}
           <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
               <Target size={20} className="text-blue-500" /> Select Target Role
@@ -120,45 +147,79 @@ export default function LearningRoadmap() {
             </div>
           </div>
 
-          {/* General Progress Card */}
           <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
-             <h3 className="font-bold text-slate-900 dark:text-white mb-4">Overall Progress</h3>
-             <ProgressBar completed={0} total={activeRoadmap.length} />
+             <h3 className="font-bold text-slate-900 dark:text-white mb-4">Progress for {activeRole.role}</h3>
+             
+             {/* 🚨 Progress Bar reflects CURRENT role */}
+             <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-3 mb-2">
+               <div 
+                 className="bg-blue-600 h-3 rounded-full transition-all duration-500"
+                 style={{ width: `${(currentCompleted.length / Math.max(1, activeRoadmap.length)) * 100}%` }}
+               ></div>
+             </div>
+             <p className="text-sm text-slate-500 dark:text-slate-400 text-right mb-4">
+               {currentCompleted.length} / {activeRoadmap.length} Weeks Completed
+             </p>
+
              <button 
-                onClick={() => navigate('/resume-analysis')}
-                className="mt-6 w-full py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold rounded-xl transition-colors flex items-center justify-center gap-2"
+                onClick={handleReset}
+                className="w-full py-2 bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-900/20 text-slate-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 font-bold rounded-xl transition-colors flex items-center justify-center gap-2 text-sm"
              >
-                <Upload size={18} /> New Analysis
+                <RotateCcw size={16} /> Reset Progress
              </button>
           </div>
-
         </div>
 
-        {/* Right Column - The Active Roadmap Timeline */}
+        {/* Right Column */}
         <div className="lg:col-span-2">
           <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 shadow-sm h-full">
             <div className="flex items-center justify-between mb-8 border-b border-slate-100 dark:border-slate-800 pb-6">
               <div>
                 <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{activeRole.role}</h2>
-                <p className="text-sm text-slate-500">4-Week Personalized Upskilling Plan</p>
+                <p className="text-sm text-slate-500">Click a week to mark it complete</p>
               </div>
-              <button className="flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white transition-colors">
-                <RotateCcw size={16} /> Reset
-              </button>
             </div>
 
             {activeRoadmap.length > 0 ? (
-              <RoadmapTimeline roadmap={activeRoadmap} />
+              <div className="flex flex-col gap-4">
+                {activeRoadmap.map((step, index) => {
+                  const isCompleted = currentCompleted.includes(index);
+                  return (
+                    <div 
+                      key={index} 
+                      onClick={() => handleToggleWeek(index)}
+                      className={`flex items-start gap-4 p-5 rounded-2xl border-2 cursor-pointer transition-all ${
+                        isCompleted 
+                          ? 'bg-emerald-50 border-emerald-200 dark:bg-emerald-900/20 dark:border-emerald-800' 
+                          : 'bg-white border-slate-100 dark:bg-slate-800 dark:border-slate-700 hover:border-blue-400'
+                      }`}
+                    >
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-1 ${
+                        isCompleted ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-500'
+                      }`}>
+                        {isCompleted ? <CheckCircle2 size={18} /> : <span className="text-sm font-bold">{index + 1}</span>}
+                      </div>
+                      <div>
+                        <p className={`font-bold ${isCompleted ? 'text-emerald-800 dark:text-emerald-400 line-through' : 'text-slate-800 dark:text-slate-100'}`}>
+                          Week {step.week || index + 1}: {step.topic}
+                        </p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                          {step.skill ? `Focus: ${step.skill}` : 'General Learning'}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             ) : (
               <div className="text-center py-20 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700">
                 <Sparkles size={32} className="text-slate-400 mx-auto mb-3" />
                 <p className="text-slate-500 font-medium">No specific roadmap generated for this role.</p>
-                <p className="text-sm text-slate-400 mt-1">Try uploading a resume with more skills to generate a roadmap.</p>
+                <p className="text-sm text-slate-400 mt-1">Try uploading a resume with more skills.</p>
               </div>
             )}
           </div>
         </div>
-
       </div>
     </div>
   );
