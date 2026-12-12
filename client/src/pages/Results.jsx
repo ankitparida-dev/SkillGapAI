@@ -17,6 +17,9 @@ export default function Results() {
   const { toggle, findByKey } = useSavedPlans();
 
   const realData = location.state?.analysisData;
+  const githubUsername = realData?.githubUsername;
+  const githubStats = realData?.githubStats;
+  const githubSkills = realData?.githubVerified || [];
   const [simulatedSkills, setSimulatedSkills] = useState([]);
   const [activeRoadmapTab, setActiveRoadmapTab] = useState(0);
   const [showTrackModal, setShowTrackModal] = useState(false);
@@ -164,6 +167,81 @@ export default function Results() {
           <ScoreGauge value={currentMatchScore} label="Market Match Score" color="#10b981" />
         </div>
       </div>
+
+      {githubUsername && (
+        <section className="mb-8 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+          <div className="flex items-center gap-3 mb-5">
+            <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+              <Code size={22} className="text-blue-600 dark:text-blue-400" />
+            </div>
+            <div>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white">GitHub Profile Insights</h2>
+              <a
+                href={`https://github.com/${encodeURIComponent(githubUsername)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                @{githubUsername}
+              </a>
+            </div>
+          </div>
+
+          {githubStats ? (
+            <>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
+                {[
+                  ['Public repositories', githubStats.publicRepos ?? 0],
+                  ['Followers', githubStats.followers ?? 0],
+                  ['Stars', githubStats.totalStars ?? 0],
+                ].map(([label, value]) => (
+                  <div key={label} className="rounded-xl bg-slate-50 dark:bg-slate-800 p-4">
+                    <p className="text-sm text-slate-500 dark:text-slate-400">{label}</p>
+                    <p className="text-2xl font-bold text-slate-900 dark:text-white">{value}</p>
+                  </div>
+                ))}
+              </div>
+
+              <h3 className="text-sm font-bold text-slate-700 dark:text-slate-200 mb-2">Languages detected</h3>
+              {githubSkills.length > 0 ? (
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {githubSkills.map(skill => (
+                    <span key={skill} className="rounded-lg bg-blue-50 dark:bg-blue-900/30 px-3 py-1.5 text-sm font-medium text-blue-700 dark:text-blue-300">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-sm text-slate-500 dark:text-slate-400 mb-5">No programming languages were detected in public repositories.</p>
+              )}
+
+              {githubStats.topRepos?.length > 0 && (
+                <>
+                  <h3 className="text-sm font-bold text-slate-700 dark:text-slate-200 mb-2">Top repositories</h3>
+                  <div className="space-y-2">
+                    {githubStats.topRepos.map(repo => (
+                      <a
+                        key={repo.url}
+                        href={repo.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-700 p-3 text-sm hover:border-blue-400 dark:hover:border-blue-500"
+                      >
+                        <span className="font-medium text-slate-800 dark:text-slate-100">{repo.name}</span>
+                        <span className="shrink-0 text-slate-500 dark:text-slate-400">{repo.stars} stars</span>
+                      </a>
+                    ))}
+                  </div>
+                </>
+              )}
+            </>
+          ) : (
+            <p className="text-sm text-amber-700 dark:text-amber-300">
+              GitHub profile data could not be loaded. Check that the profile link is correct and public, then try the analysis again.
+            </p>
+          )}
+        </section>
+      )}
 
       {/* Top 3 Roles UI */}
       <div className="mb-8">

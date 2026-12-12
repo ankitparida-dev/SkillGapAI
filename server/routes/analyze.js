@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const upload = require('../middleware/upload');
 const { runMLAnalysis } = require('../services/pythonBridge');
-const { fetchGitHubSkills } = require('../services/githubService');
+const { fetchGitHubSkills, normalizeGitHubUsername } = require('../services/githubService');
 const Analysis = require('../models/Analysis');
 const verifyToken = require('../middleware/auth');
 const fs = require('fs');
@@ -25,7 +25,16 @@ router.post('/', verifyToken, upload.fields([
     const pdfPath = resumeFile.path;
     const jdPdfPath = jdFile ? jdFile.path : "none";
     const originalName = resumeFile.originalname;
-    const githubUsername = req.body.githubUsername || null;
+    let githubUsername = req.body.githubUsername?.trim() || null;
+    if (githubUsername) {
+      try {
+        githubUsername = normalizeGitHubUsername(githubUsername);
+      } catch (error) {
+        if (resumeFile) fs.unlink(resumeFile.path, () => {});
+        if (jdFile) fs.unlink(jdFile.path, () => {});
+        return res.status(400).json({ error: error.message });
+      }
+    }
     const targetRole = req.body.targetRole || ""; 
 
     logger.info(`Starting analysis for: ${originalName} (User: ${req.user.userId})`);

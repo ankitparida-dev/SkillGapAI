@@ -1,14 +1,45 @@
 const axios = require('axios');
 
+const normalizeGitHubUsername = (value) => {
+  const input = value.trim();
+  let username = input;
+
+  if (input.includes('/') || /^https?:\/\//i.test(input)) {
+    let profileUrl;
+    try {
+      profileUrl = new URL(/^https?:\/\//i.test(input) ? input : `https://${input}`);
+    } catch {
+      throw new Error('Enter a valid GitHub username or profile URL.');
+    }
+
+    if (!['github.com', 'www.github.com'].includes(profileUrl.hostname)) {
+      throw new Error('Enter a GitHub profile URL, such as https://github.com/username.');
+    }
+
+    const path = profileUrl.pathname.split('/').filter(Boolean);
+    if (path.length !== 1) {
+      throw new Error('Enter a GitHub profile URL, such as https://github.com/username.');
+    }
+    username = path[0];
+  }
+
+  if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(username)) {
+    throw new Error('Enter a valid GitHub username or profile URL.');
+  }
+
+  return username;
+};
+
 const fetchGitHubSkills = async (username) => {
   if (!username) return null;
 
   try {
-    // Set up headers with your token
     const headers = {
-      'User-Agent': 'SkillGapAI',
-      'Authorization': `token ${process.env.GITHUB_TOKEN}` // <-- ADD THIS
+      'User-Agent': 'SkillGapAI'
     };
+    if (process.env.GITHUB_TOKEN) {
+      headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+    }
 
     // 1. Fetch User Profile
     const userRes = await axios.get(`https://api.github.com/users/${username}`, { headers });
@@ -48,4 +79,4 @@ const fetchGitHubSkills = async (username) => {
   }
 };
 
-module.exports = { fetchGitHubSkills };
+module.exports = { fetchGitHubSkills, normalizeGitHubUsername };
