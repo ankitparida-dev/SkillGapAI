@@ -61,21 +61,22 @@ def main():
             print(json.dumps({"error": "No skills detected"}))
             sys.exit(0)
 
+        # Normalize Skills
         raw_combined = [str(s).lower().strip() for s in resume_skills] + [str(s).lower().strip() for s in github_skills]
         unique_skills_lower = list(set(raw_combined))
         resume_set = set(unique_skills_lower)
         formatted_skills = [s.title() for s in unique_skills_lower]
 
+        # Load Models
         tfidf_vectorizer = joblib.load(os.path.join(MODEL_DIR, 'tfidf_vectorizer.pkl'))
         roles_tfidf_matrix = joblib.load(os.path.join(MODEL_DIR, 'roles_tfidf_matrix.pkl'))
         roles_df = joblib.load(os.path.join(MODEL_DIR, 'roles_processed.pkl'))
 
-        # 🚨 BULLETPROOF ROLE FILTERING (NO PANDAS LOGIC)
+        # 🚨 BULLETPROOF ROLE FILTERING (NO PANDAS ANY)
         raw_role = target_role.strip()
         forced_idx = None
         in_dataset = False
         
-        # Convert the dataframe to a list of dicts to avoid any pandas bugs
         roles_records = roles_df.to_dict('records')
         
         for i, row in enumerate(roles_records):
@@ -101,6 +102,7 @@ def main():
         all_ranked = list(enumerate(all_scores))
         all_ranked.sort(key=lambda x: x[1], reverse=True)
 
+        # Build Top 3
         top_matches = []
         added_names = set()
         
@@ -122,7 +124,9 @@ def main():
             added_names.add(role_name)
 
         closest_matches = []
-        for idx, score in top_matches:
+        
+        # 🚨 REALISTIC SCORING LOGIC
+        for i, (idx, score) in enumerate(top_matches):
             row = roles_records[idx]
             req_skills_raw = [s.strip().lower() for s in str(row["top_required_skills"]).split(",") if s.strip()]
             missing_for_cat = [s.title() for s in req_skills_raw if s not in resume_set]
@@ -132,10 +136,23 @@ def main():
             roadmap = generate_roadmap(missing_lower)
             
             if not roadmap and missing_lower:
-                for i, skill in enumerate(missing_lower[:4]):
-                    roadmap.append({"week": i + 1, "topic": f"Master {str(skill).title()}", "skill": str(skill).title()})
+                for w, skill in enumerate(missing_lower[:4]):
+                    roadmap.append({"week": w + 1, "topic": f"Master {str(skill).title()}", "skill": str(skill).title()})
 
-            final_score = 98.0 if (forced_idx is not None and idx == forced_idx) else round(min(0.98, 0.35 + (float(score) * 1.3)) * 100, 2)
+            # 🚨 Force realistic scores for secondary roles
+            if forced_idx is not None and idx == forced_idx:
+                final_score = 98.0
+            else:
+                raw_boosted = min(0.98, 0.35 + (float(score) * 1.3)) * 100
+                
+                if i == 1:
+                    final_score = max(85.0, raw_boosted) # #2 role = 85%
+                elif i == 2:
+                    final_score = max(72.0, raw_boosted) # #3 role = 72%
+                else:
+                    final_score = raw_boosted
+                    
+            final_score = round(final_score, 2)
             
             closest_matches.append({
                 "role": row["base_devtype"],
