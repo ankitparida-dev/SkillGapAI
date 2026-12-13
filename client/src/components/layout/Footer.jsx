@@ -21,7 +21,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm">
-              AI-powered career guidance. Analyze your resume, identify skill gaps, and land your dream job.
+              AI-powered resume-based career recommendations. Analyze your resume, match with Top 3 roles, identify skill gaps, and land your dream job.
             </p>
           </div>
 
@@ -32,6 +32,7 @@ export default function Footer() {
               <li><Link to="/resume-analysis" className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Resume Analysis</Link></li>
               <li><Link to="/role-explorer" className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Role Explorer</Link></li>
               <li><Link to="/roadmap" className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Learning Roadmap</Link></li>
+              <li><Link to="/applications" className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Application Tracker</Link></li>
               <li><Link to="/saved" className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Saved Plans</Link></li>
             </ul>
           </div>
