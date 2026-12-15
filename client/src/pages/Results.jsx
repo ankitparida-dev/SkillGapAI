@@ -20,6 +20,7 @@ export default function Results() {
   const githubUsername = realData?.githubUsername;
   const githubStats = realData?.githubStats;
   const githubSkills = realData?.githubVerified || [];
+  
   const [simulatedSkills, setSimulatedSkills] = useState([]);
   const [activeRoadmapTab, setActiveRoadmapTab] = useState(0);
   const [showTrackModal, setShowTrackModal] = useState(false);
@@ -41,12 +42,22 @@ export default function Results() {
   const matchScore = realData.matchScore;
   const skillsFound = realData.skillsFound || [];
   
-  let displayRecs = realData.topRecommendations || realData.top_recommendations || [{ role: realData.matchedRole, score: matchScore, role_gaps: realData.skillGaps, roadmap: realData.roadmap }];
+  let displayRecs = realData.topRecommendations || realData.top_recommendations || [
+    { role: realData.matchedRole, score: matchScore, role_gaps: realData.skillGaps, roadmap: realData.roadmap }
+  ];
+  
   const fallbackRoles = ["Full Stack Developer", "Frontend Developer", "Data Analyst"];
   let fIdx = 0;
   while (displayRecs.length < 3) {
     let r = fallbackRoles[fIdx % fallbackRoles.length];
-    if (!displayRecs.some(x => x.role === r)) displayRecs.push({ role: r, score: Math.max(10, matchScore - (displayRecs.length * 10)), role_gaps: ["General Skills"], roadmap: [] });
+    if (!displayRecs.some(x => x.role === r)) {
+      displayRecs.push({ 
+        role: r, 
+        score: Math.max(10, matchScore - (displayRecs.length * 10)), 
+        role_gaps: ["General Skills"], 
+        roadmap: [] 
+      });
+    }
     fIdx++;
   }
 
@@ -101,8 +112,13 @@ export default function Results() {
   const isSaved = Boolean(findByKey(realData._id || realData.matchedRole));
   const handleToggleSave = () => {
     const result = toggle({
-      id: realData._id || Date.now().toString(), key: realData._id || realData.matchedRole,
-      role: realData.matchedRole, savedAt: new Date().toISOString(), atsScore, matchScore, status: 'Completed',
+      id: realData._id || Date.now().toString(),
+      key: realData._id || realData.matchedRole,
+      role: realData.matchedRole,
+      savedAt: new Date().toISOString(),
+      atsScore,
+      matchScore,
+      status: 'Completed',
     });
     if (result.action === 'added') toast.success('Saved to Plans');
     else toast.info('Removed from saved plans');
@@ -134,8 +150,23 @@ export default function Results() {
         </div>
       </div>
 
+      {/* 🚨 NON-TECHNICAL ROLE BANNER */}
+      {realData.outOfDomain && (
+        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-2xl p-4 mb-6 flex items-start gap-4">
+          <div className="w-10 h-10 rounded-full bg-red-100 dark:bg-red-800/50 flex items-center justify-center shrink-0">
+            <AlertTriangle size={20} className="text-red-600 dark:text-red-400" />
+          </div>
+          <div>
+            <h3 className="font-bold text-red-800 dark:text-red-200">Non-Technical Role Detected</h3>
+            <p className="text-sm text-red-700 dark:text-red-300 mt-1">
+              "<strong>{realData.matched_role}</strong>" is a non-technical role. SkillGapAI is optimized for software engineering and data careers, so the skill-gap analysis may not be accurate for this role.
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* 🚨 CUSTOM ROLE BANNER */}
-      {!realData.inDataset && realData.matched_role && (
+      {!realData.inDataset && !realData.outOfDomain && realData.matched_role && (
         <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-2xl p-4 mb-6 flex items-start gap-4">
           <div className="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-800/50 flex items-center justify-center shrink-0">
             <AlertTriangle size={20} className="text-amber-600 dark:text-amber-400" />
@@ -168,6 +199,7 @@ export default function Results() {
         </div>
       </div>
 
+      {/* GitHub Profile */}
       {githubUsername && (
         <section className="mb-8 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
           <div className="flex items-center gap-3 mb-5">
