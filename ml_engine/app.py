@@ -12,6 +12,7 @@ warnings.filterwarnings("ignore", category=UserWarning)
 
 from modules.parser import extract_skills
 from modules.gap_analyzer import analyze_skill_gap, generate_roadmap
+from modules.dataset_expander import role_exists, add_new_role_to_dataset, is_technical_role
 
 def custom_skill_tokenizer(text):
     return [skill.strip().lower() for skill in text.split(';')]
@@ -41,6 +42,56 @@ def extract_skills_from_text(text: str, known_skills: list) -> list:
             found.add(s_clean.lower()) 
     return sorted(list(found), key=str.lower)
 
+def extract_role_from_jd(jd_text: str, roles_records: list) -> str:
+    if not jd_text:
+        return ""
+    
+    header = jd_text[:200].lower()
+    
+    for row in roles_records:
+        role_name = str(row.get('base_devtype', '')).lower().strip()
+        clean_role = re.sub(r'\b(junior|mid-level|mid|senior|sr|jr|lead|principal|intern)\b', '', role_name).strip()
+        clean_role = re.sub(r'\s+', ' ', clean_role)
+        if not clean_role:
+            continue
+        if clean_role in header:
+            return role_name
+    
+    title_keywords = [
+        ("software development engineer", "Software Development Engineer"),
+        ("software engineer", "Software Engineer"),
+        ("sde", "Software Development Engineer"),
+        ("data analyst", "Data Analyst"),
+        ("data scientist", "Data Scientist"),
+        ("machine learning", "Machine Learning Engineer"),
+        ("frontend", "Frontend Developer"),
+        ("front end", "Frontend Developer"),
+        ("backend", "Backend Developer"),
+        ("back end", "Backend Developer"),
+        ("full stack", "Full Stack Developer"),
+        ("fullstack", "Full Stack Developer"),
+        ("devops", "DevOps Engineer"),
+        ("site reliability", "Site Reliability Engineer"),
+        ("cloud engineer", "Cloud Engineer"),
+        ("security engineer", "Security Engineer"),
+        ("mobile developer", "Mobile Developer"),
+        ("ios developer", "iOS Developer"),
+        ("android developer", "Android Developer"),
+        ("product manager", "Product Manager"),
+        ("ux designer", "UX Designer"),
+        ("qa engineer", "QA Engineer"),
+    ]
+    
+    for keyword, role in title_keywords:
+        if keyword in header:
+            return role
+    
+    lines = [l.strip() for l in jd_text.split('\n') if l.strip()]
+    if lines:
+        return lines[0]
+    
+    return ""
+
 def main():
     try:
         pdf_path = sys.argv[1]
@@ -48,11 +99,17 @@ def main():
         target_role = sys.argv[3].strip() if len(sys.argv) > 3 else ""
         jd_pdf_path = sys.argv[4] if len(sys.argv) > 4 else "none"
 
-        print(f"📥 [DEBUG] Received Target Role: '{target_role}'", file=sys.stderr)
+        tfidf_vectorizer = joblib.load(os.path.join(MODEL_DIR, 'tfidf_vectorizer.pkl'))
+        roles_tfidf_matrix = joblib.load(os.path.join(MODEL_DIR, 'roles_tfidf_matrix.pkl'))
+        roles_df = joblib.load(os.path.join(MODEL_DIR, 'roles_processed.pkl'))
+        roles_records = roles_df.to_dict('records')
 
         jd_text = ""
         if jd_pdf_path != "none" and os.path.exists(jd_pdf_path):
             jd_text = extract_text_from_pdf(jd_pdf_path)
+            jd_role = extract_role_from_jd(jd_text, roles_records)
+            if not target_role and jd_role:
+                target_role = jd_role
 
         with open(pdf_path, 'rb') as f:
             resume_skills = extract_skills(f)
@@ -61,23 +118,17 @@ def main():
             print(json.dumps({"error": "No skills detected"}))
             sys.exit(0)
 
-        # Normalize Skills
         raw_combined = [str(s).lower().strip() for s in resume_skills] + [str(s).lower().strip() for s in github_skills]
         unique_skills_lower = list(set(raw_combined))
         resume_set = set(unique_skills_lower)
         formatted_skills = [s.title() for s in unique_skills_lower]
 
-        # Load Models
-        tfidf_vectorizer = joblib.load(os.path.join(MODEL_DIR, 'tfidf_vectorizer.pkl'))
-        roles_tfidf_matrix = joblib.load(os.path.join(MODEL_DIR, 'roles_tfidf_matrix.pkl'))
-        roles_df = joblib.load(os.path.join(MODEL_DIR, 'roles_processed.pkl'))
+        known_skills_list = [str(s).lower().strip() for s in roles_df['top_required_skills'].str.split(';').explode().unique() if str(s) != 'nan']
+        jd_skills = extract_skills_from_text(jd_text, known_skills_list) if jd_text else []
 
-        # 🚨 BULLETPROOF ROLE FILTERING (NO PANDAS ANY)
         raw_role = target_role.strip()
         forced_idx = None
         in_dataset = False
-        
-        roles_records = roles_df.to_dict('records')
         
         for i, row in enumerate(roles_records):
             row_role = str(row.get('base_devtype', '')).lower().strip()
@@ -85,13 +136,7 @@ def main():
                 forced_idx = i
                 in_dataset = True
                 break
-        
-        if forced_idx is not None:
-            print(f"✅ Target Role found: {roles_records[forced_idx]['base_devtype']}", file=sys.stderr)
-        else:
-            print(f"⚠️ Target Role '{raw_role}' not found. Using TF-IDF...", file=sys.stderr)
 
-        # Compute Similarity
         query_text = f"{raw_role} {jd_text}".strip()
         if query_text:
             q_vec = tfidf_vectorizer.transform([query_text])
@@ -102,7 +147,6 @@ def main():
         all_ranked = list(enumerate(all_scores))
         all_ranked.sort(key=lambda x: x[1], reverse=True)
 
-        # Build Top 3
         top_matches = []
         added_names = set()
         
@@ -110,7 +154,6 @@ def main():
             target_name = roles_records[forced_idx]['base_devtype']
             top_matches.append((forced_idx, 1.0))
             added_names.add(target_name)
-            print(f"🎯 Forced Target Role '{target_name}' to #1", file=sys.stderr)
 
         for idx, score in all_ranked:
             if len(top_matches) >= 3:
@@ -125,13 +168,39 @@ def main():
 
         closest_matches = []
         
-        # 🚨 REALISTIC SCORING LOGIC
         for i, (idx, score) in enumerate(top_matches):
             row = roles_records[idx]
-            req_skills_raw = [s.strip().lower() for s in str(row["top_required_skills"]).split(",") if s.strip()]
-            missing_for_cat = [s.title() for s in req_skills_raw if s not in resume_set]
             
-            gap = analyze_skill_gap(unique_skills_lower, req_skills_raw)
+            if jd_skills and i == 0:
+                req_skills_raw = jd_skills
+            else:
+                req_skills_raw = [s.strip().lower() for s in str(row["top_required_skills"]).split(",") if s.strip()]
+            
+            # 🚨 SPLIT combined skills like "html/css" or "html / css" into separate items
+            expanded_req_skills = []
+            for skill in req_skills_raw:
+                parts = re.split(r'\s*[/;&|]\s*', skill)
+                for part in parts:
+                    part = part.strip().lower()
+                    if part:
+                        expanded_req_skills.append(part)
+            
+            # 🚨 Check if skill is found in resume_set or as substring
+            missing_for_cat = []
+            for skill in expanded_req_skills:
+                if skill in resume_set:
+                    continue
+                if any(skill in s for s in resume_set):
+                    continue
+                missing_for_cat.append(skill.title())
+            
+            missing_for_cat = sorted(list(set(missing_for_cat)))
+            
+            total_required = len(expanded_req_skills)
+            matched_count = total_required - len(missing_for_cat)
+            skill_match_ratio = (matched_count / total_required) if total_required > 0 else 0
+            
+            gap = analyze_skill_gap(unique_skills_lower, expanded_req_skills)
             missing_lower = [skill.lower() for skill in gap["missing_skills"]]
             roadmap = generate_roadmap(missing_lower)
             
@@ -139,20 +208,27 @@ def main():
                 for w, skill in enumerate(missing_lower[:4]):
                     roadmap.append({"week": w + 1, "topic": f"Master {str(skill).title()}", "skill": str(skill).title()})
 
-            # 🚨 Force realistic scores for secondary roles
-            if forced_idx is not None and idx == forced_idx:
-                final_score = 98.0
-            else:
-                raw_boosted = min(0.98, 0.35 + (float(score) * 1.3)) * 100
-                
-                if i == 1:
-                    final_score = max(85.0, raw_boosted) # #2 role = 85%
-                elif i == 2:
-                    final_score = max(72.0, raw_boosted) # #3 role = 72%
+            # 🚨 SCORING LOGIC
+            tfidf_score = min(0.98, 0.35 + (float(score) * 1.3)) * 100
+            
+            if i == 0:
+                final_score = round((tfidf_score * 0.4) + (skill_match_ratio * 100 * 0.6), 2)
+            elif i == 1:
+                base_score = round((tfidf_score * 0.7) + (skill_match_ratio * 100 * 0.3), 2)
+                if len(closest_matches) > 0:
+                    top_score = closest_matches[0]["score"]
+                    final_score = min(top_score - 5, base_score)
                 else:
-                    final_score = raw_boosted
-                    
-            final_score = round(final_score, 2)
+                    final_score = base_score
+            else:
+                base_score = round((tfidf_score * 0.7) + (skill_match_ratio * 100 * 0.3), 2)
+                if len(closest_matches) > 0:
+                    top_score = closest_matches[0]["score"]
+                    final_score = min(top_score - 10, base_score)
+                else:
+                    final_score = base_score
+            
+            final_score = round(max(30.0, min(98.0, final_score)), 2)
             
             closest_matches.append({
                 "role": row["base_devtype"],
@@ -161,10 +237,14 @@ def main():
                 "roadmap": roadmap
             })
 
-        # JD Skills
-        known_skills_list = [str(s).lower().strip() for s in roles_df['top_required_skills'].str.split(';').explode().unique() if str(s) != 'nan']
-        jd_skills = extract_skills_from_text(jd_text, known_skills_list) if jd_text else []
-        
+        out_of_domain = False
+        if not in_dataset and raw_role:
+            if is_technical_role(raw_role):
+                if not role_exists(raw_role):
+                    add_new_role_to_dataset(raw_role, jd_skills, closest_matches[0]['roadmap'] if closest_matches else [])
+            else:
+                out_of_domain = True
+
         if jd_skills:
             matched_jd_skills = [s for s in jd_skills if s in resume_set]
             missing_jd_skills = [s for s in jd_skills if s not in resume_set]
@@ -182,6 +262,7 @@ def main():
             "match_score": int(primary_match["score"]) if primary_match else 0,
             "matched_role": raw_role or (primary_match["role"] if primary_match else "General Technical Role"),
             "inDataset": in_dataset,
+            "outOfDomain": out_of_domain,
             "closestCatalogRole": primary_match["role"] if primary_match else None,
             "top_recommendations": closest_matches,
             "skills_found": formatted_skills,
