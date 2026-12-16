@@ -6,13 +6,14 @@ import pandas as pd
 import pdfplumber
 import re
 from sklearn.metrics.pairwise import cosine_similarity
+from scipy.sparse import vstack
 import warnings
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
 from modules.parser import extract_skills
 from modules.gap_analyzer import analyze_skill_gap, generate_roadmap
-from modules.dataset_expander import role_exists, add_new_role_to_dataset, is_technical_role
+from modules.dataset_expander import add_new_role_to_dataset, is_technical_role
 
 def custom_skill_tokenizer(text):
     return [skill.strip().lower() for skill in text.split(';')]
@@ -92,6 +93,59 @@ def extract_role_from_jd(jd_text: str, roles_records: list) -> str:
     
     return ""
 
+
+def add_persisted_roles(roles_records, roles_tfidf_matrix, tfidf_vectorizer):
+    roles_csv_path = os.path.join(BASE_DIR, 'data', 'processed', 'roles.csv')
+    if not os.path.exists(roles_csv_path):
+        return roles_records, roles_tfidf_matrix
+
+    persisted_roles = pd.read_csv(roles_csv_path)
+    known_roles = {
+        str(row.get('base_devtype', '')).strip().casefold()
+        for row in roles_records
+    }
+    new_records = []
+    for row in persisted_roles.to_dict('records'):
+        role_name = str(row.get('base_devtype', '')).strip()
+        if not role_name or role_name.casefold() in known_roles:
+            continue
+        known_roles.add(role_name.casefold())
+        new_records.append(row)
+
+    if new_records:
+        role_texts = [
+            f"{row.get('base_devtype', '')} {row.get('top_required_skills', '')}"
+            for row in new_records
+        ]
+        roles_tfidf_matrix = vstack([
+            roles_tfidf_matrix,
+            tfidf_vectorizer.transform(role_texts)
+        ])
+        roles_records.extend(new_records)
+
+    return roles_records, roles_tfidf_matrix
+
+
+def get_known_skills(roles_df, skills_csv_path=None):
+    skills = {
+        skill.strip().lower()
+        for value in roles_df['top_required_skills'].fillna('')
+        for skill in re.split(r'[,;]', str(value))
+        if skill.strip()
+    }
+    if skills_csv_path is None:
+        return sorted(skills)
+    if os.path.exists(skills_csv_path):
+        skills_df = pd.read_csv(skills_csv_path)
+        skill_column = 'skill_name' if 'skill_name' in skills_df.columns else skills_df.columns[0]
+        skills.update(
+            str(skill).strip().lower()
+            for skill in skills_df[skill_column].dropna()
+            if str(skill).strip()
+        )
+    return sorted(skills)
+
+
 def main():
     try:
         pdf_path = sys.argv[1]
@@ -103,6 +157,9 @@ def main():
         roles_tfidf_matrix = joblib.load(os.path.join(MODEL_DIR, 'roles_tfidf_matrix.pkl'))
         roles_df = joblib.load(os.path.join(MODEL_DIR, 'roles_processed.pkl'))
         roles_records = roles_df.to_dict('records')
+        roles_records, roles_tfidf_matrix = add_persisted_roles(
+            roles_records, roles_tfidf_matrix, tfidf_vectorizer
+        )
 
         jd_text = ""
         if jd_pdf_path != "none" and os.path.exists(jd_pdf_path):
@@ -123,7 +180,9 @@ def main():
         resume_set = set(unique_skills_lower)
         formatted_skills = [s.title() for s in unique_skills_lower]
 
-        known_skills_list = [str(s).lower().strip() for s in roles_df['top_required_skills'].str.split(';').explode().unique() if str(s) != 'nan']
+        known_skills_list = get_known_skills(
+            roles_df, os.path.join(BASE_DIR, 'data', 'processed', 'skills.csv')
+        )
         jd_skills = extract_skills_from_text(jd_text, known_skills_list) if jd_text else []
 
         raw_role = target_role.strip()
@@ -202,7 +261,7 @@ def main():
             
             gap = analyze_skill_gap(unique_skills_lower, expanded_req_skills)
             missing_lower = [skill.lower() for skill in gap["missing_skills"]]
-            roadmap = generate_roadmap(missing_lower)
+            roadmap = generate_roadmap(missing_lower, target_role=row["base_devtype"])
             
             if not roadmap and missing_lower:
                 for w, skill in enumerate(missing_lower[:4]):
@@ -237,13 +296,16 @@ def main():
                 "roadmap": roadmap
             })
 
-        out_of_domain = False
-        if not in_dataset and raw_role:
-            if is_technical_role(raw_role):
-                if not role_exists(raw_role):
-                    add_new_role_to_dataset(raw_role, jd_skills, closest_matches[0]['roadmap'] if closest_matches else [])
-            else:
-                out_of_domain = True
+        primary_match = closest_matches[0] if closest_matches else None
+        out_of_domain = bool(raw_role and not in_dataset and not is_technical_role(raw_role))
+        if jd_text and raw_role and is_technical_role(raw_role):
+            saved = add_new_role_to_dataset(
+                raw_role,
+                jd_skills,
+                primary_match["roadmap"] if primary_match else []
+            )
+            if not saved:
+                raise RuntimeError(f"Unable to save job-description data for role '{raw_role}'")
 
         if jd_skills:
             matched_jd_skills = [s for s in jd_skills if s in resume_set]
@@ -253,8 +315,6 @@ def main():
             matched_jd_skills = []
             missing_jd_skills = closest_matches[0]["role_gaps"] if closest_matches else []
             jd_match_pct = closest_matches[0]["score"] if closest_matches else 0
-
-        primary_match = closest_matches[0] if closest_matches else None
 
         response_data = {
             "status": "success",

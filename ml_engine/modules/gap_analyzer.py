@@ -30,7 +30,7 @@ def analyze_skill_gap(user_skills, target_role_required_skills):
         "missing_skills": [s.title() for s in missing_skills]
     }
 
-def generate_roadmap(missing_skills, roadmaps_csv_path=None):
+def generate_roadmap(missing_skills, roadmaps_csv_path=None, target_role=None):
     if not missing_skills:
         return []
 
@@ -61,14 +61,17 @@ def generate_roadmap(missing_skills, roadmaps_csv_path=None):
     if df_roadmaps.empty:
         return []
 
-    skill_col = next((col for col in ['skill', 'skill_name', 'technology', 'tech'] if col in df_roadmaps.columns), df_roadmaps.columns[0])
+    skill_col = next((col for col in ['skill', 'skill_name', 'technology', 'tech', 'learning_action'] if col in df_roadmaps.columns), df_roadmaps.columns[0])
     week_col = next((col for col in ['week', 'week_number', 'milestone', 'step'] if col in df_roadmaps.columns), None)
-    topic_col = next((col for col in ['topic', 'description', 'content', 'learning_objective'] if col in df_roadmaps.columns), None)
+    topic_col = next((col for col in ['topic', 'description', 'content', 'learning_objective', 'milestone_title'] if col in df_roadmaps.columns), None)
 
     df_roadmaps['skill_clean'] = df_roadmaps[skill_col].astype(str).str.lower().str.strip()
     missing_skills_set = {s.lower().strip() for s in missing_skills}
 
     matched_rows = df_roadmaps[df_roadmaps['skill_clean'].isin(missing_skills_set)]
+    if target_role and 'target_role' in matched_rows.columns:
+        role_matches = matched_rows['target_role'].fillna('').astype(str).str.casefold() == target_role.strip().casefold()
+        matched_rows = matched_rows[role_matches]
 
     if week_col and week_col in matched_rows.columns:
         matched_rows = matched_rows.sort_values(by=week_col)

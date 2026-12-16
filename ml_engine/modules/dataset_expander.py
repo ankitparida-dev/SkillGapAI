@@ -34,59 +34,132 @@ def role_exists(role_name):
     except Exception:
         return False
 
+
+def _read_csv(path, columns):
+    if os.path.exists(path):
+        return pd.read_csv(path)
+    return pd.DataFrame(columns=columns)
+
+
+def _split_skills(value):
+    if pd.isna(value):
+        return []
+    return [skill.strip() for skill in str(value).replace(",", ";").split(";") if skill.strip()]
+
+
 def add_new_role_to_dataset(role_name, jd_skills, roadmap):
     """
-    Append a new technical role, its skills, and its roadmap to the CSV files.
+    Save a role learned from a job description and merge new skills and roadmap
+    steps into the existing processed CSV datasets.
     """
-    # 🚨 BLOCK: Don't add non-technical roles
     if not is_technical_role(role_name):
         print(f"🚫 [AUTO-LEARN] Skipping non-technical role: '{role_name}'", file=sys.stderr)
         return False
     
     try:
-        # 1. roles.csv
-        roles_df = pd.read_csv(ROLES_CSV) if os.path.exists(ROLES_CSV) else pd.DataFrame()
-        new_role_id = len(roles_df) + 1
-        new_role = {
-            'role_id': new_role_id,
-            'base_devtype': role_name,
-            'experience_level': 'Not Specified',
-            'respondent_sample_size': 0,
-            'top_required_skills': ';'.join(jd_skills) if jd_skills else '',
-            'source': 'auto-learned-from-jd'
-        }
-        roles_df = pd.concat([roles_df, pd.DataFrame([new_role])], ignore_index=True)
-        roles_df.to_csv(ROLES_CSV, index=False)
+        roles_df = _read_csv(ROLES_CSV, [
+            'role_id', 'base_devtype', 'experience_level',
+            'respondent_sample_size', 'top_required_skills'
+        ])
+        for column in ('role_id', 'base_devtype', 'top_required_skills'):
+            if column not in roles_df.columns:
+                roles_df[column] = ''
 
-        # 2. skills.csv
-        skills_df = pd.read_csv(SKILLS_CSV) if os.path.exists(SKILLS_CSV) else pd.DataFrame()
-        existing_skills = set(skills_df['skill_name'].str.lower().str.strip()) if not skills_df.empty else set()
-        new_skills = [s for s in jd_skills if s.lower().strip() not in existing_skills]
-        for skill in new_skills:
-            skill_row = {
-                'skill_name': skill,
-                'market_adoption_pct': 50.0,
+        role_matches = roles_df['base_devtype'].fillna('').astype(str).str.strip().str.casefold() == role_name.strip().casefold()
+        if role_matches.any():
+            role_index = roles_df.index[role_matches][0]
+            role_id = str(roles_df.at[role_index, 'role_id'])
+            existing_skills = _split_skills(roles_df.at[role_index, 'top_required_skills'])
+            known_role_skills = {skill.casefold() for skill in existing_skills}
+            merged_skills = existing_skills + [
+                str(skill).strip() for skill in jd_skills
+                if str(skill).strip() and str(skill).strip().casefold() not in known_role_skills
+            ]
+            roles_df.at[role_index, 'top_required_skills'] = ';'.join(merged_skills)
+        else:
+            ids = roles_df['role_id'].fillna('').astype(str).str.extract(r'(\d+)$', expand=False)
+            next_id = max((int(value) for value in ids.dropna()), default=0) + 1
+            role_id = f'ROLE_{next_id:03d}'
+            new_role = {column: '' for column in roles_df.columns}
+            new_role.update({
+                'role_id': role_id,
+                'base_devtype': role_name.strip(),
+                'experience_level': 'Not Specified',
+                'respondent_sample_size': 0,
+                'top_required_skills': ';'.join(dict.fromkeys(str(skill).strip() for skill in jd_skills if str(skill).strip()))
+            })
+            roles_df = pd.concat([roles_df, pd.DataFrame([new_role])], ignore_index=True)
+        roles_df.to_csv(ROLES_CSV, index=False, encoding='utf-8')
+
+        skills_df = _read_csv(SKILLS_CSV, [
+            'skill_id', 'skill_name', 'survey_mention_count',
+            'market_adoption_pct', 'source'
+        ])
+        if 'skill_name' not in skills_df.columns:
+            skills_df['skill_name'] = ''
+        existing_skills = set(skills_df['skill_name'].fillna('').astype(str).str.strip().str.casefold())
+        skill_ids = skills_df.get('skill_id', pd.Series(dtype=str)).fillna('').astype(str)
+        parsed_ids = skill_ids.str.extract(r'(\d+)$', expand=False)
+        next_skill_id = max((int(value) for value in parsed_ids.dropna()), default=0) + 1
+        for skill in jd_skills:
+            skill_name = str(skill).strip()
+            if not skill_name or skill_name.casefold() in existing_skills:
+                continue
+            skill_row = {column: '' for column in skills_df.columns}
+            skill_row.update({
+                'skill_id': f'SKILL_{next_skill_id:04d}',
+                'skill_name': skill_name,
+                'survey_mention_count': 0,
+                'market_adoption_pct': 0,
                 'source': 'auto-learned-from-jd'
-            }
+            })
             skills_df = pd.concat([skills_df, pd.DataFrame([skill_row])], ignore_index=True)
-        skills_df.to_csv(SKILLS_CSV, index=False)
+            existing_skills.add(skill_name.casefold())
+            next_skill_id += 1
+        skills_df.to_csv(SKILLS_CSV, index=False, encoding='utf-8')
 
-        # 3. roadmaps.csv
-        roadmaps_df = pd.read_csv(ROADMAPS_CSV) if os.path.exists(ROADMAPS_CSV) else pd.DataFrame()
+        roadmaps_df = _read_csv(ROADMAPS_CSV, [
+            'roadmap_id', 'role_id', 'target_role', 'week_number',
+            'milestone_title', 'learning_action', 'practical_deliverable'
+        ])
+        for column in ('roadmap_id', 'role_id', 'target_role', 'week_number',
+                       'milestone_title', 'learning_action', 'practical_deliverable'):
+            if column not in roadmaps_df.columns:
+                roadmaps_df[column] = ''
+
         for step in roadmap:
-            new_roadmap = {
-                'role_id': new_role_id,
-                'week_number': step.get('week', 1),
-                'milestone_title': step.get('topic', ''),
-                'learning_action': step.get('skill', ''),
-                'practical_deliverable': f"Build a project using {step.get('skill', '')}"
-            }
-            roadmaps_df = pd.concat([roadmaps_df, pd.DataFrame([new_roadmap])], ignore_index=True)
-        roadmaps_df.to_csv(ROADMAPS_CSV, index=False)
+            skill = str(step.get('skill', '')).strip()
+            week = step.get('week', 1)
+            same_step = (
+                roadmaps_df['role_id'].fillna('').astype(str).eq(role_id)
+                & pd.to_numeric(roadmaps_df['week_number'], errors='coerce').eq(pd.to_numeric(week, errors='coerce'))
+                & roadmaps_df['learning_action'].fillna('').astype(str).str.strip().str.casefold().eq(skill.casefold())
+            )
+            if same_step.any():
+                continue
 
-        print(f"✅ New technical role '{role_name}' added to dataset with {len(jd_skills)} skills and {len(roadmap)} roadmap steps.", file=sys.stderr)
+            roadmap_id = f'RM_{role_id}_W{week}'
+            existing_ids = set(roadmaps_df['roadmap_id'].fillna('').astype(str))
+            suffix = 2
+            while roadmap_id in existing_ids:
+                roadmap_id = f'RM_{role_id}_W{week}_{suffix}'
+                suffix += 1
+            new_roadmap = {column: '' for column in roadmaps_df.columns}
+            new_roadmap.update({
+                'roadmap_id': roadmap_id,
+                'role_id': role_id,
+                'target_role': role_name.strip(),
+                'week_number': week,
+                'milestone_title': step.get('topic', ''),
+                'learning_action': skill,
+                'practical_deliverable': f'Build a project using {skill}'
+            })
+            roadmaps_df = pd.concat([roadmaps_df, pd.DataFrame([new_roadmap])], ignore_index=True)
+        roadmaps_df.to_csv(ROADMAPS_CSV, index=False, encoding='utf-8')
+
+        print(f"✅ Saved JD data for '{role_name}' with {len(jd_skills)} skills and {len(roadmap)} roadmap steps.", file=sys.stderr)
         return True
 
     except Exception as e:
-        print(f"❌ Failed to expand dataset: {e}", file=sys.stderr)
+        print(f"❌ Failed to save JD data: {e}", file=sys.stderr)
         return False
