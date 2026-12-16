@@ -6,11 +6,16 @@ import api from '../services/api';
 const COLUMNS = [
   { id: 'Applied', title: 'Applied', icon: Clock, color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-200' },
   { id: 'Interviewing', title: 'Interviewing', icon: CheckCircle2, color: 'text-amber-600', bg: 'bg-amber-50', border: 'border-amber-200' },
-  { id: 'Offer', title: 'Offer', icon: Trophy, color: 'text-emerald-600', bg: 'bg-emerald-50', border: 'border-emerald-200' },
+  { id: 'Interview Offer', title: 'Interview Offer', icon: CheckCircle2, color: 'text-violet-600', bg: 'bg-violet-50', border: 'border-violet-200' },
+  { id: 'Job Offer', title: 'Job Offer', icon: Trophy, color: 'text-emerald-600', bg: 'bg-emerald-50', border: 'border-emerald-200' },
   { id: 'Rejected', title: 'Rejected', icon: XCircle, color: 'text-red-600', bg: 'bg-red-50', border: 'border-red-200' },
 ];
 
 const ROUNDS = ['None', 'Online Assessment (OA)', 'Technical Round 1', 'Technical Round 2', 'System Design', 'HR Round', 'Final Round'];
+
+const normalizeApplication = (app) => (
+  app.status === 'Offer' ? { ...app, status: 'Job Offer' } : app
+);
 
 export default function ApplicationTracker() {
   const [apps, setApps] = useState([]);
@@ -22,7 +27,7 @@ export default function ApplicationTracker() {
   const fetchApps = async () => {
     try {
       const res = await api.get('/applications');
-      setApps(res.data);
+      setApps(res.data.map(normalizeApplication));
     } catch (error) {
       toast.error('Failed to load applications');
     } finally {
@@ -98,7 +103,7 @@ export default function ApplicationTracker() {
       </div>
 
       {/* Kanban Board */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
         {COLUMNS.map(col => {
           const colApps = apps.filter(app => app.status === col.id);
           const Icon = col.icon;
