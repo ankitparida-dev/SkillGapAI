@@ -16,6 +16,8 @@ export default function LearningRoadmap() {
   const toast = useToast();
 
   const [latestAnalysis, setLatestAnalysis] = useState(null);
+  const [roleCatalog, setRoleCatalog] = useState([]);
+  const [selectedRoleId, setSelectedRoleId] = useState('');
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState(0);
   
@@ -35,16 +37,29 @@ export default function LearningRoadmap() {
 
   useEffect(() => {
     const fetchLatest = async () => {
+      let hasAnalysis = false;
       try {
         const res = await api.get('/analyze/history');
         if (res.data && res.data.length > 0) {
           setLatestAnalysis(sanitizeAnalysis(res.data[0]));
+          hasAnalysis = true;
         }
       } catch (error) {
         console.error("Failed to load roadmap data", error);
-      } finally {
-        setLoading(false);
       }
+      try {
+        const response = await api.get('/roles');
+        const roles = response.data.map((role, index) => ({
+          ...role,
+          id: role.id || role.role_id || `role-${index}`,
+          role: role.role || role.base_devtype,
+        }));
+        setRoleCatalog(roles);
+        if (!hasAnalysis) setSelectedRoleId(roles[0]?.id || '');
+      } catch (error) {
+        console.error('Failed to load role catalog', error);
+      }
+      setLoading(false);
     };
     fetchLatest();
   }, []);
@@ -58,31 +73,31 @@ export default function LearningRoadmap() {
     );
   }
 
-  if (!latestAnalysis) {
+  const topRecs = latestAnalysis?.topRecommendations || (latestAnalysis ? [
+    { role: latestAnalysis.matchedRole, roadmap: latestAnalysis.roadmap || [] }
+  ] : []);
+  const selectedCatalogRole = roleCatalog.find((role) => role.id === selectedRoleId);
+  const activeRole = selectedRoleId
+    ? selectedCatalogRole
+    : topRecs[activeTab] || topRecs[0] || roleCatalog[0] || null;
+  const activeRoadmap = activeRole?.roadmap || [];
+
+  // 🚨 Get progress for the CURRENT role only
+  const roleKey = activeRole?.id || activeRole?.role_id || activeRole?.role || 'default';
+  const currentCompleted = progressData[roleKey] || progressData[activeRole?.role] || [];
+
+  if (!activeRole) {
     return (
       <div className="text-center mt-20 max-w-lg mx-auto">
-        <div className="w-20 h-20 bg-blue-50 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
-          <BookOpen size={32} className="text-blue-600 dark:text-blue-400" />
-        </div>
+        <BookOpen size={32} className="text-blue-600 dark:text-blue-400 mx-auto mb-4" />
         <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">No Roadmaps Yet</h2>
-        <p className="text-slate-500 dark:text-slate-400 mb-8">Upload your resume first to get your personalized Top 3 career roadmaps.</p>
+        <p className="text-slate-500 dark:text-slate-400 mb-8">Upload a resume or try again when the role catalog is available.</p>
         <button onClick={() => navigate('/resume-analysis')} className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-3 rounded-xl transition-all shadow-md">
           Upload Resume
         </button>
       </div>
     );
   }
-
-  const topRecs = latestAnalysis.topRecommendations || [
-    { role: latestAnalysis.matchedRole, roadmap: latestAnalysis.roadmap || [] }
-  ];
-
-  const activeRole = topRecs[activeTab] || topRecs[0];
-  const activeRoadmap = activeRole?.roadmap || [];
-  
-  // 🚨 Get progress for the CURRENT role only
-  const roleKey = activeRole?.role || 'default';
-  const currentCompleted = progressData[roleKey] || [];
 
   const handleToggleWeek = (index) => {
     setProgressData(prev => {
@@ -115,6 +130,12 @@ export default function LearningRoadmap() {
         <ModelScopeDrawer />
       </div>
 
+      {!latestAnalysis && (
+        <div className="mb-6 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-200">
+          Choose a role below to explore its roadmap, or upload a resume for personalized recommendations.
+        </div>
+      )}
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Left Column */}
@@ -126,27 +147,42 @@ export default function LearningRoadmap() {
             <div className="flex flex-col gap-3">
               {topRecs.map((rec, index) => (
                 <button
-                  key={index}
-                  onClick={() => setActiveTab(index)}
+                  key={`recommendation-${index}`}
+                  onClick={() => {
+                    setSelectedRoleId('');
+                    setActiveTab(index);
+                  }}
                   className={`w-full text-left p-4 rounded-xl border-2 transition-all flex items-center justify-between ${
-                    activeTab === index 
-                      ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/20' 
+                    !selectedRoleId && activeTab === index
+                      ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/20'
                       : 'border-slate-100 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 bg-white dark:bg-slate-800/50'
                   }`}
                 >
                   <div>
-                    <p className={`font-bold ${activeTab === index ? 'text-blue-700 dark:text-blue-400' : 'text-slate-700 dark:text-slate-300'}`}>
-                      {rec.role}
-                    </p>
-                    <p className="text-xs text-slate-500 mt-1">{rec.score}% Match</p>
+                    <p className="font-bold text-slate-700 dark:text-slate-300">{rec.role}</p>
+                    <p className="text-xs text-slate-500 mt-1">{rec.score ?? 0}% Match</p>
                   </div>
-                  {activeTab === index && (
-                    <div className="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center">
-                      <PlayCircle size={14} className="text-white" />
-                    </div>
+                  {!selectedRoleId && activeTab === index && (
+                    <PlayCircle size={18} className="text-blue-600 dark:text-blue-400" />
                   )}
                 </button>
               ))}
+              <label htmlFor="roadmap-role-select" className="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-2">
+                Browse role catalog
+              </label>
+              <select
+                id="roadmap-role-select"
+                value={selectedRoleId}
+                onChange={(event) => setSelectedRoleId(event.target.value)}
+                className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
+              >
+                <option value="">Personalized recommendation</option>
+                {roleCatalog.map((role) => (
+                  <option key={role.id} value={role.id}>
+                    {role.role}{role.isDynamic ? ' — Added from JD' : ''}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 

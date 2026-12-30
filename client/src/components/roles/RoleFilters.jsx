@@ -1,4 +1,3 @@
-import React from 'react';
 import { Search } from 'lucide-react';
 
 // Removed 'Database' from the chips
@@ -8,6 +7,7 @@ const CATEGORIES = [
   'Full Stack',
   'Backend & Cloud',
   'Data & AI',
+  'Database',
   'Mobile Development',
   'Security',
   'Product & Management'

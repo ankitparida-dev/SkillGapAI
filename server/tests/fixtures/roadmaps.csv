@@ -1,0 +1,4 @@
+roadmap_id,role_id,target_role,week_number,milestone_title,learning_action,practical_deliverable
+FIXTURE_W1,FIXTURE_ROLE_1,Data Engineer,1,Phase 1: Python Mastery,Learn Python,Build a module
+FIXTURE_W2,FIXTURE_ROLE_1,Data Engineer,2,Phase 2: Visual Studio Code Mastery,Learn Visual Studio Code,Build an editor setup
+FIXTURE_W3,FIXTURE_ROLE_1,Data Engineer,3,Phase 3: SQL Mastery,Learn SQL,Build a query

@@ -15,6 +15,8 @@ require('dotenv').config();
 const authRoutes = require('./routes/auth');
 const analyzeRoutes = require('./routes/analyze');
 const rolesRoutes = require('./routes/roles');
+const roadmapRoutes = require('./routes/roadmaps');
+const mlRoutes = require('./routes/ml');
 const pdfRoutes = require('./routes/pdf');
 const applicationRoutes = require('./routes/applications');
 const adminRoutes = require('./routes/admin');
@@ -71,7 +73,9 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/roles', rolesRoutes);
+app.use('/api/roadmaps', roadmapRoutes);
 app.use('/api/analyze', analyzeRoutes);
+app.use('/api/ml', mlRoutes);
 app.use('/api/ml/analyze', analyzeRoutes);
 app.use('/api/pdf', pdfRoutes);
 app.use('/api/applications', applicationRoutes);

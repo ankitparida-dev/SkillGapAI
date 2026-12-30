@@ -91,6 +91,63 @@ def extract_years_experience(text: str) -> float | None:
     return max((float(value) for value in matches), default=None)
 
 
+def extract_role_title(jd_text: str, target_role: str = "", roles=None) -> str:
+    if not jd_text:
+        return target_role.strip()
+
+    header = jd_text[:2000].casefold()
+    role_records = roles.to_dict("records") if isinstance(roles, pd.DataFrame) else (roles or [])
+    catalog_titles = sorted(
+        {
+            str(role.get("base_devtype", "")).strip()
+            for role in role_records
+            if str(role.get("base_devtype", "")).strip()
+        },
+        key=len,
+        reverse=True,
+    )
+    for title in catalog_titles:
+        if title.casefold() in header:
+            return title
+
+    lines = [re.sub(r"\s+", " ", line).strip() for line in jd_text.splitlines() if line.strip()]
+    title_pattern = re.compile(
+        r"^(?:job title|position|role)\s*[:\-]\s*(.+)$",
+        flags=re.IGNORECASE,
+    )
+    title_suffix = re.compile(
+        r"\b(engineer|developer|analyst|scientist|designer|architect|manager|"
+        r"specialist|consultant|administrator|researcher|technician|lead|"
+        r"programmer|director|coordinator)\b",
+        flags=re.IGNORECASE,
+    )
+    for line in lines[:8]:
+        match = title_pattern.match(line)
+        candidate = match.group(1).strip(" :-") if match else line
+        if len(candidate) <= 120 and title_suffix.search(candidate):
+            return candidate
+    return target_role.strip()
+
+
+def infer_experience_level(jd_text: str, role_title: str = "") -> str:
+    title = str(role_title).casefold()
+    if re.search(r"\b(intern|entry[- ]level|junior|jr\.?)\b", title):
+        return "Entry-Level"
+    if re.search(r"\b(lead|principal|staff|senior|sr\.?)\b", title):
+        return "Senior"
+    if re.search(r"\b(mid[- ]level|intermediate)\b", title):
+        return "Mid-Level"
+
+    years = extract_years_experience(jd_text)
+    if years is not None:
+        if years <= 2:
+            return "Entry-Level"
+        if years <= 5:
+            return "Mid-Level"
+        return "Senior"
+    return "Not Specified"
+
+
 def load_artifacts(artifact_dir: Path = ARTIFACT_DIR) -> dict:
     artifact_dir = Path(artifact_dir)
     catalog = joblib.load(artifact_dir / "matching_catalog.joblib")

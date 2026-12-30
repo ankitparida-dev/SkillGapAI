@@ -8,7 +8,8 @@ SkillGapAI analyzes a resume against technology role profiles, highlights skill 
 React + Vite (client/) -> Express API (server/) -> FastAPI ML service (ml_engine/)
                                   |                       |
                                   +---- MongoDB            +-- warm joblib models
-                                                          +-- TF-IDF + cosine matching
+                                  |                       +-- TF-IDF + cosine matching
+                                  +---- approved JD roles -> matching index reload
 ```
 
 - `client/` is the frontend (React, Vite, Tailwind).
@@ -60,6 +61,20 @@ npm run dev
 ```
 
 Set `VITE_API_URL` and `VITE_GOOGLE_CLIENT_ID` in `client/.env` as needed.
+
+### Job-description roles
+
+Uploading a JD can add a deduplicated role and four-week roadmap to MongoDB. New roles are visible in Role Explorer and Learning Roadmap with an **Added from JD** badge, but remain pending review. Admins can approve/reject/delete roles in the Admin Dashboard, export approved roles as CSV, and reload the live ML matching catalog without retraining the classifiers.
+
+Set the same private `ML_SERVICE_API_KEY` in the Express and FastAPI environments to enable the protected `/api/ml/reload` flow. Optional local CSV mirroring is disabled by default; set `ENABLE_JD_CSV_EXPORT=true` to append JD roles to the Git-ignored `ml_engine/data/jd_staging_roles.csv`.
+
+To include an approved export in the offline matching catalog, pass it explicitly during training:
+
+```powershell
+python -m ml_engine.train_pipeline --jd-roles-csv path\to\approved-jd-roles.csv
+```
+
+Approved JD profiles are added to role matching only; they are not counted as survey respondents or used to train the supervised classifiers. Weekly roadmap completion is stored in the browser's local storage.
 
 ## Model scope
 
