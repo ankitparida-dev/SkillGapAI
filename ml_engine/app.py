@@ -1,7 +1,6 @@
 import sys
 import json
 import os
-import joblib
 import pandas as pd
 import pdfplumber
 import re
@@ -11,15 +10,20 @@ import warnings
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
-from modules.parser import extract_skills
-from modules.gap_analyzer import analyze_skill_gap, generate_roadmap
-from modules.dataset_expander import add_new_role_to_dataset, is_technical_role
-
-def custom_skill_tokenizer(text):
-    return [skill.strip().lower() for skill in text.split(';')]
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_DIR = os.path.join(BASE_DIR, 'models')
+PROJECT_ROOT = os.path.dirname(BASE_DIR)
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+from ml_engine.modules.gap_analyzer import analyze_skill_gap, generate_roadmap
+from ml_engine.modules.dataset_expander import add_new_role_to_dataset, is_technical_role
+from ml_engine.modules.parser import extract_skills
+from ml_engine.predictor import (
+    custom_skill_tokenizer,
+    extract_skills_from_text,
+    load_artifacts,
+    rank_role_indices,
+)
 
 def extract_text_from_pdf(pdf_path):
     text = ""
@@ -30,18 +34,6 @@ def extract_text_from_pdf(pdf_path):
     except Exception as e:
         print(f"Error reading PDF: {e}", file=sys.stderr)
     return text.lower()
-
-def extract_skills_from_text(text: str, known_skills: list) -> list:
-    text_lower = text.lower()
-    found = set()
-    for skill in known_skills:
-        s_clean = str(skill).strip()
-        if not s_clean:
-            continue
-        pattern = r"(?<!\w)" + re.escape(s_clean.lower()) + r"(?!\w)"
-        if re.search(pattern, text_lower):
-            found.add(s_clean.lower()) 
-    return sorted(list(found), key=str.lower)
 
 def extract_role_from_jd(jd_text: str, roles_records: list) -> str:
     if not jd_text:
@@ -114,7 +106,7 @@ def add_persisted_roles(roles_records, roles_tfidf_matrix, tfidf_vectorizer):
 
     if new_records:
         role_texts = [
-            f"{row.get('base_devtype', '')} {row.get('top_required_skills', '')}"
+            f"{row.get('base_devtype', '')}; {row.get('top_required_skills', '')}"
             for row in new_records
         ]
         roles_tfidf_matrix = vstack([
@@ -153,9 +145,10 @@ def main():
         target_role = sys.argv[3].strip() if len(sys.argv) > 3 else ""
         jd_pdf_path = sys.argv[4] if len(sys.argv) > 4 else "none"
 
-        tfidf_vectorizer = joblib.load(os.path.join(MODEL_DIR, 'tfidf_vectorizer.pkl'))
-        roles_tfidf_matrix = joblib.load(os.path.join(MODEL_DIR, 'roles_tfidf_matrix.pkl'))
-        roles_df = joblib.load(os.path.join(MODEL_DIR, 'roles_processed.pkl'))
+        artifacts = load_artifacts()
+        tfidf_vectorizer = artifacts["catalog"]["vectorizer"]
+        roles_tfidf_matrix = artifacts["catalog"]["role_matrix"]
+        roles_df = pd.DataFrame(artifacts["catalog"]["roles"])
         roles_records = roles_df.to_dict('records')
         roles_records, roles_tfidf_matrix = add_persisted_roles(
             roles_records, roles_tfidf_matrix, tfidf_vectorizer
@@ -186,16 +179,6 @@ def main():
         jd_skills = extract_skills_from_text(jd_text, known_skills_list) if jd_text else []
 
         raw_role = target_role.strip()
-        forced_idx = None
-        in_dataset = False
-        
-        for i, row in enumerate(roles_records):
-            row_role = str(row.get('base_devtype', '')).lower().strip()
-            if row_role == raw_role.lower():
-                forced_idx = i
-                in_dataset = True
-                break
-
         query_text = f"{raw_role} {jd_text}".strip()
         if query_text:
             q_vec = tfidf_vectorizer.transform([query_text])
@@ -203,8 +186,11 @@ def main():
             q_vec = tfidf_vectorizer.transform(["; ".join(unique_skills_lower)])
 
         all_scores = cosine_similarity(q_vec, roles_tfidf_matrix)[0]
-        all_ranked = list(enumerate(all_scores))
-        all_ranked.sort(key=lambda x: x[1], reverse=True)
+        ranked_indices, in_dataset = rank_role_indices(
+            roles_records, raw_role, all_scores
+        )
+        all_ranked = [(idx, all_scores[idx]) for idx in ranked_indices]
+        forced_idx = ranked_indices[0] if in_dataset else None
 
         top_matches = []
         added_names = set()

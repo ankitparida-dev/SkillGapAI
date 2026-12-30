@@ -10,6 +10,7 @@ if ENGINE_DIR not in sys.path:
     sys.path.insert(0, ENGINE_DIR)
 
 from app import extract_skills_from_text, get_known_skills, rank_role_indices
+from ml_engine.predictor import custom_skill_tokenizer
 
 
 class AnalysisHelpersTests(unittest.TestCase):
@@ -50,6 +51,12 @@ class AnalysisHelpersTests(unittest.TestCase):
 
         self.assertEqual(indices[:2], [1, 0])
         self.assertTrue(in_dataset)
+
+    def test_tokenizer_excludes_editor_and_chat_assistant_noise(self):
+        self.assertEqual(
+            custom_skill_tokenizer("Python; Visual Studio Code, ChatGPT, Code; React"),
+            ["python", "react"],
+        )
 
 
 if __name__ == "__main__":

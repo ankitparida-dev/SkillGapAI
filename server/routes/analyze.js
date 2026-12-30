@@ -47,9 +47,9 @@ router.post('/', verifyToken, upload.fields([
       if (data) githubData = data;
     }
 
-    logger.info(`Spawning Python Engine for PDF: ${originalName}`);
+    logger.info(`Calling ML service for PDF: ${originalName}`);
     
-    // Call Python with 4 arguments
+    // Forward the uploaded files to the warm ML service.
     const mlResult = await runMLAnalysis(pdfPath, githubData.verifiedSkills, targetRole, jdPdfPath);
 
     logger.info(`ML Analysis complete. Top Role: ${mlResult.matched_role || 'N/A'}`);
@@ -69,7 +69,12 @@ router.post('/', verifyToken, upload.fields([
       jdMatchScore: mlResult.jd_match_score,
       jdMissingSkills: mlResult.jd_missing_skills,
       githubUsername: githubUsername,
-      githubStats: githubData.stats
+      githubStats: githubData.stats,
+      topMatches: mlResult.top_matches || mlResult.top_recommendations || [],
+      predictedRoleFamily: mlResult.predicted_role_family,
+      hireBand: mlResult.hire_band,
+      confidencePct: mlResult.confidence_pct,
+      needsReview: mlResult.needs_review
     });
 
     logger.info(`Analysis saved to MongoDB (ID: ${savedAnalysis._id})`);
@@ -79,7 +84,14 @@ router.post('/', verifyToken, upload.fields([
     if (jdFile) fs.unlink(jdPdfPath, () => {});
     logger.info(`Temp files cleaned up`);
 
-    res.status(200).json(savedAnalysis);
+    res.status(200).json({
+      ...savedAnalysis.toObject(),
+      top_matches: mlResult.top_matches || mlResult.top_recommendations || [],
+      predicted_role_family: mlResult.predicted_role_family,
+      hire_band: mlResult.hire_band,
+      confidence_pct: mlResult.confidence_pct,
+      needs_review: mlResult.needs_review
+    });
 
   } catch (error) {
     logger.error('Analysis Error:', error);

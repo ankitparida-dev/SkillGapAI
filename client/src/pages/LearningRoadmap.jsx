@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
-  BookOpen, RotateCcw, Upload, Sparkles, Target, PlayCircle, Loader2, CheckCircle2 
+  BookOpen, RotateCcw, Sparkles, Target, PlayCircle, Loader2, CheckCircle2
 } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
 import api from '../services/api';
+import ModelScopeDrawer from '../components/ModelScopeDrawer';
+import { sanitizeAnalysis } from '../utils/skillSignal';
 
 // 🚨 Use localStorage to remember progress per role
 const STORAGE_KEY = 'roadmap-progress-per-role';
@@ -36,7 +38,7 @@ export default function LearningRoadmap() {
       try {
         const res = await api.get('/analyze/history');
         if (res.data && res.data.length > 0) {
-          setLatestAnalysis(res.data[0]);
+          setLatestAnalysis(sanitizeAnalysis(res.data[0]));
         }
       } catch (error) {
         console.error("Failed to load roadmap data", error);
@@ -100,8 +102,8 @@ export default function LearningRoadmap() {
   return (
     <div className="max-w-6xl mx-auto pb-12">
       {/* Header */}
-      <div className="mb-8">
-        <div className="flex items-center gap-3 mb-4">
+      <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
             <BookOpen size={24} className="text-blue-600 dark:text-blue-400" />
           </div>
@@ -110,6 +112,7 @@ export default function LearningRoadmap() {
             <p className="text-slate-500 dark:text-slate-400">Your step-by-step plan to close skill gaps and land the job.</p>
           </div>
         </div>
+        <ModelScopeDrawer />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

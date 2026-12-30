@@ -6,7 +6,7 @@ const applicationSchema = new mongoose.Schema({
   role: { type: String, required: true },
   status: { 
     type: String, 
-    enum: ['Applied', 'Interviewing', 'Interview Offer', 'Job Offer', 'Offer', 'Rejected'],
+    enum: ['Applied', 'Interviewing', 'Interview Offer', 'Job Offer', 'Rejected'],
     default: 'Applied' 
   },
   interviewRound: { type: String, default: 'None' },
