@@ -1,12 +1,12 @@
-FROM node:20-slim
+FROM node:20-bookworm-slim AS node-runtime
 
-# Install Python, pip, and build tools
-RUN apt-get update && apt-get install -y \
-    python3 \
-    python3-pip \
-    python3-venv \
-    python3-dev \
-    build-essential \
+FROM python:3.12-slim-bookworm
+
+COPY --from=node-runtime /usr/local/ /usr/local/
+ENV PATH="/opt/venv/bin:/usr/local/bin:$PATH"
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -19,9 +19,8 @@ RUN cd server && npm install
 COPY server ./server
 COPY ml_engine ./ml_engine
 
-# 3. Create a virtual environment and install Python packages inside it
-RUN python3 -m venv /opt/venv
-ENV PATH="/opt/venv/bin:$PATH"
+# 3. Create a Python 3.12 environment matching the pinned ML artifacts.
+RUN python -m venv /opt/venv
 RUN pip install --no-cache-dir -r ml_engine/requirements.txt
 
 WORKDIR /app/server
