@@ -72,6 +72,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/roles', rolesRoutes);
 app.use('/api/analyze', analyzeRoutes);
+app.use('/api/ml/analyze', analyzeRoutes);
 app.use('/api/pdf', pdfRoutes);
 app.use('/api/applications', applicationRoutes);
 app.use('/api/admin', adminRoutes);

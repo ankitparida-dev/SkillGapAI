@@ -1,63 +1,34 @@
-const { spawn } = require('child_process');
-const path = require('path');
+const axios = require('axios');
 const fs = require('fs');
 
-/**
- * Calls the Python ML engine and returns a Promise with the JSON result.
- */
-const runMLAnalysis = (pdfPath, githubSkills = [], targetRole = "", jdPdfPath = "none") => {
-  return new Promise((resolve, reject) => {
-    
-    // 🚨 PATH LOGIC: Check if running in Docker (Render) or Locally
-    let pythonScriptPath = '/app/ml_engine/app.py'; // Docker path
-    
-    if (!fs.existsSync(pythonScriptPath)) {
-      // Fallback to local Windows/Mac path
-      pythonScriptPath = path.join(__dirname, '..', '..', 'ml_engine', 'app.py');
-    }
+const ML_SERVICE_URL = (process.env.ML_SERVICE_URL || 'http://127.0.0.1:8000')
+  .trim()
+  .replace(/\/+$/, '');
+const configuredTimeout = process.env.ML_SERVICE_TIMEOUT_MS;
+const ML_SERVICE_TIMEOUT_MS = configuredTimeout === undefined
+  ? 120000
+  : Number(configuredTimeout);
 
-    const githubSkillsString = JSON.stringify(githubSkills);
-    
-    // Spawn Python with all 5 arguments
-    const pythonProcess = spawn('python', [
-      pythonScriptPath, 
-      pdfPath, 
-      githubSkillsString, 
-      targetRole, 
-      jdPdfPath
-    ]);
+if (!Number.isSafeInteger(ML_SERVICE_TIMEOUT_MS) || ML_SERVICE_TIMEOUT_MS <= 0) {
+  throw new Error('ML_SERVICE_TIMEOUT_MS must be a positive integer.');
+}
 
-    let resultData = '';
-    let errorData = '';
+const runMLAnalysis = async (pdfPath, githubSkills = [], targetRole = '', jdPdfPath = 'none') => {
+  const payload = {
+    skills: githubSkills,
+    github_skills: githubSkills,
+    target_role: targetRole,
+    resume_pdf_base64: await fs.promises.readFile(pdfPath, { encoding: 'base64' }),
+  };
 
-    // Listen to stdout (JSON result)
-    pythonProcess.stdout.on('data', (data) => {
-      resultData += data.toString();
-    });
+  if (jdPdfPath !== 'none') {
+    payload.jd_pdf_base64 = await fs.promises.readFile(jdPdfPath, { encoding: 'base64' });
+  }
 
-    // Listen to stderr (Logs and errors)
-    pythonProcess.stderr.on('data', (data) => {
-      const text = data.toString();
-      errorData += text;
-      process.stderr.write(text); 
-    });
-
-    pythonProcess.on('close', (code) => {
-      if (code !== 0) {
-        return reject(new Error(`Python script failed with code ${code}: ${errorData}`));
-      }
-      try {
-        const parsedResult = JSON.parse(resultData);
-        resolve(parsedResult);
-      } catch (error) {
-        reject(new Error(`Failed to parse JSON from Python output. Raw output: ${resultData}`));
-      }
-    });
-
-    pythonProcess.on('error', (error) => {
-      reject(new Error(`Failed to start Python process: ${error.message}`));
-    });
+  const response = await axios.post(`${ML_SERVICE_URL}/analyze`, payload, {
+    timeout: ML_SERVICE_TIMEOUT_MS,
   });
+  return response.data;
 };
 
 module.exports = { runMLAnalysis };

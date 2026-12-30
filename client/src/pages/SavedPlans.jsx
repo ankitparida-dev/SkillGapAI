@@ -1,9 +1,11 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bookmark, Search, SearchX, Trash2, Upload, Loader2 } from 'lucide-react';
+import { Bookmark, Search, SearchX, Upload } from 'lucide-react';
 import api from '../services/api';
 import Skeleton from '../components/ui/Skeleton';
 import { useToast } from '../context/ToastContext';
+import ModelScopeDrawer from '../components/ModelScopeDrawer';
+import { sanitizeAnalysis } from '../utils/skillSignal';
 
 const SORT_OPTIONS = [
   { value: 'recent', label: 'Most recent' },
@@ -26,7 +28,7 @@ export default function SavedPlans() {
     const fetchHistory = async () => {
       try {
         const response = await api.get('/analyze/history');
-        setPlans(response.data);
+        setPlans(response.data.map(sanitizeAnalysis));
       } catch (error) {
         console.error("Failed to fetch history:", error);
         toast.error("Failed to load saved plans. Are you logged in?");
@@ -87,6 +89,7 @@ export default function SavedPlans() {
             <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-2">Saved Plans</h1>
             <p className="text-slate-500 dark:text-slate-400 text-base sm:text-lg max-w-2xl">Your bookmarked analyses and roadmaps.</p>
           </div>
+          <ModelScopeDrawer />
         </div>
       </div>
 

@@ -1,0 +1,80 @@
+{
+  "dataset": {
+    "source": "Stack Overflow Developer Survey 2024, aggregated by role and experience level",
+    "training_profiles": 182,
+    "role_catalog_profiles": 182,
+    "role_families": 7,
+    "hire_bands": 5,
+    "skill_catalog_records": 2504,
+    "respondent_sample_size_sum": 106970,
+    "respondent_count_note": "Sum across role profiles; not a count of unique respondents.",
+    "label_note": "hire_band is an experience-level proxy, not an observed hiring outcome."
+  },
+  "training": {
+    "random_state": 42,
+    "holdout_fraction": 0.2,
+    "preprocessing": "Pipeline + ColumnTransformer; TF-IDF skills and median-imputed, scaled experience for role-family prediction.",
+    "hire_band_features": "TF-IDF skills only; experience years are excluded to avoid target leakage.",
+    "role_family": {
+      "profiles": 182,
+      "classes": 7,
+      "class_counts": {
+        "Cloud & Infrastructure": 20,
+        "Data & AI": 23,
+        "Other": 38,
+        "Product & Design": 25,
+        "Quality Engineering": 5,
+        "Security": 7,
+        "Software Engineering": 64
+      },
+      "holdout": {
+        "size": 37,
+        "accuracy": 0.7297,
+        "macro_f1": 0.6595
+      },
+      "majority_class_baseline": 0.3517,
+      "stratified_kfold": {
+        "folds": 4,
+        "accuracy_mean": 0.5997,
+        "accuracy_std": 0.0484,
+        "macro_f1_mean": 0.5253,
+        "macro_f1_std": 0.1126
+      }
+    },
+    "hire_band": {
+      "profiles": 182,
+      "classes": 5,
+      "class_counts": {
+        "Entry-Level": 39,
+        "Junior": 34,
+        "Lead/Architect": 34,
+        "Mid-Level": 39,
+        "Senior": 36
+      },
+      "holdout": {
+        "size": 37,
+        "accuracy": 0.1622,
+        "macro_f1": 0.1695
+      },
+      "majority_class_baseline": 0.2138,
+      "stratified_kfold": {
+        "folds": 5,
+        "accuracy_mean": 0.1931,
+        "accuracy_std": 0.071,
+        "macro_f1_mean": 0.1813,
+        "macro_f1_std": 0.0703
+      }
+    }
+  },
+  "matching": {
+    "method": "TF-IDF + cosine similarity",
+    "top_matches": 3,
+    "score_note": "Match score is a ranking heuristic, not a calibrated probability."
+  },
+  "review_policy": {
+    "role_family_confidence_below_pct": 60,
+    "hire_band_confidence_below_pct": 30,
+    "minimum_resume_skills": 2,
+    "flag_hire_band_if_cv_does_not_beat_majority_baseline": true
+  }
+}
