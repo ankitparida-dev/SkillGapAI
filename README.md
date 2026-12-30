@@ -19,6 +19,8 @@ React + Vite (client/) -> Express API (server/) -> FastAPI ML service (ml_engine
 
 ## Local development
 
+The Docker image uses Python 3.12 alongside Node 20. Keep this Python version aligned with the pinned ML dependencies and serialized scikit-learn artifacts.
+
 ### Train or refresh ML artifacts
 
 From the repository root, activate the existing Python environment on Windows and run the pipeline:
