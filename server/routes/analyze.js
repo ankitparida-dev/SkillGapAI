@@ -4,6 +4,11 @@ const upload = require('../middleware/upload');
 const { runMLAnalysis } = require('../services/pythonBridge');
 const { fetchGitHubSkills, normalizeGitHubUsername } = require('../services/githubService');
 const Analysis = require('../models/Analysis');
+const {
+  appendRoleToStagingCsv,
+  createDynamicRoleFromJd,
+} = require('../services/dynamicRoleIngestion');
+const { loadBaseRoleCatalog } = require('../services/roleCatalog');
 const verifyToken = require('../middleware/auth');
 const fs = require('fs');
 const logger = require('../utils/logger'); // 🚨 Import Winston
@@ -54,6 +59,23 @@ router.post('/', verifyToken, upload.fields([
 
     logger.info(`ML Analysis complete. Top Role: ${mlResult.matched_role || 'N/A'}`);
 
+    let createdRole = null;
+    if (jdFile && mlResult.role_title) {
+      createdRole = await createDynamicRoleFromJd({
+        roleTitle: mlResult.role_title,
+        experienceLevel: mlResult.experience_level,
+        skills: mlResult.extracted_skills || mlResult.jd_required_skills || [],
+        baseRoles: loadBaseRoleCatalog(),
+      });
+      if (createdRole && process.env.ENABLE_JD_CSV_EXPORT === 'true') {
+        try {
+          await appendRoleToStagingCsv(createdRole);
+        } catch (error) {
+          logger.warn(`Unable to append JD role to local staging CSV: ${error.message}`);
+        }
+      }
+    }
+
     // Save to MongoDB
     const savedAnalysis = await Analysis.create({
       userId: req.user.userId,
@@ -90,7 +112,8 @@ router.post('/', verifyToken, upload.fields([
       predicted_role_family: mlResult.predicted_role_family,
       hire_band: mlResult.hire_band,
       confidence_pct: mlResult.confidence_pct,
-      needs_review: mlResult.needs_review
+      needs_review: mlResult.needs_review,
+      createdRole: createdRole ? createdRole.toObject() : null,
     });
 
   } catch (error) {

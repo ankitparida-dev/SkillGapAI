@@ -17,6 +17,7 @@ __pycache__/
 
 # Local data, documents, uploads, and logs
 ml_engine/data/raw/
+ml_engine/data/jd_staging_roles.csv
 ml_engine/Resume.pdf
 server/uploads/
 server/logs/

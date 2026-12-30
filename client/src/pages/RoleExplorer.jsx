@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Compass, SearchX } from 'lucide-react';
 import api from '../services/api';
 import RoleFilters from '../components/roles/RoleFilters';
@@ -7,10 +7,11 @@ import Skeleton from '../components/ui/Skeleton';
 
 const getRoleCategory = (role) => {
   const r = role.toLowerCase();
-  if (r.includes('front') || r.includes('web') || r.includes('ui') || r.includes('designer')) return 'Frontend & Design';
   if (r.includes('full-stack') || r.includes('full stack')) return 'Full Stack';
+  if (r.includes('front') || r.includes('web') || r.includes('ui') || r.includes('designer')) return 'Frontend & Design';
   if (r.includes('back-end') || r.includes('backend') || r.includes('devops') || r.includes('cloud') || r.includes('sysadmin')) return 'Backend & Cloud';
-  if (r.includes('data') || r.includes('machine learning') || r.includes('ai') || r.includes('scientist') || r.includes('database')) return 'Data & AI';
+  if (r.includes('database') || r.includes('dba')) return 'Database';
+  if (r.includes('data') || r.includes('machine learning') || /\bai\b/.test(r) || r.includes('scientist')) return 'Data & AI';
   if (r.includes('mobile') || r.includes('ios') || r.includes('android')) return 'Mobile Development';
   if (r.includes('security') || r.includes('cyber')) return 'Security';
   if (r.includes('manager') || r.includes('product') || r.includes('executive') || r.includes('advocate')) return 'Product & Management';
@@ -18,7 +19,7 @@ const getRoleCategory = (role) => {
 };
 
 const CATEGORY_ORDER = [
-  'Frontend & Design', 'Full Stack', 'Backend & Cloud', 'Data & AI', 
+  'Frontend & Design', 'Full Stack', 'Backend & Cloud', 'Data & AI', 'Database',
   'Mobile Development', 'Security', 'Product & Management', 'Other Roles'
 ];
 
@@ -32,15 +33,22 @@ export default function RoleExplorer() {
     const fetchRoles = async () => {
       try {
         const response = await api.get('/roles');
-        const formattedRoles = response.data.map((roleName, index) => ({
-          id: `role-${index}`,
-          role: roleName,
-          category: getRoleCategory(roleName),
-          description: `Explore the required skills, market demand, and learning path for a ${roleName}.`,
-          skills: ['View Skills', 'Market Data'],
-          difficulty: 'Intermediate',
-          demand: 'High'
-        }));
+        const formattedRoles = response.data.map((roleItem, index) => {
+          const roleName = typeof roleItem === 'string' ? roleItem : roleItem.role || roleItem.base_devtype;
+          return {
+            ...roleItem,
+            id: roleItem.id || roleItem.role_id || `role-${index}`,
+            role: roleName,
+            category: roleItem.category || getRoleCategory(roleName),
+            description: roleItem.description
+              || `Explore the required skills, market demand, and learning path for a ${roleName}.`,
+            skills: roleItem.skills || ['View Skills', 'Market Data'],
+            difficulty: roleItem.difficulty || 'Intermediate',
+            demand: roleItem.demand || 'High',
+            source: roleItem.source || 'catalog',
+            isDynamic: Boolean(roleItem.isDynamic),
+          };
+        });
         setRoles(formattedRoles);
       } catch (error) {
         console.error("Failed to load roles from CSV", error);
@@ -54,7 +62,7 @@ export default function RoleExplorer() {
   const filteredRoles = useMemo(() => {
     return roles.filter((role) => {
       const matchesCategory = activeCategory === 'All' || role.category === activeCategory;
-      const searchText = `${role.role} ${role.description}`.toLowerCase();
+      const searchText = `${role.role} ${role.description} ${(role.skills || []).join(' ')}`.toLowerCase();
       const matchesQuery = searchText.includes(query.toLowerCase().trim());
       return matchesCategory && matchesQuery;
     });
@@ -95,7 +103,7 @@ export default function RoleExplorer() {
         </div>
         <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-2">Role Explorer</h1>
         <p className="text-slate-500 dark:text-slate-400 text-base sm:text-lg max-w-2xl">
-          Browse {roles.length} career paths extracted from the cleaned hybrid dataset (Stack Overflow + O*NET).
+          Browse {roles.length} career paths from the role catalog, including roles added from job descriptions.
         </p>
       </div>
 

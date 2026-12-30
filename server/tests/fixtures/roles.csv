@@ -1,0 +1,2 @@
+role_id,base_devtype,experience_level,respondent_sample_size,top_required_skills
+FIXTURE_ROLE_1,Data Engineer,Mid-Level,12,"Python, SQL, Apache Spark"

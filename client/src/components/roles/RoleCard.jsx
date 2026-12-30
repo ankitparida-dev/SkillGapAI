@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Briefcase } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
@@ -43,6 +42,11 @@ export default function RoleCard({ role }) {
             <span className={`inline-flex items-center gap-1 mt-2 text-xs font-semibold px-2.5 py-1 rounded-md ${theme.bg} ${theme.text}`}>
               <Briefcase size={12} /> {role.category}
             </span>
+            {role.isDynamic && (
+              <span className="inline-flex mt-2 ml-2 text-xs font-semibold px-2.5 py-1 rounded-md bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300">
+                Added from JD
+              </span>
+            )}
           </div>
           <div className="w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center group-hover:bg-blue-50 dark:group-hover:bg-blue-950 transition-colors shrink-0">
             <ArrowRight size={16} className="text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all" />

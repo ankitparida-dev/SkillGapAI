@@ -1,8 +1,13 @@
 import unittest
+from pathlib import Path
 
 import pandas as pd
 
-from ml_engine.train_pipeline import make_pipeline, prepare_training_data
+from ml_engine.train_pipeline import (
+    load_approved_jd_roles,
+    make_pipeline,
+    prepare_training_data,
+)
 
 
 class TrainingPipelineTests(unittest.TestCase):
@@ -43,6 +48,15 @@ class TrainingPipelineTests(unittest.TestCase):
         ].transformers
 
         self.assertEqual([transformer[0] for transformer in transformers], ["skills"])
+
+    def test_approved_jd_profiles_are_separate_from_respondent_training(self):
+        fixture = Path(__file__).parent / "fixtures" / "approved_jd_roles.csv"
+
+        jd_roles = load_approved_jd_roles(fixture)
+
+        self.assertEqual(jd_roles["base_devtype"].tolist(), ["Quantum Data Engineer"])
+        self.assertEqual(jd_roles["respondent_sample_size"].tolist(), [0])
+        self.assertEqual(jd_roles["source"].tolist(), ["jd_ingested"])
 
 
 if __name__ == "__main__":

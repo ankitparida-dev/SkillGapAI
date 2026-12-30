@@ -1,0 +1,3 @@
+role_id,base_devtype,experience_level,respondent_sample_size,top_required_skills,status
+JD_FIXTURE_1,Quantum Data Engineer,Senior,0,"Python; Apache Spark",approved
+JD_FIXTURE_2,Pending Role,Mid-Level,0,"SQL; Docker",pending

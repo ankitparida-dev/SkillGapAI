@@ -77,6 +77,21 @@ def prepare_training_data(roles: pd.DataFrame) -> pd.DataFrame:
     ]]
 
 
+def load_approved_jd_roles(jd_roles_csv: Path) -> pd.DataFrame:
+    jd_roles = pd.read_csv(jd_roles_csv)
+    required = {"base_devtype", "experience_level", "top_required_skills"}
+    missing = required.difference(jd_roles.columns)
+    if missing:
+        raise ValueError(f"JD role dataset is missing required columns: {', '.join(sorted(missing))}")
+    if "status" in jd_roles.columns:
+        jd_roles = jd_roles.loc[
+            jd_roles["status"].fillna("").astype(str).str.casefold().str.strip().eq("approved")
+        ].copy()
+    jd_roles["respondent_sample_size"] = 0
+    jd_roles["source"] = "jd_ingested"
+    return jd_roles
+
+
 def make_pipeline(include_experience: bool) -> Pipeline:
     transformers = [
         (
@@ -174,9 +189,13 @@ def train_and_export(
     roles_csv: Path,
     skills_csv: Path,
     artifact_dir: Path,
+    jd_roles_csv: Path | None = None,
 ) -> dict:
     roles = pd.read_csv(roles_csv)
     training_data = prepare_training_data(roles)
+    jd_roles = pd.DataFrame()
+    if jd_roles_csv is not None:
+        jd_roles = load_approved_jd_roles(jd_roles_csv)
 
     role_family_pipeline, role_family_metrics = train_classifier(
         training_data, "role_family", include_experience=True
@@ -190,7 +209,11 @@ def train_and_export(
         token_pattern=None,
         lowercase=False,
     )
-    role_records = roles.fillna("").to_dict("records")
+    role_records = (
+        pd.concat([roles, jd_roles], ignore_index=True, sort=False)
+        .fillna("")
+        .to_dict("records")
+    )
     role_texts = [
         f"{record.get('base_devtype', '')}; {record.get('top_required_skills', '')}"
         for record in role_records
@@ -204,6 +227,10 @@ def train_and_export(
         for skill in skills_frame[skill_column].dropna()
         if str(skill).strip()
     })
+    if not jd_roles.empty:
+        for skill_list in jd_roles["top_required_skills"].fillna("").astype(str):
+            known_skills.extend(custom_skill_tokenizer(skill_list))
+        known_skills = sorted(set(known_skills))
 
     artifact_dir.mkdir(parents=True, exist_ok=True)
     joblib_artifacts = {
@@ -224,6 +251,9 @@ def train_and_export(
             "source": "Stack Overflow Developer Survey 2024, aggregated by role and experience level",
             "training_profiles": int(len(training_data)),
             "role_catalog_profiles": int(len(roles)),
+            "jd_catalog_profiles": int(len(jd_roles)),
+            "matching_catalog_profiles": int(len(role_records)),
+            "jd_profile_scope": "Approved JD profiles are included in matching only, never counted as survey respondents or classifier training samples.",
             "role_families": int(training_data["role_family"].nunique()),
             "hire_bands": int(training_data["hire_band"].nunique()),
             "skill_catalog_records": int(len(known_skills)),
@@ -275,8 +305,18 @@ def main() -> None:
         default=BASE_DIR / "data" / "processed" / "skills.csv",
     )
     parser.add_argument("--artifact-dir", type=Path, default=BASE_DIR / "artifacts")
+    parser.add_argument(
+        "--jd-roles-csv",
+        type=Path,
+        help="Optional approved JD-role export added to the matching catalog (not classifier training).",
+    )
     args = parser.parse_args()
-    metrics = train_and_export(args.roles_csv, args.skills_csv, args.artifact_dir)
+    metrics = train_and_export(
+        args.roles_csv,
+        args.skills_csv,
+        args.artifact_dir,
+        args.jd_roles_csv,
+    )
     print(json.dumps(metrics, indent=2))
 
 
