@@ -19,7 +19,7 @@ React + Vite (client/) -> Express API (server/) -> FastAPI ML service (ml_engine
 
 ## Local development
 
-The Docker image uses Python 3.12 alongside Node 20. Keep this Python version aligned with the pinned ML dependencies and serialized scikit-learn artifacts.
+The Docker image runs Node 20 and Python 3.12 together. Its entrypoint starts the FastAPI ML service, waits for `/health`, and then starts Express. Keep Python 3.12 aligned with the pinned ML dependencies and serialized scikit-learn artifacts. `ML_SERVICE_URL` defaults to the in-container ML service at `http://127.0.0.1:8000`; override it only when deploying the ML service separately.
 
 ### Train or refresh ML artifacts
 

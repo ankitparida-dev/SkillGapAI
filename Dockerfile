@@ -23,8 +23,12 @@ COPY ml_engine ./ml_engine
 RUN python -m venv /opt/venv
 RUN pip install --no-cache-dir -r ml_engine/requirements.txt
 
-WORKDIR /app/server
+COPY docker-entrypoint.sh ./docker-entrypoint.sh
+RUN chmod +x /app/docker-entrypoint.sh
+
+ENV ML_SERVICE_URL="http://127.0.0.1:8000"
+
+WORKDIR /app
 EXPOSE 10000
 
-# Start the Node server
-CMD ["node", "server.js"]
+CMD ["/app/docker-entrypoint.sh"]
